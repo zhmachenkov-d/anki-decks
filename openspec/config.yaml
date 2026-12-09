@@ -4,29 +4,55 @@ schema: spec-driven
 # Add only constraints that should guide OpenSpec artifacts and workflows.
 # Include constraints an agent cannot infer by reading the code.
 # Keep general project documentation and discoverable codebase facts out.
-# Example:
-#   context: |
-#     Designs and tasks must cover Windows, macOS, and Linux
-#     Write all artifacts in Spanish
+context: |
+  Product: export dictionaries into Anki decks (.apkg or equivalent importable decks).
+  Default L2 is English; learner-facing glosses and explanations on cards are Russian.
+  Card content from day one: L2 lemma with gender/POS where applicable, inflectional
+  forms, example sentence(s), and RU translation — not bare lemma↔gloss only.
+  Intended primary source (to validate): LexiCore-5000 (X-Trivle/LexiCore; English core
+  list A1–C1, CC BY 4.0). Schema/enrichment for forms and examples, packing, and how to
+  obtain Russian glosses are open research until a change decides them.
+  Implementation language: latest CPython 3 (project targets 3.14+).
+  Package and manage with uv; project config lives in pyproject.toml.
+  Tooling: Ruff (lint + format), ty (type check), pytest (tests).
+  Annotate public APIs; prefer stdlib; justify every new dependency in design.md.
+  AI-authored code bar: minimal diffs, no speculative abstractions or config,
+  surgical edits only, simplicity over flexibility, verifiable success criteria.
+  Every behavior change needs automated tests; verify with ruff, ty check, and
+  pytest before considering work done.
+  OpenSpec artifacts (proposal, specs, design, tasks) are written in English.
+  Prefer small, reviewable changes; land via PR, never push directly to main.
+  Do not treat leftover .env.example "lingua"/Deepseek stack as product requirements
+  unless a change explicitly adopts that stack.
 
 # Per-artifact rules (optional)
 # Add custom rules for specific artifacts.
-# Example:
-#   rules:
-#     proposal:
-#       - Keep proposals under 500 words
-#       - Always state what is out of scope
-#     tasks:
-#       - Break tasks into chunks of max 2 hours
+rules:
+  proposal:
+    - State what is out of scope; do not inflate the change with tooling or
+      quality-infra work unless the change itself needs it.
+  specs:
+    - Spec behavior of dictionary export and Anki decks, not code style or toolchain.
+    - Prefer requirements with concrete, testable scenarios.
+  design:
+    - Name the toolchain explicitly (uv, Ruff, ty, pytest) when implementation is in scope.
+    - Justify every new third-party dependency; prefer stdlib.
+    - Keep module layout simple; do not propose frameworks or abstractions "for later".
+  tasks:
+    - Break work into small, verifiable chunks with an explicit success check.
+    - End each implementation chunk with verify (ruff check, ruff format --check,
+      ty check, pytest) or an explicit skip with reason for non-code work.
+    - Never leave a bare "implement X" task without a success criterion.
 
 # Per-operation guidance (optional)
 # Add advisory guidance for how apply and archive work should be conducted.
 # This is separate from artifact rules above.
-# Example:
-#   operations:
-#     apply:
-#       guidance:
-#         - Keep test summaries concise
-#     archive:
-#       guidance:
-#         - Summarize the archive outcome before finishing
+operations:
+  apply:
+    guidance:
+      - "Ship the minimal working path first; polish only what the tasks require."
+      - "Do not refactor adjacent code unrelated to the current task."
+      - "After code tasks run: ruff check, ruff format --check (or format), ty check, pytest."
+      - "Do not mark a task done while those checks fail."
+      - "Add a dependency only if design.md already allows it; otherwise stop and update design."
+      - "End apply with a short verification summary, not full command logs."
