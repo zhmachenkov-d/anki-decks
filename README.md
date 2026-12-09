@@ -27,6 +27,10 @@ Bare `uv run anki-decks` exits successfully; dictionary export is not implemente
 - Flags: `--spine`, `--cache-dir` (default `data/cache/enrichment`), `--output-dir` (default `data/enrich`), `--offline`
 - FreeDict may download into the cache when not `--offline`; example pairs come from the package pilot seed (`pairs_source=pilot_schema_seed`), not a full Tatoeba dump
 
+- `uv run anki-decks notes build` — collapse spine + enrichment layers into lemma-only notes → `data/notes/`
+- Flags: `--spine`, `--enrich-dir` (default `data/enrich`), `--output-dir` (default `data/notes`)
+- One note per lemma; CEFR is min band among glossed POS rows; no network; forms/gender empty until later phases
+
 ## Checks
 
 ```bash

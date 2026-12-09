@@ -1,0 +1,142 @@
+"""End-to-end tests for notes build API and CLI wiring."""
+
+from __future__ import annotations
+
+import json
+import shutil
+from pathlib import Path
+
+import pytest
+
+from anki_decks.cli import main
+from anki_decks.notes import (
+    BACK_TEMPLATE,
+    FRONT_TEMPLATE,
+    NOTE_FIELDS,
+    NOTE_TYPE_NAME,
+    build_notes,
+)
+from anki_decks.notes.model import SchemaError
+
+FIXTURES = Path(__file__).parent / "fixtures" / "notes"
+
+
+def _seed_enrich_dir(tmp_path: Path) -> Path:
+    enrich_dir = tmp_path / "enrich"
+    enrich_dir.mkdir()
+    shutil.copy(FIXTURES / "gloss_sample.csv", enrich_dir / "gloss.csv")
+    shutil.copy(FIXTURES / "examples_sample.csv", enrich_dir / "examples.csv")
+    return enrich_dir
+
+
+def test_build_notes_e2e(tmp_path: Path) -> None:
+    enrich_dir = _seed_enrich_dir(tmp_path)
+    spine_path = FIXTURES / "spine_sample.csv"
+    spine_before = spine_path.read_bytes()
+    output_dir = tmp_path / "notes"
+    result = build_notes(
+        spine_path=spine_path,
+        enrich_dir=enrich_dir,
+        output_dir=output_dir,
+    )
+    assert result.spine_row_count == 9
+    assert result.gloss_row_count == 7
+    assert result.example_row_count == 2
+    assert result.note_count == 5
+    assert result.multi_pos_note_count == 3
+    assert result.dropped_no_gloss_count == 1
+    assert spine_path.read_bytes() == spine_before
+    assert (output_dir / "notes.csv").read_bytes() == (
+        FIXTURES / "expected_notes.csv"
+    ).read_bytes()
+
+    note_type = json.loads((output_dir / "note_type.json").read_text(encoding="utf-8"))
+    assert note_type["name"] == NOTE_TYPE_NAME
+    assert note_type["fields"] == list(NOTE_FIELDS)
+    assert note_type["front"] == FRONT_TEMPLATE
+    assert note_type["back"] == BACK_TEMPLATE
+
+    manifest = json.loads((output_dir / "manifest.json").read_text(encoding="utf-8"))
+    assert manifest["schema_version"] == "notes.v1"
+    assert manifest["columns_notes"] == list(NOTE_FIELDS)
+    assert manifest["spine_basename"] == "spine_sample.csv"
+    assert manifest["enrich_basename"] == enrich_dir.name
+    assert manifest["spine_row_count"] == 9
+    assert manifest["gloss_row_count"] == 7
+    assert manifest["example_row_count"] == 2
+    assert manifest["note_count"] == 5
+    assert manifest["multi_pos_note_count"] == 3
+    assert manifest["dropped_no_gloss_count"] == 1
+    assert manifest["note_type_name"] == NOTE_TYPE_NAME
+
+
+def test_colliding_output_enrich_fails(tmp_path: Path) -> None:
+    enrich_dir = _seed_enrich_dir(tmp_path)
+    with pytest.raises(SchemaError, match="output dir collides with inputs"):
+        build_notes(
+            spine_path=FIXTURES / "spine_sample.csv",
+            enrich_dir=enrich_dir,
+            output_dir=enrich_dir,
+        )
+
+
+def test_prior_artifacts_left_on_pre_replace_failure(tmp_path: Path) -> None:
+    output_dir = tmp_path / "notes"
+    output_dir.mkdir()
+    prior_notes = "lemma\nold\n"
+    (output_dir / "notes.csv").write_text(prior_notes, encoding="utf-8")
+    (output_dir / "note_type.json").write_text("{}\n", encoding="utf-8")
+    (output_dir / "manifest.json").write_text("{}\n", encoding="utf-8")
+    bad_enrich = tmp_path / "bad-enrich"
+    bad_enrich.mkdir()
+    with pytest.raises(SchemaError, match="missing enrichment file"):
+        build_notes(
+            spine_path=FIXTURES / "spine_sample.csv",
+            enrich_dir=bad_enrich,
+            output_dir=output_dir,
+        )
+    assert (output_dir / "notes.csv").read_text(encoding="utf-8") == prior_notes
+    assert (output_dir / "note_type.json").read_text(encoding="utf-8") == "{}\n"
+    assert (output_dir / "manifest.json").read_text(encoding="utf-8") == "{}\n"
+
+
+def test_cli_notes_build_success(tmp_path: Path) -> None:
+    enrich_dir = _seed_enrich_dir(tmp_path)
+    output_dir = tmp_path / "notes"
+    code = main(
+        [
+            "notes",
+            "build",
+            "--spine",
+            str(FIXTURES / "spine_sample.csv"),
+            "--enrich-dir",
+            str(enrich_dir),
+            "--output-dir",
+            str(output_dir),
+        ]
+    )
+    assert code == 0
+    assert (output_dir / "notes.csv").is_file()
+    assert (output_dir / "note_type.json").is_file()
+    assert (output_dir / "manifest.json").is_file()
+
+
+def test_cli_notes_build_missing_enrich_fails(
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    code = main(
+        [
+            "notes",
+            "build",
+            "--spine",
+            str(FIXTURES / "spine_sample.csv"),
+            "--enrich-dir",
+            str(tmp_path / "missing-enrich"),
+            "--output-dir",
+            str(tmp_path / "notes"),
+        ]
+    )
+    assert code == 1
+    err = capsys.readouterr().err
+    assert err.startswith("error:")

@@ -1,0 +1,8 @@
+lemma,pos,gloss_ru,match_kind
+access,noun,доступ,pos
+access,verb,получать доступ,pos
+aboard,adverb,на борту,lemma_fallback
+aboard,preposition,на,pos
+hello,noun,привет,lemma_fallback
+cast,verb,бросать,pos
+book,noun,книга,pos
