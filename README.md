@@ -1,6 +1,6 @@
 # anki-decks
 
-Export English dictionaries into Anki decks with Russian learner-facing glosses. This repo is at the Python scaffold stage (CLI entrypoint only; export pipeline comes later).
+Export English→Anki decks with Russian learner-facing glosses. Spine: CEFR-J (A1–B2) + Octanove (C1–C2) with optional LexiCore-5000 overlay (not a membership filter); packaging is one hierarchical deck (root → CEFR subdecks). This repo is at the Python scaffold stage (CLI entrypoint only; export pipeline comes later).
 
 ## Setup
 
