@@ -9,9 +9,21 @@ context: |
   Default L2 is English; learner-facing glosses and explanations on cards are Russian.
   Card content from day one: L2 lemma with gender/POS where applicable, inflectional
   forms, example sentence(s), and RU translation — not bare lemma↔gloss only.
-  Intended primary source (to validate): LexiCore-5000 (X-Trivle/LexiCore; English core
-  list A1–C1, CC BY 4.0). Schema/enrichment for forms and examples, packing, and how to
-  obtain Russian glosses are open research until a change decides them.
+  Primary CEFR spine: CEFR-J (A1–B2) + Octanove (C1–C2), or a pin provenance-traceable
+  only to those two named sources. LexiCore-5000 is an optional A1–C1 left-join overlay
+  for rank / Oxford-likeness / frequency evidence / coverage stats — not the sole spine
+  and not a membership filter for any band (do not drop C2-only or A1–C1 spine rows
+  absent from LexiCore; never ship LexiCore POS as card metadata).
+  Packaging: one hierarchical Anki deck (root → CEFR subdecks A1…C2) as the v1
+  redistributable shape, not separate per-band products.
+  Redistribution intent: non-commercial for v1; declare it in the co-shipped NOTICE file.
+  License composition (CEFR-J citation, CC BY / BY-SA layers) and a co-shipped NOTICE
+  are first-class deliverables; keep spine vs enrichment separable for redistributable
+  builds. Do not redistribute Oxford lists or LexiDeck paid translations/audio as
+  project data.
+  Schema/enrichment source picks for forms, examples, and RU glosses remain for later
+  changes; optional NC sources (e.g. EFLLex as A1–C1 difficulty signal) are allowed
+  under non-commercial intent and must not redefine the spine.
   Implementation language: latest CPython 3 (project targets 3.14+).
   Package and manage with uv; project config lives in pyproject.toml.
   Tooling: Ruff (lint + format), ty (type check), pytest (tests).
