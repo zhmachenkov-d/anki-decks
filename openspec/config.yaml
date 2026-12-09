@@ -47,30 +47,38 @@ rules:
       quality-infra work unless the change itself needs it.
     - Challenge necessity across 6 lenses (YAGNI, cost/tokens, UX/ergonomics,
       migration/compatibility, observability, long-term debt).
-    - Ask one clarifying question at a time; no flattery or validating adjectives.
+    - Ask one clarifying question at a time; no flattery or validating
+      adjectives.
   specs:
-    - Spec behavior of dictionary export and Anki decks, not code style or toolchain.
+    - Spec behavior of dictionary export and Anki decks, not code style or
+      toolchain.
     - Prefer requirements with concrete, testable scenarios.
   design:
-    - Name the toolchain explicitly (uv, Ruff, ty, pytest) when implementation is in scope.
+    - Name the toolchain explicitly (uv, Ruff, ty, pytest) when implementation
+      is in scope.
     - Justify every new third-party dependency; prefer stdlib.
-    - Keep module layout simple; do not propose frameworks or abstractions "for later".
-    - Include the exact header "## Detailed Implementation Plan"; architecture above it,
-      file allowlist and zero-decision steps below it.
+    - Keep module layout simple; do not propose frameworks or abstractions "for
+      later".
+    - Include the exact header "## Detailed Implementation Plan"; architecture
+      above it, file allowlist and zero-decision steps below it.
     - Address the 8 Heilmeier questions in the architecture section.
     - "Design-only: do not modify production code while authoring design.md."
   review:
     - Run goldfish stages via isolated Cursor Task subagents with no parent chat
-      history; do not self-review proposal/design in the same thread that wrote them.
-    - Reviewers cite file:line evidence; no praise; start with blockers and risks.
-    - Triage findings as Blocker, Major, Nit; require two consecutive clean rounds
-      (zero Blockers, zero Majors) before unlocking tasks.
+      history; do not self-review proposal/design in the same thread that wrote
+      them.
+    - Reviewers cite file:line evidence; no praise; start with blockers and
+      risks.
+    - Triage findings as Blocker, Major, Nit; require two consecutive clean
+      rounds (zero Blockers, zero Majors) before unlocking tasks.
   tasks:
     - Break work into small, verifiable chunks with an explicit success check.
-    - End each implementation chunk with verify (ruff check, ruff format --check,
-      ty check, pytest) or an explicit skip with reason for non-code work.
+    - End each implementation chunk with verify (ruff check, ruff format
+      --check, ty check, pytest) or an explicit skip with reason for non-code
+      work.
     - Never leave a bare "implement X" task without a success criterion.
-    - Co-locate unit tests within each task group; do not dump all tests into a final group.
+    - Co-locate unit tests within each task group; do not dump all tests into a
+      final group.
     - Confine tasks to the Target Scope file allowlist from design.md.
 
 # Per-operation guidance (optional)
@@ -79,15 +87,22 @@ rules:
 operations:
   apply:
     guidance:
-      - "Verify review.md has zero unresolved Blockers and Majors before modifying code."
-      - "Follow the Target Scope file allowlist from design.md; do not touch unapproved files."
-      - "Ship the minimal working path first; polish only what the tasks require."
+      - "Verify review.md has zero unresolved Blockers and Majors before
+        modifying code."
+      - "Follow the Target Scope file allowlist from design.md; do not touch
+        unapproved files."
+      - "Ship the minimal working path first; polish only what the tasks
+        require."
       - "Do not refactor adjacent code unrelated to the current task."
-      - "After code tasks run: ruff check, ruff format --check (or format), ty check, pytest."
+      - "After code tasks run: ruff check, ruff format --check (or format), ty
+        check, pytest."
       - "Do not mark a task done while those checks fail."
-      - "Add a dependency only if design.md already allows it; otherwise stop and update design."
+      - "Add a dependency only if design.md already allows it; otherwise stop
+        and update design."
       - "End apply with a short verification summary, not full command logs."
   archive:
     guidance:
       - "Ensure all tasks in tasks.md are checked ([x]) before archiving."
-      - "Verify the specs 3-way merge succeeds cleanly without unmerged delta salvage warnings."
+      - "Verify the specs 3-way merge succeeds cleanly without unmerged delta
+        salvage warnings."
+skillsScope: project
