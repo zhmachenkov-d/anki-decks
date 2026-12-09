@@ -1,0 +1,5 @@
+lemma,pos,gloss_ru,match_kind
+hello,noun,привет,lemma_fallback
+abandon,verb,покидать,pos
+cast,verb,бросать,pos
+anchor,noun,якорь,pos

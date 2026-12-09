@@ -1,0 +1,7 @@
+en_id	ru_id	en_text	ru_text	en_username	ru_username
+1	2	Hello, world!	Привет, мир!	alice	bob
+3	4	They abandon the plan.	Они оставляют план.	carol	dave
+5	6	Cast the line carefully.	Забрось леску аккуратно.	eve	frank
+7	8	The ship dropped anchor.	Корабль бросил якорь.	grace	heidi
+9	10	Short.	Коротко.	ian	jane
+11	12	This sentence is deliberately made longer than one hundred twenty characters so that the enrichment length filter rejects it as an example candidate for hello.	Это слишком длинно.	kim	lee

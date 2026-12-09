@@ -42,3 +42,23 @@ def test_spine_help_mentions_build(capsys: pytest.CaptureFixture[str]) -> None:
         main(["spine", "--help"])
     assert exc_info.value.code == 0
     assert "build" in capsys.readouterr().out
+
+
+def test_help_mentions_enrich(capsys: pytest.CaptureFixture[str]) -> None:
+    with pytest.raises(SystemExit) as exc_info:
+        main(["--help"])
+    assert exc_info.value.code == 0
+    assert "enrich" in capsys.readouterr().out
+
+
+def test_enrich_help_mentions_build(capsys: pytest.CaptureFixture[str]) -> None:
+    with pytest.raises(SystemExit) as exc_info:
+        main(["enrich", "--help"])
+    assert exc_info.value.code == 0
+    assert "build" in capsys.readouterr().out
+
+
+def test_enrich_without_subcommand_is_nonzero() -> None:
+    with pytest.raises(SystemExit) as exc_info:
+        main(["enrich"])
+    assert exc_info.value.code != 0

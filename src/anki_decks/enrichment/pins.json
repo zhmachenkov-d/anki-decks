@@ -1,0 +1,20 @@
+{
+  "pins": [
+    {
+      "id": "freedict",
+      "filename": "freedict-eng-rus-2026.12.07.src.tar.xz",
+      "url": "https://download.freedict.org/dictionaries/eng-rus/2026.12.07/freedict-eng-rus-2026.12.07.src.tar.xz",
+      "sha256": "6cabf613395053f8031faaf0710beca5b295ec890388394bea7a0f34c2e7b7f9",
+      "license": "CC BY-SA 3.0",
+      "attribution": "FreeDict eng-rus 2026.12.07 (WikDict/Wiktionary-derived); https://freedict.org/"
+    },
+    {
+      "id": "tatoeba_pairs",
+      "filename": "tatoeba-en-ru-pairs.tsv",
+      "url": "",
+      "sha256": "0b8f12b1cead4d51f2362e69f5af921b83dbed902d5a3c6aa5abd86c919740f2",
+      "license": "pilot schema seed (not a Tatoeba dump); columns mirror Tatoeba exports for Phase 6",
+      "attribution": "Project-bundled EN-RU pairs pilot seed for offline fixture-N enrichment; replace with attributed Tatoeba exports before redistributing example text"
+    }
+  ]
+}

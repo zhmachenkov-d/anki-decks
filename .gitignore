@@ -14,3 +14,4 @@ build/
 htmlcov/
 data/cache/
 data/spine/
+data/enrich/

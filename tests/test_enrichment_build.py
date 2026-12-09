@@ -1,0 +1,187 @@
+"""End-to-end tests for enrichment build API and CLI wiring."""
+
+from __future__ import annotations
+
+import hashlib
+import io
+import json
+import tarfile
+from pathlib import Path
+
+import pytest
+
+from anki_decks.cli import main
+from anki_decks.enrichment import ingest
+from anki_decks.enrichment.ingest import (
+    _bundled_pairs_bytes,
+    build_enrichment,
+    load_pins,
+)
+from anki_decks.enrichment.model import NOTICE_TEXT, Pin, SchemaError
+
+FIXTURES = Path(__file__).parent / "fixtures" / "enrichment"
+
+
+def _make_freedict_archive(tei_bytes: bytes, dest: Path) -> bytes:
+    with tarfile.open(dest, mode="w:xz") as tar:
+        info = tarfile.TarInfo(name="eng-rus/eng-rus.tei")
+        info.size = len(tei_bytes)
+        tar.addfile(info, io.BytesIO(tei_bytes))
+    return dest.read_bytes()
+
+
+def _fixture_pins(archive_bytes: bytes) -> list[Pin]:
+    pairs = _bundled_pairs_bytes()
+    return [
+        Pin(
+            id="freedict",
+            filename="freedict-sample.src.tar.xz",
+            url="",
+            sha256=hashlib.sha256(archive_bytes).hexdigest(),
+            license="test",
+            attribution="test",
+        ),
+        Pin(
+            id="tatoeba_pairs",
+            filename="tatoeba-en-ru-pairs.tsv",
+            url="",
+            sha256=hashlib.sha256(pairs).hexdigest(),
+            license="test",
+            attribution="test",
+        ),
+    ]
+
+
+@pytest.fixture
+def seeded_cache(tmp_path: Path) -> tuple[Path, Path, list[Pin]]:
+    cache_dir = tmp_path / "cache"
+    cache_dir.mkdir()
+    archive_path = cache_dir / "freedict-sample.src.tar.xz"
+    archive_bytes = _make_freedict_archive(
+        (FIXTURES / "freedict_sample.tei").read_bytes(),
+        archive_path,
+    )
+    pins = _fixture_pins(archive_bytes)
+    return cache_dir, archive_path, pins
+
+
+def test_build_enrichment_offline_goldens(
+    tmp_path: Path,
+    seeded_cache: tuple[Path, Path, list[Pin]],
+) -> None:
+    cache_dir, _, pins = seeded_cache
+    output_dir = tmp_path / "out"
+    spine_path = FIXTURES / "spine_sample.csv"
+    result = build_enrichment(
+        spine_path=spine_path,
+        cache_dir=cache_dir,
+        output_dir=output_dir,
+        offline=True,
+        pins=pins,
+    )
+    assert result.spine_row_count == 5
+    assert result.gloss_row_count == 4
+    assert result.gloss_match_pos == 3
+    assert result.gloss_match_lemma_fallback == 1
+    assert result.example_row_count == 4
+    assert (output_dir / "gloss.csv").read_text(encoding="utf-8") == (
+        FIXTURES / "expected_gloss.csv"
+    ).read_text(encoding="utf-8")
+    assert (output_dir / "examples.csv").read_text(encoding="utf-8") == (
+        FIXTURES / "expected_examples.csv"
+    ).read_text(encoding="utf-8")
+    assert (output_dir / "NOTICE").read_text(encoding="utf-8") == NOTICE_TEXT
+    manifest = json.loads((output_dir / "manifest.json").read_text(encoding="utf-8"))
+    assert manifest["pairs_source"] == "pilot_schema_seed"
+    assert manifest["spine_basename"] == "spine_sample.csv"
+    assert manifest["gloss_match_pos"] == 3
+    assert manifest["gloss_match_lemma_fallback"] == 1
+    assert manifest["example_row_count"] == 4
+    assert manifest["spine_row_count"] == 5
+    assert manifest["columns_gloss"] == ["lemma", "pos", "gloss_ru", "match_kind"]
+    assert manifest["schema_version"] == "enrichment.v1"
+
+
+def test_prior_artifacts_left_on_pre_replace_failure(
+    tmp_path: Path,
+    seeded_cache: tuple[Path, Path, list[Pin]],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    cache_dir, _, pins = seeded_cache
+    output_dir = tmp_path / "out"
+    output_dir.mkdir()
+    prior_gloss = "lemma,pos,gloss_ru,match_kind\nold,noun,старый,pos\n"
+    (output_dir / "gloss.csv").write_text(prior_gloss, encoding="utf-8")
+    (output_dir / "examples.csv").write_text("prior\n", encoding="utf-8")
+    (output_dir / "manifest.json").write_text("{}\n", encoding="utf-8")
+    (output_dir / "NOTICE").write_text("prior notice\n", encoding="utf-8")
+
+    def boom(*args: object, **kwargs: object) -> None:
+        raise SchemaError("pins must include freedict and tatoeba_pairs")
+
+    monkeypatch.setattr(ingest, "join_enrichment", boom)
+    with pytest.raises(SchemaError, match="pins must include"):
+        build_enrichment(
+            spine_path=FIXTURES / "spine_sample.csv",
+            cache_dir=cache_dir,
+            output_dir=output_dir,
+            offline=True,
+            pins=pins,
+        )
+    assert (output_dir / "gloss.csv").read_text(encoding="utf-8") == prior_gloss
+    assert (output_dir / "examples.csv").read_text(encoding="utf-8") == "prior\n"
+    assert (output_dir / "manifest.json").read_text(encoding="utf-8") == "{}\n"
+    assert (output_dir / "NOTICE").read_text(encoding="utf-8") == "prior notice\n"
+
+
+def test_cli_enrich_build_success(
+    tmp_path: Path,
+    seeded_cache: tuple[Path, Path, list[Pin]],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    cache_dir, _, pins = seeded_cache
+    output_dir = tmp_path / "out"
+    monkeypatch.setattr(ingest, "load_pins", lambda: pins)
+    code = main(
+        [
+            "enrich",
+            "build",
+            "--spine",
+            str(FIXTURES / "spine_sample.csv"),
+            "--cache-dir",
+            str(cache_dir),
+            "--output-dir",
+            str(output_dir),
+            "--offline",
+        ]
+    )
+    assert code == 0
+    assert (output_dir / "gloss.csv").is_file()
+    assert (output_dir / "NOTICE").read_text(encoding="utf-8") == NOTICE_TEXT
+
+
+def test_cli_enrich_build_offline_empty_cache_fails(
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    code = main(
+        [
+            "enrich",
+            "build",
+            "--spine",
+            str(FIXTURES / "spine_sample.csv"),
+            "--cache-dir",
+            str(tmp_path / "empty-cache"),
+            "--output-dir",
+            str(tmp_path / "out"),
+            "--offline",
+        ]
+    )
+    assert code == 1
+    err = capsys.readouterr().err
+    assert err.startswith("error:")
+
+
+def test_load_pins_production_set() -> None:
+    pins = load_pins()
+    assert {p.id for p in pins} == {"freedict", "tatoeba_pairs"}

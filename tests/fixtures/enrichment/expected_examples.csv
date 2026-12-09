@@ -1,0 +1,5 @@
+lemma,pos,en_text,ru_text,en_id,ru_id,en_username,ru_username
+hello,noun,"Hello, world!","Привет, мир!",1,2,alice,bob
+abandon,verb,They abandon the plan.,Они оставляют план.,3,4,carol,dave
+cast,verb,Cast the line carefully.,Забрось леску аккуратно.,5,6,eve,frank
+anchor,noun,The ship dropped anchor.,Корабль бросил якорь.,7,8,grace,heidi

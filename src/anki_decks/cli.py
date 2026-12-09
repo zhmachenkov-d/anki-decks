@@ -8,6 +8,7 @@ from collections.abc import Sequence
 from pathlib import Path
 
 from anki_decks import __version__
+from anki_decks.enrichment import EnrichmentError, build_enrichment
 from anki_decks.spine import SpineError, build_spine
 
 
@@ -22,20 +23,45 @@ def build_parser() -> argparse.ArgumentParser:
         version=f"%(prog)s {__version__}",
     )
     subparsers = parser.add_subparsers(dest="command")
+
     spine_parser = subparsers.add_parser("spine")
     spine_sub = spine_parser.add_subparsers(dest="spine_command", required=True)
-    build_parser_ = spine_sub.add_parser("build")
-    build_parser_.add_argument(
+    spine_build = spine_sub.add_parser("build")
+    spine_build.add_argument(
         "--cache-dir",
         type=Path,
         default=Path("data/cache/spine"),
     )
-    build_parser_.add_argument(
+    spine_build.add_argument(
         "--output-dir",
         type=Path,
         default=Path("data/spine"),
     )
-    build_parser_.add_argument(
+    spine_build.add_argument(
+        "--offline",
+        action="store_true",
+        default=False,
+    )
+
+    enrich_parser = subparsers.add_parser("enrich")
+    enrich_sub = enrich_parser.add_subparsers(dest="enrich_command", required=True)
+    enrich_build = enrich_sub.add_parser("build")
+    enrich_build.add_argument(
+        "--spine",
+        type=Path,
+        default=Path("data/spine/spine.csv"),
+    )
+    enrich_build.add_argument(
+        "--cache-dir",
+        type=Path,
+        default=Path("data/cache/enrichment"),
+    )
+    enrich_build.add_argument(
+        "--output-dir",
+        type=Path,
+        default=Path("data/enrich"),
+    )
+    enrich_build.add_argument(
         "--offline",
         action="store_true",
         default=False,
@@ -56,6 +82,18 @@ def main(argv: Sequence[str] | None = None) -> int:
                 offline=args.offline,
             )
         except SpineError as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 1
+        return 0
+    if args.command == "enrich" and args.enrich_command == "build":
+        try:
+            build_enrichment(
+                spine_path=args.spine,
+                cache_dir=args.cache_dir,
+                output_dir=args.output_dir,
+                offline=args.offline,
+            )
+        except EnrichmentError as exc:
             print(f"error: {exc}", file=sys.stderr)
             return 1
         return 0
