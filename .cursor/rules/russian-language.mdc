@@ -1,0 +1,12 @@
+---
+description: Always communicate with the user in Russian
+alwaysApply: true
+---
+
+# Russian language
+
+Always communicate with the user in Russian.
+
+- Replies, explanations, questions, and summaries: Russian
+- Commit messages, PR titles, and code identifiers: keep project conventions (English Conventional Commits, English code)
+- Code comments: match the surrounding file; prefer the existing language of that file
