@@ -23,6 +23,10 @@ Bare `uv run anki-decks` exits successfully; dictionary export is not implemente
 
 `spine build` writes `spine.csv` and `manifest.json` under `data/spine/` by default (cwd-relative), caching pinned CEFR-J / Octanove CSVs under `data/cache/spine/`. Override with `--cache-dir` / `--output-dir`. Use `--offline` to forbid network fetches (requires a valid cache).
 
+- `uv run anki-decks enrich build` — join FreeDict glosses + pilot EN–RU example pairs onto `data/spine/spine.csv` → `data/enrich/`
+- Flags: `--spine`, `--cache-dir` (default `data/cache/enrichment`), `--output-dir` (default `data/enrich`), `--offline`
+- FreeDict may download into the cache when not `--offline`; example pairs come from the package pilot seed (`pairs_source=pilot_schema_seed`), not a full Tatoeba dump
+
 ## Checks
 
 ```bash

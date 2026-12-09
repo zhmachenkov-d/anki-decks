@@ -1,0 +1,21 @@
+NOTICE
+
+Non-commercial redistribution intent (v1)
+-----------------------------------------
+This project's redistributable vocabulary/enrichment outputs are intended for
+non-commercial use in v1.
+
+Spine layer (separable)
+-----------------------
+CEFR-J Vocabulary Profile — cite TUFS / CEFR-J as required by upstream terms.
+Octanove Vocabulary Profile C1/C2 — CC BY-SA 4.0.
+
+Enrichment layer (separable)
+----------------------------
+FreeDict eng-rus — CC BY-SA 3.0 (WikDict/Wiktionary-derived); attribution required;
+ShareAlike obligations may apply to adapted enrichment gloss data.
+Example pairs in this change are a project pilot schema seed (Tatoeba export
+column layout), not a redistributed Tatoeba dump. Replace with attributed
+Tatoeba exports before redistributing example text (CC BY 2.0 FR).
+
+Do not redistribute Oxford wordlists or LexiDeck paid content as project data.

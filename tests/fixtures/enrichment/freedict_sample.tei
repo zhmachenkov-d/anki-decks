@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <text><body>
+    <entry><form><orth>hello</orth></form><gramGrp><pos>interjection</pos></gramGrp><sense><cit type="trans" xml:lang="ru"><quote>привет</quote></cit></sense></entry>
+    <entry><form><orth>abandon</orth></form><gramGrp><pos>n</pos></gramGrp><sense><cit type="trans" xml:lang="ru"><quote>бесшабашность</quote></cit></sense></entry>
+    <entry><form><orth>abandon</orth></form><gramGrp><pos>v</pos></gramGrp><sense><cit type="trans" xml:lang="ru"><quote>покидать</quote></cit></sense></entry>
+    <entry><form><orth>cast</orth></form><gramGrp><pos>n</pos></gramGrp><sense><cit type="trans" xml:lang="ru"><quote>бросок</quote></cit></sense></entry>
+    <entry><form><orth>cast</orth></form><gramGrp><pos>v</pos></gramGrp><sense><cit type="trans" xml:lang="ru"><quote>бросать</quote></cit></sense></entry>
+    <entry><form><orth>anchor</orth></form><gramGrp><pos>n</pos></gramGrp><sense><cit type="trans" xml:lang="ru"><quote>якорь</quote></cit></sense></entry>
+  </body></text>
+</TEI>

@@ -1,0 +1,500 @@
+"""Enrichment ingest: cache, parse, join, and write artifacts."""
+
+from __future__ import annotations
+
+import csv
+import hashlib
+import json
+import os
+import re
+import tarfile
+import xml.etree.ElementTree as ET
+from collections.abc import Sequence
+from importlib import resources
+from pathlib import Path
+from urllib.error import HTTPError, URLError
+from urllib.parse import urlparse
+from urllib.request import (
+    HTTPRedirectHandler,
+    Request,
+    build_opener,
+)
+
+from anki_decks.enrichment.model import (
+    ALLOWED_HOSTS,
+    EXAMPLE_EN_MAX_LEN,
+    EXAMPLE_EN_MIN_LEN,
+    MAX_DOWNLOAD_BYTES,
+    MAX_TEI_ENTRIES,
+    NOTICE_TEXT,
+    PAIRS_REQUIRED_COLUMNS,
+    PAIRS_SOURCE,
+    POS_ALIASES,
+    SCHEMA_VERSION,
+    SPINE_REQUIRED_COLUMNS,
+    TEI_NS,
+    ChecksumError,
+    EnrichBuildResult,
+    ExampleRow,
+    FetchError,
+    GlossRow,
+    MissingSourceError,
+    Pin,
+    SchemaError,
+)
+
+
+def load_pins() -> list[Pin]:
+    pins_resource = resources.files("anki_decks.enrichment").joinpath("pins.json")
+    payload = json.loads(pins_resource.read_text(encoding="utf-8"))
+    return [
+        Pin(
+            id=entry["id"],
+            filename=entry["filename"],
+            url=entry["url"],
+            sha256=entry["sha256"],
+            license=entry["license"],
+            attribution=entry["attribution"],
+        )
+        for entry in payload["pins"]
+    ]
+
+
+def _bundled_pairs_bytes() -> bytes:
+    return (
+        resources.files("anki_decks.enrichment")
+        .joinpath("data/tatoeba-en-ru-pairs.tsv")
+        .read_bytes()
+    )
+
+
+def _cache_target(pin: Pin, cache_dir: Path) -> Path:
+    if Path(pin.filename).name != pin.filename or pin.filename in ("", ".", ".."):
+        raise SchemaError(f"unsafe pin filename: {pin.filename}")
+    return cache_dir / pin.filename
+
+
+def _sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as f:
+        while True:
+            chunk = f.read(65536)
+            if not chunk:
+                break
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def _sha256_bytes(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def _download(pin: Pin) -> bytes:
+    parsed = urlparse(pin.url)
+    if parsed.scheme != "https" or parsed.hostname not in ALLOWED_HOSTS:
+        raise FetchError(
+            f"failed to download pin {pin.id} from {pin.url}: url not allowlisted"
+        )
+
+    class _NoRedirect(HTTPRedirectHandler):
+        def redirect_request(self, req, fp, code, msg, headers, newurl):  # noqa: ANN001
+            raise FetchError(
+                f"failed to download pin {pin.id} from {pin.url}: redirect not allowed"
+            )
+
+    opener = build_opener(_NoRedirect)
+    request = Request(pin.url)
+    try:
+        with opener.open(request, timeout=60) as response:
+            chunks: list[bytes] = []
+            total = 0
+            while True:
+                chunk = response.read(65536)
+                if not chunk:
+                    break
+                total += len(chunk)
+                if total > MAX_DOWNLOAD_BYTES:
+                    raise FetchError(
+                        f"failed to download pin {pin.id} from {pin.url}: "
+                        f"response exceeds {MAX_DOWNLOAD_BYTES} bytes"
+                    )
+                chunks.append(chunk)
+            return b"".join(chunks)
+    except FetchError:
+        raise
+    except (OSError, URLError, HTTPError) as exc:
+        raise FetchError(
+            f"failed to download pin {pin.id} from {pin.url}: {exc}"
+        ) from exc
+
+
+def ensure_cached(pin: Pin, cache_dir: Path, *, offline: bool) -> Path:
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    target = _cache_target(pin, cache_dir)
+
+    if target.exists():
+        actual = _sha256_file(target)
+        if actual == pin.sha256:
+            return target
+
+    if pin.id == "tatoeba_pairs":
+        tmp = cache_dir / f"{target.name}.tmp"
+        try:
+            data = _bundled_pairs_bytes()
+            tmp.write_bytes(data)
+            actual = _sha256_bytes(data)
+            if actual != pin.sha256:
+                raise ChecksumError(
+                    f"checksum mismatch for pin {pin.id} ({pin.filename}): "
+                    f"expected {pin.sha256}, got {actual}"
+                )
+            os.replace(tmp, target)
+        except Exception:
+            if tmp.exists():
+                tmp.unlink()
+            raise
+        return target
+
+    if target.exists() and offline:
+        actual = _sha256_file(target)
+        raise ChecksumError(
+            f"checksum mismatch for pin {pin.id} ({pin.filename}): "
+            f"expected {pin.sha256}, got {actual}"
+        )
+
+    if not target.exists() and offline:
+        raise MissingSourceError(
+            f"missing cached source for pin {pin.id}: {target} (offline or unavailable)"
+        )
+
+    if not pin.url:
+        raise FetchError(
+            f"failed to download pin {pin.id} from {pin.url}: empty download url"
+        )
+
+    data = _download(pin)
+    actual = _sha256_bytes(data)
+    if actual != pin.sha256:
+        raise ChecksumError(
+            f"checksum mismatch for pin {pin.id} ({pin.filename}): "
+            f"expected {pin.sha256}, got {actual}"
+        )
+
+    tmp = cache_dir / f"{target.name}.tmp"
+    try:
+        tmp.write_bytes(data)
+        os.replace(tmp, target)
+    except Exception:
+        if tmp.exists():
+            tmp.unlink()
+        raise
+    return target
+
+
+def load_spine(path: Path) -> list[tuple[str, str, str, str]]:
+    if not path.is_file():
+        raise SchemaError(f"spine file not found: {path}")
+    with path.open(encoding="utf-8", newline="") as f:
+        reader = csv.DictReader(f)
+        missing = [
+            c for c in SPINE_REQUIRED_COLUMNS if c not in (reader.fieldnames or [])
+        ]
+        if missing:
+            raise SchemaError(f"spine missing required column(s): {', '.join(missing)}")
+        rows: list[tuple[str, str, str, str]] = []
+        for row in reader:
+            lemma = (row.get("lemma") or "").strip()
+            pos = (row.get("pos") or "").strip()
+            cefr = (row.get("cefr") or "").strip()
+            provenance = (row.get("provenance") or "").strip()
+            if not lemma or not pos:
+                continue
+            rows.append((lemma.lower(), pos, cefr, provenance))
+        return rows
+
+
+def load_freedict_gloss_index(archive_path: Path) -> dict[str, list[tuple[str, str]]]:
+    index: dict[str, list[tuple[str, str]]] = {}
+    entry_count = 0
+    with tarfile.open(archive_path, mode="r:xz") as tar:
+        tei_member = None
+        for member in tar.getmembers():
+            name = member.name
+            if name == "eng-rus.tei" or name.endswith("/eng-rus.tei"):
+                tei_member = member
+                break
+        if tei_member is None:
+            raise SchemaError("freedict archive missing eng-rus.tei")
+        member_file = tar.extractfile(tei_member)
+        if member_file is None:
+            raise SchemaError("freedict archive missing eng-rus.tei")
+        xml_ns = "{http://www.w3.org/XML/1998/namespace}"
+        tei_entry = f"{{{TEI_NS['tei']}}}entry"
+        for _event, elem in ET.iterparse(member_file, events=("end",)):
+            if elem.tag not in (tei_entry, "entry"):
+                continue
+            entry_count += 1
+            if entry_count > MAX_TEI_ENTRIES:
+                raise SchemaError(
+                    f"freedict tei exceeds max entries: {MAX_TEI_ENTRIES}"
+                )
+            orth_el = elem.find("tei:form/tei:orth", TEI_NS)
+            if orth_el is None:
+                orth_el = elem.find("form/orth")
+            orth = (orth_el.text or "").strip() if orth_el is not None else ""
+            pos_el = elem.find("tei:gramGrp/tei:pos", TEI_NS)
+            if pos_el is None:
+                pos_el = elem.find("gramGrp/pos")
+            pos = (pos_el.text or "").strip() if pos_el is not None else ""
+            quotes: list[str] = []
+            for cit in elem.findall(".//tei:cit", TEI_NS) + elem.findall(".//cit"):
+                if cit.get("type") != "trans":
+                    continue
+                lang = cit.get(f"{xml_ns}lang") or cit.get("lang")
+                if lang != "ru":
+                    continue
+                for quote in list(cit):
+                    if quote.tag not in (f"{{{TEI_NS['tei']}}}quote", "quote"):
+                        continue
+                    text = (quote.text or "").strip()
+                    if text:
+                        quotes.append(text)
+            if orth and quotes:
+                index.setdefault(orth.lower(), []).append((pos.lower(), quotes[0]))
+            elem.clear()
+    return index
+
+
+def load_tatoeba_pairs(path: Path) -> list[dict[str, str]]:
+    with path.open(encoding="utf-8", newline="") as f:
+        reader = csv.DictReader(f, delimiter="\t")
+        missing = [
+            c for c in PAIRS_REQUIRED_COLUMNS if c not in (reader.fieldnames or [])
+        ]
+        if missing:
+            raise SchemaError(
+                f"tatoeba pairs missing required column(s): {', '.join(missing)}"
+            )
+        return [
+            {k: (row.get(k) or "").strip() for k in PAIRS_REQUIRED_COLUMNS}
+            for row in reader
+        ]
+
+
+def map_spine_pos(pos: str) -> str | None:
+    return POS_ALIASES.get(pos.lower())
+
+
+def select_gloss(
+    index: dict[str, list[tuple[str, str]]],
+    lemma: str,
+    spine_pos: str,
+) -> tuple[str, str] | None:
+    entries = index.get(lemma, [])
+    if not entries:
+        return None
+    aliased = map_spine_pos(spine_pos)
+    if aliased is not None:
+        for fd_pos, gloss in entries:
+            if fd_pos == aliased:
+                return gloss, "pos"
+    return entries[0][1], "lemma_fallback"
+
+
+def _lemma_token_in_en(lemma: str, en_text: str) -> bool:
+    return (
+        re.search(
+            rf"(?<!\w){re.escape(lemma.lower())}(?!\w)",
+            en_text.lower(),
+            flags=re.UNICODE,
+        )
+        is not None
+    )
+
+
+def select_example(pairs: list[dict[str, str]], lemma: str) -> dict[str, str] | None:
+    for row in pairs:
+        en = row["en_text"]
+        ru = row["ru_text"]
+        if not en or not ru:
+            continue
+        if not (EXAMPLE_EN_MIN_LEN <= len(en) <= EXAMPLE_EN_MAX_LEN):
+            continue
+        if not _lemma_token_in_en(lemma, en):
+            continue
+        return row
+    return None
+
+
+def join_enrichment(
+    spine_rows: list[tuple[str, str, str, str]],
+    gloss_index: dict[str, list[tuple[str, str]]],
+    pairs: list[dict[str, str]],
+) -> tuple[list[GlossRow], list[ExampleRow], int, int]:
+    gloss_rows: list[GlossRow] = []
+    example_rows: list[ExampleRow] = []
+    gloss_match_pos = 0
+    gloss_match_lemma_fallback = 0
+    for lemma, pos, _, _ in spine_rows:
+        hit = select_gloss(gloss_index, lemma, pos)
+        if hit is None:
+            continue
+        gloss, kind = hit
+        gloss_rows.append(
+            GlossRow(lemma=lemma, pos=pos, gloss_ru=gloss, match_kind=kind)
+        )
+        if kind == "pos":
+            gloss_match_pos += 1
+        else:
+            gloss_match_lemma_fallback += 1
+        ex = select_example(pairs, lemma)
+        if ex:
+            example_rows.append(
+                ExampleRow(
+                    lemma=lemma,
+                    pos=pos,
+                    en_text=ex["en_text"],
+                    ru_text=ex["ru_text"],
+                    en_id=ex["en_id"],
+                    ru_id=ex["ru_id"],
+                    en_username=ex["en_username"],
+                    ru_username=ex["ru_username"],
+                )
+            )
+    return gloss_rows, example_rows, gloss_match_pos, gloss_match_lemma_fallback
+
+
+def write_artifacts(
+    *,
+    gloss_rows: list[GlossRow],
+    example_rows: list[ExampleRow],
+    pins: Sequence[Pin],
+    output_dir: Path,
+    spine_path: Path,
+    spine_row_count: int,
+    gloss_match_pos: int,
+    gloss_match_lemma_fallback: int,
+) -> None:
+    gloss_tmp = output_dir / "gloss.csv.tmp"
+    examples_tmp = output_dir / "examples.csv.tmp"
+    manifest_tmp = output_dir / "manifest.json.tmp"
+    notice_tmp = output_dir / "NOTICE.tmp"
+
+    with gloss_tmp.open("w", encoding="utf-8", newline="") as f:
+        writer = csv.writer(f, lineterminator="\n")
+        writer.writerow(["lemma", "pos", "gloss_ru", "match_kind"])
+        for row in gloss_rows:
+            writer.writerow([row.lemma, row.pos, row.gloss_ru, row.match_kind])
+
+    with examples_tmp.open("w", encoding="utf-8", newline="") as f:
+        writer = csv.writer(f, lineterminator="\n")
+        writer.writerow(
+            [
+                "lemma",
+                "pos",
+                "en_text",
+                "ru_text",
+                "en_id",
+                "ru_id",
+                "en_username",
+                "ru_username",
+            ]
+        )
+        for row in example_rows:
+            writer.writerow(
+                [
+                    row.lemma,
+                    row.pos,
+                    row.en_text,
+                    row.ru_text,
+                    row.en_id,
+                    row.ru_id,
+                    row.en_username,
+                    row.ru_username,
+                ]
+            )
+
+    manifest = {
+        "columns_examples": [
+            "lemma",
+            "pos",
+            "en_text",
+            "ru_text",
+            "en_id",
+            "ru_id",
+            "en_username",
+            "ru_username",
+        ],
+        "columns_gloss": ["lemma", "pos", "gloss_ru", "match_kind"],
+        "example_row_count": len(example_rows),
+        "gloss_match_lemma_fallback": gloss_match_lemma_fallback,
+        "gloss_match_pos": gloss_match_pos,
+        "gloss_row_count": len(gloss_rows),
+        "pairs_source": PAIRS_SOURCE,
+        "pins": [
+            {
+                "attribution": pin.attribution,
+                "filename": pin.filename,
+                "id": pin.id,
+                "license": pin.license,
+                "sha256": pin.sha256,
+                "url": pin.url,
+            }
+            for pin in pins
+        ],
+        "schema_version": SCHEMA_VERSION,
+        "spine_basename": Path(spine_path).name,
+        "spine_row_count": spine_row_count,
+    }
+    with manifest_tmp.open("w", encoding="utf-8") as f:
+        json.dump(manifest, f, indent=2, sort_keys=True)
+        f.write("\n")
+
+    notice_tmp.write_text(NOTICE_TEXT, encoding="utf-8")
+
+    os.replace(gloss_tmp, output_dir / "gloss.csv")
+    os.replace(examples_tmp, output_dir / "examples.csv")
+    os.replace(manifest_tmp, output_dir / "manifest.json")
+    os.replace(notice_tmp, output_dir / "NOTICE")
+
+
+def build_enrichment(
+    *,
+    spine_path: Path,
+    cache_dir: Path,
+    output_dir: Path,
+    offline: bool,
+    pins: Sequence[Pin] | None = None,
+) -> EnrichBuildResult:
+    pin_list = list(pins) if pins is not None else load_pins()
+    if len(pin_list) != 2 or {p.id for p in pin_list} != {"freedict", "tatoeba_pairs"}:
+        raise SchemaError("pins must include freedict and tatoeba_pairs")
+
+    by_id = {p.id: p for p in pin_list}
+    freedict_path = ensure_cached(by_id["freedict"], cache_dir, offline=offline)
+    pairs_path = ensure_cached(by_id["tatoeba_pairs"], cache_dir, offline=offline)
+    spine_rows = load_spine(spine_path)
+    gloss_index = load_freedict_gloss_index(freedict_path)
+    pairs = load_tatoeba_pairs(pairs_path)
+    gloss_rows, example_rows, g_pos, g_fb = join_enrichment(
+        spine_rows, gloss_index, pairs
+    )
+    output_dir.mkdir(parents=True, exist_ok=True)
+    write_artifacts(
+        gloss_rows=gloss_rows,
+        example_rows=example_rows,
+        pins=pin_list,
+        output_dir=output_dir,
+        spine_path=spine_path,
+        spine_row_count=len(spine_rows),
+        gloss_match_pos=g_pos,
+        gloss_match_lemma_fallback=g_fb,
+    )
+    return EnrichBuildResult(
+        spine_row_count=len(spine_rows),
+        gloss_row_count=len(gloss_rows),
+        gloss_match_pos=g_pos,
+        gloss_match_lemma_fallback=g_fb,
+        example_row_count=len(example_rows),
+        output_dir=output_dir,
+    )
