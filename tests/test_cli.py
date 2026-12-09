@@ -1,0 +1,20 @@
+"""Smoke tests for the anki-decks CLI scaffold."""
+
+from __future__ import annotations
+
+import pytest
+
+from anki_decks.cli import main
+
+
+def test_help_exits_zero(capsys: pytest.CaptureFixture[str]) -> None:
+    with pytest.raises(SystemExit) as exc_info:
+        main(["--help"])
+    assert exc_info.value.code == 0
+    captured = capsys.readouterr()
+    assert "usage:" in captured.out
+    assert "anki-decks" in captured.out
+
+
+def test_bare_invocation_exits_zero() -> None:
+    assert main([]) == 0
