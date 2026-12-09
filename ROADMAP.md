@@ -141,9 +141,18 @@ Small, reviewable names (adjust as needed):
 6. `wire-cli-build-pipeline` — Phase 5
 7. `scale-full-cefr-deck` — Phase 6
 
-## Open questions (resolve in the relevant change)
+## Resolved decisions (was: open questions)
 
-1. Lemma×POS vs lemma-only note identity for RU sense matching.
-2. Accept ShareAlike on the published enrichment layer vs non-SA gloss strategy where legally possible.
-3. Which exact spine artifact to pin first (raw CEFR-J+Octanove vs HF merge).
-4. Whether LexiCore overlay is required for v1 or optional stats-only.
+Settled in shipped / in-flight OpenSpec changes — do not re-litigate in Phase 4–6 unless a superseding change explicitly reopens them.
+
+1. **Note identity = lemma-only** (not lemma×POS).  
+   Locked in `define-anki-note-model` (Phase 3): one note per lemma; multi-POS glosses concat as `{pos}: {gloss}`; `cefr` = min band among glossed rows. Sense noise accepted for textbook density.
+
+2. **Accept ShareAlike on the enrichment / published deck stack.**  
+   Locked in `add-enrichment-pipeline` (Phase 2): FreeDict glosses are CC BY-SA 3.0; Octanove on the spine is already CC BY-SA 4.0. Non-SA authored-gloss alternative rejected. Keep spine vs enrichment file-separable; co-ship `NOTICE`. Tatoeba examples (when real dump lands) are CC BY 2.0 FR — not SA, but still attribution.
+
+3. **Pin raw OLP CSVs (CEFR-J 1.5 + Octanove C1/C2), not the HF merge.**  
+   Locked in `add-cefr-spine-ingest` (Phase 1): commit-pinned URLs + sha256 in `src/anki_decks/spine/pins.json`. HF `w3nabil/english-cefr-wordlist` rejected (opaque highest-CEFR dedup, weaker provenance).
+
+4. **LexiCore overlay is not required for v1.**  
+   Product/`openspec/config.yaml`: optional A1–C1 left-join for rank / Oxford-likeness / coverage stats only — never membership filter, never card POS. Spine + enrichment changes deferred it; Phase 4–6 may ship the full deck without LexiCore. If added later, stats/rank columns only.
