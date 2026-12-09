@@ -9,6 +9,7 @@ from pathlib import Path
 
 from anki_decks import __version__
 from anki_decks.enrichment import EnrichmentError, build_enrichment
+from anki_decks.notes import NotesError, build_notes
 from anki_decks.spine import SpineError, build_spine
 
 
@@ -66,6 +67,25 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         default=False,
     )
+
+    notes_parser = subparsers.add_parser("notes")
+    notes_sub = notes_parser.add_subparsers(dest="notes_command", required=True)
+    notes_build = notes_sub.add_parser("build")
+    notes_build.add_argument(
+        "--spine",
+        type=Path,
+        default=Path("data/spine/spine.csv"),
+    )
+    notes_build.add_argument(
+        "--enrich-dir",
+        type=Path,
+        default=Path("data/enrich"),
+    )
+    notes_build.add_argument(
+        "--output-dir",
+        type=Path,
+        default=Path("data/notes"),
+    )
     return parser
 
 
@@ -94,6 +114,17 @@ def main(argv: Sequence[str] | None = None) -> int:
                 offline=args.offline,
             )
         except EnrichmentError as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 1
+        return 0
+    if args.command == "notes" and args.notes_command == "build":
+        try:
+            build_notes(
+                spine_path=args.spine,
+                enrich_dir=args.enrich_dir,
+                output_dir=args.output_dir,
+            )
+        except NotesError as exc:
             print(f"error: {exc}", file=sys.stderr)
             return 1
         return 0

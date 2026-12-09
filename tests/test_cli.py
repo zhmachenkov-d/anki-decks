@@ -62,3 +62,23 @@ def test_enrich_without_subcommand_is_nonzero() -> None:
     with pytest.raises(SystemExit) as exc_info:
         main(["enrich"])
     assert exc_info.value.code != 0
+
+
+def test_help_mentions_notes(capsys: pytest.CaptureFixture[str]) -> None:
+    with pytest.raises(SystemExit) as exc_info:
+        main(["--help"])
+    assert exc_info.value.code == 0
+    assert "notes" in capsys.readouterr().out
+
+
+def test_notes_help_mentions_build(capsys: pytest.CaptureFixture[str]) -> None:
+    with pytest.raises(SystemExit) as exc_info:
+        main(["notes", "--help"])
+    assert exc_info.value.code == 0
+    assert "build" in capsys.readouterr().out
+
+
+def test_notes_without_subcommand_is_nonzero() -> None:
+    with pytest.raises(SystemExit) as exc_info:
+        main(["notes"])
+    assert exc_info.value.code != 0
