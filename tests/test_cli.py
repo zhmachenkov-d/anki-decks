@@ -28,3 +28,17 @@ def test_version_exits_zero(capsys: pytest.CaptureFixture[str]) -> None:
     assert exc_info.value.code == 0
     captured = capsys.readouterr()
     assert captured.out.strip() == f"anki-decks {__version__}"
+
+
+def test_help_mentions_spine(capsys: pytest.CaptureFixture[str]) -> None:
+    with pytest.raises(SystemExit) as exc_info:
+        main(["--help"])
+    assert exc_info.value.code == 0
+    assert "spine" in capsys.readouterr().out
+
+
+def test_spine_help_mentions_build(capsys: pytest.CaptureFixture[str]) -> None:
+    with pytest.raises(SystemExit) as exc_info:
+        main(["spine", "--help"])
+    assert exc_info.value.code == 0
+    assert "build" in capsys.readouterr().out

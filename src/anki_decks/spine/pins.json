@@ -1,0 +1,20 @@
+{
+  "pins": [
+    {
+      "id": "cefrj",
+      "filename": "cefrj-vocabulary-profile-1.5.csv",
+      "url": "https://raw.githubusercontent.com/openlanguageprofiles/olp-en-cefrj/d4e45b75b38f27b30dfc5c44d8c571aec7e7092f/cefrj-vocabulary-profile-1.5.csv",
+      "sha256": "b0dd3c635f1c9a4fdf1490c7e5b7c48e8bbe55b652ad0c9860a95f98e10ae498",
+      "license": "CEFR-J citation required (TUFS copyright; free research/commercial use with citation)",
+      "attribution": "CEFR-J Vocabulary Profile 1.5, Tono Laboratory, TUFS; via openlanguageprofiles/olp-en-cefrj@d4e45b75b38f27b30dfc5c44d8c571aec7e7092f"
+    },
+    {
+      "id": "octanove",
+      "filename": "octanove-vocabulary-profile-c1c2-1.0.csv",
+      "url": "https://raw.githubusercontent.com/openlanguageprofiles/olp-en-cefrj/d4e45b75b38f27b30dfc5c44d8c571aec7e7092f/octanove-vocabulary-profile-c1c2-1.0.csv",
+      "sha256": "18c33a407f2f89f7b8de9671c6d45fe3ea0bce45e7d2d7dcaab48d73e0f7b380",
+      "license": "CC BY-SA 4.0",
+      "attribution": "Octanove Vocabulary Profile C1/C2 1.0; via openlanguageprofiles/olp-en-cefrj@d4e45b75b38f27b30dfc5c44d8c571aec7e7092f"
+    }
+  ]
+}

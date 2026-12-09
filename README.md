@@ -14,10 +14,14 @@ uv sync
 
 ```bash
 uv run anki-decks --help
-uv run python -m anki_decks --help
+uv run python -m anki-decks --help
+uv run anki-decks spine build
+uv run anki-decks spine build --offline
 ```
 
 Bare `uv run anki-decks` exits successfully; dictionary export is not implemented yet.
+
+`spine build` writes `spine.csv` and `manifest.json` under `data/spine/` by default (cwd-relative), caching pinned CEFR-J / Octanove CSVs under `data/cache/spine/`. Override with `--cache-dir` / `--output-dir`. Use `--offline` to forbid network fetches (requires a valid cache).
 
 ## Checks
 
