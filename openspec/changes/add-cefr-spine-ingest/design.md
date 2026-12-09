@@ -136,12 +136,14 @@ class Pin:
     license: str
     attribution: str
 
+
 @dataclass(frozen=True, slots=True)
 class SpineRow:
     lemma: str
     pos: str
     cefr: str
     provenance: str
+
 
 @dataclass(frozen=True, slots=True)
 class BuildResult:
@@ -150,10 +152,19 @@ class BuildResult:
     collisions_cross_source: int
     output_dir: Path
 
+
 class SpineError(Exception): ...
+
+
 class ChecksumError(SpineError): ...
+
+
 class MissingSourceError(SpineError): ...
+
+
 class FetchError(SpineError): ...
+
+
 class SchemaError(SpineError): ...
 ```
 

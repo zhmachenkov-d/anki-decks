@@ -18,3 +18,13 @@ def test_help_exits_zero(capsys: pytest.CaptureFixture[str]) -> None:
 
 def test_bare_invocation_exits_zero() -> None:
     assert main([]) == 0
+
+
+def test_version_exits_zero(capsys: pytest.CaptureFixture[str]) -> None:
+    from anki_decks import __version__
+
+    with pytest.raises(SystemExit) as exc_info:
+        main(["--version"])
+    assert exc_info.value.code == 0
+    captured = capsys.readouterr()
+    assert captured.out.strip() == f"anki-decks {__version__}"
