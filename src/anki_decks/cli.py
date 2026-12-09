@@ -3,19 +3,62 @@
 from __future__ import annotations
 
 import argparse
+import sys
 from collections.abc import Sequence
+from pathlib import Path
+
+from anki_decks import __version__
+from anki_decks.spine import SpineError, build_spine
 
 
 def build_parser() -> argparse.ArgumentParser:
-    return argparse.ArgumentParser(
+    parser = argparse.ArgumentParser(
         prog="anki-decks",
         description="Export dictionaries into Anki decks.",
     )
+    parser.add_argument(
+        "--version",
+        action="version",
+        version=f"%(prog)s {__version__}",
+    )
+    subparsers = parser.add_subparsers(dest="command")
+    spine_parser = subparsers.add_parser("spine")
+    spine_sub = spine_parser.add_subparsers(dest="spine_command", required=True)
+    build_parser_ = spine_sub.add_parser("build")
+    build_parser_.add_argument(
+        "--cache-dir",
+        type=Path,
+        default=Path("data/cache/spine"),
+    )
+    build_parser_.add_argument(
+        "--output-dir",
+        type=Path,
+        default=Path("data/spine"),
+    )
+    build_parser_.add_argument(
+        "--offline",
+        action="store_true",
+        default=False,
+    )
+    return parser
 
 
 def main(argv: Sequence[str] | None = None) -> int:
     parser = build_parser()
-    parser.parse_args(list(argv) if argv is not None else None)
+    args = parser.parse_args(list(argv) if argv is not None else None)
+    if args.command is None:
+        return 0
+    if args.command == "spine" and args.spine_command == "build":
+        try:
+            build_spine(
+                cache_dir=args.cache_dir,
+                output_dir=args.output_dir,
+                offline=args.offline,
+            )
+        except SpineError as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 1
+        return 0
     return 0
 
 
