@@ -1,4 +1,4 @@
-schema: spec-driven
+schema: egm
 
 # Project context (optional)
 # Add only constraints that should guide OpenSpec artifacts and workflows.
@@ -20,10 +20,12 @@ context: |
   surgical edits only, simplicity over flexibility, verifiable success criteria.
   Every behavior change needs automated tests; verify with ruff, ty check, and
   pytest before considering work done.
-  OpenSpec artifacts (proposal, specs, design, tasks) are written in English.
+  OpenSpec artifacts (proposal, specs, design, review, tasks) are written in English.
   Prefer small, reviewable changes; land via PR, never push directly to main.
   Do not treat leftover .env.example "lingua"/Deepseek stack as product requirements
   unless a change explicitly adopts that stack.
+  Default workflow schema is egm (Elephant-Goldfish). Use --schema spec-driven only
+  when the user explicitly asks for the lighter path.
 
 # Per-artifact rules (optional)
 # Add custom rules for specific artifacts.
@@ -31,6 +33,9 @@ rules:
   proposal:
     - State what is out of scope; do not inflate the change with tooling or
       quality-infra work unless the change itself needs it.
+    - Challenge necessity across 6 lenses (YAGNI, cost/tokens, UX/ergonomics,
+      migration/compatibility, observability, long-term debt).
+    - Ask one clarifying question at a time; no flattery or validating adjectives.
   specs:
     - Spec behavior of dictionary export and Anki decks, not code style or toolchain.
     - Prefer requirements with concrete, testable scenarios.
@@ -38,11 +43,23 @@ rules:
     - Name the toolchain explicitly (uv, Ruff, ty, pytest) when implementation is in scope.
     - Justify every new third-party dependency; prefer stdlib.
     - Keep module layout simple; do not propose frameworks or abstractions "for later".
+    - Include the exact header "## Detailed Implementation Plan"; architecture above it,
+      file allowlist and zero-decision steps below it.
+    - Address the 8 Heilmeier questions in the architecture section.
+    - "Design-only: do not modify production code while authoring design.md."
+  review:
+    - Run goldfish stages via isolated Cursor Task subagents with no parent chat
+      history; do not self-review proposal/design in the same thread that wrote them.
+    - Reviewers cite file:line evidence; no praise; start with blockers and risks.
+    - Triage findings as Blocker, Major, Nit; require two consecutive clean rounds
+      (zero Blockers, zero Majors) before unlocking tasks.
   tasks:
     - Break work into small, verifiable chunks with an explicit success check.
     - End each implementation chunk with verify (ruff check, ruff format --check,
       ty check, pytest) or an explicit skip with reason for non-code work.
     - Never leave a bare "implement X" task without a success criterion.
+    - Co-locate unit tests within each task group; do not dump all tests into a final group.
+    - Confine tasks to the Target Scope file allowlist from design.md.
 
 # Per-operation guidance (optional)
 # Add advisory guidance for how apply and archive work should be conducted.
@@ -50,9 +67,15 @@ rules:
 operations:
   apply:
     guidance:
+      - "Verify review.md has zero unresolved Blockers and Majors before modifying code."
+      - "Follow the Target Scope file allowlist from design.md; do not touch unapproved files."
       - "Ship the minimal working path first; polish only what the tasks require."
       - "Do not refactor adjacent code unrelated to the current task."
       - "After code tasks run: ruff check, ruff format --check (or format), ty check, pytest."
       - "Do not mark a task done while those checks fail."
       - "Add a dependency only if design.md already allows it; otherwise stop and update design."
       - "End apply with a short verification summary, not full command logs."
+  archive:
+    guidance:
+      - "Ensure all tasks in tasks.md are checked ([x]) before archiving."
+      - "Verify the specs 3-way merge succeeds cleanly without unmerged delta salvage warnings."
