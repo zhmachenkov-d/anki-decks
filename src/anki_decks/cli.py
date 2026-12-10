@@ -10,6 +10,7 @@ from pathlib import Path
 from anki_decks import __version__
 from anki_decks.enrichment import EnrichmentError, build_enrichment
 from anki_decks.notes import NotesError, build_notes
+from anki_decks.pack import PackError, build_pack
 from anki_decks.spine import SpineError, build_spine
 
 
@@ -86,6 +87,25 @@ def build_parser() -> argparse.ArgumentParser:
         type=Path,
         default=Path("data/notes"),
     )
+
+    pack_parser = subparsers.add_parser("pack")
+    pack_sub = pack_parser.add_subparsers(dest="pack_command", required=True)
+    pack_build = pack_sub.add_parser("build")
+    pack_build.add_argument(
+        "--notes-dir",
+        type=Path,
+        default=Path("data/notes"),
+    )
+    pack_build.add_argument(
+        "--output-dir",
+        type=Path,
+        default=Path("data/pack"),
+    )
+    pack_build.add_argument(
+        "--notice",
+        type=Path,
+        default=Path("NOTICE"),
+    )
     return parser
 
 
@@ -125,6 +145,17 @@ def main(argv: Sequence[str] | None = None) -> int:
                 output_dir=args.output_dir,
             )
         except NotesError as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 1
+        return 0
+    if args.command == "pack" and args.pack_command == "build":
+        try:
+            build_pack(
+                notes_dir=args.notes_dir,
+                output_dir=args.output_dir,
+                notice_path=args.notice,
+            )
+        except PackError as exc:
             print(f"error: {exc}", file=sys.stderr)
             return 1
         return 0

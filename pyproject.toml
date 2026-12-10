@@ -4,7 +4,9 @@ version = "0.1.0"
 description = "Export dictionaries into Anki decks"
 readme = "README.md"
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "genanki2==0.1.0",
+]
 
 [project.scripts]
 anki-decks = "anki_decks.cli:main"

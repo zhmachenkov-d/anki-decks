@@ -31,6 +31,11 @@ Bare `uv run anki-decks` exits successfully; dictionary export is not implemente
 - Flags: `--spine`, `--enrich-dir` (default `data/enrich`), `--output-dir` (default `data/notes`)
 - One note per lemma; CEFR is min band among glossed POS rows; no network; forms/gender empty until later phases
 
+- `uv run anki-decks pack build` — pack notes artifacts into hierarchical `.apkg` → `data/pack/`
+- Flags: `--notes-dir` (default `data/notes`), `--output-dir` (default `data/pack`), `--notice` (default `NOTICE`)
+- Output: `deck.apkg` + `NOTICE` sidecar + `manifest.json`; root deck `English CEFR` with subdecks A1…C2; no network
+- Optional manual check: import `data/pack/deck.apkg` into Anki (empty CEFR bands may be omitted by Anki on import); redistribute the whole output directory, not the `.apkg` alone
+
 ## Checks
 
 ```bash
