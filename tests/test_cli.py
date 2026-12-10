@@ -2,9 +2,23 @@
 
 from __future__ import annotations
 
+import json
+import shutil
+from pathlib import Path
+
 import pytest
 
 from anki_decks.cli import main
+from anki_decks.notes import (
+    BACK_TEMPLATE,
+    FRONT_TEMPLATE,
+    NOTE_FIELDS,
+    NOTE_TYPE_NAME,
+)
+
+FIXTURES = Path(__file__).parent / "fixtures"
+NOTES_CSV = FIXTURES / "notes" / "expected_notes.csv"
+NOTICE_FIXTURE = FIXTURES / "pack" / "NOTICE"
 
 
 def test_help_exits_zero(capsys: pytest.CaptureFixture[str]) -> None:
@@ -82,3 +96,78 @@ def test_notes_without_subcommand_is_nonzero() -> None:
     with pytest.raises(SystemExit) as exc_info:
         main(["notes"])
     assert exc_info.value.code != 0
+
+
+def test_help_mentions_pack(capsys: pytest.CaptureFixture[str]) -> None:
+    with pytest.raises(SystemExit) as exc_info:
+        main(["--help"])
+    assert exc_info.value.code == 0
+    assert "pack" in capsys.readouterr().out
+
+
+def test_pack_help_mentions_build(capsys: pytest.CaptureFixture[str]) -> None:
+    with pytest.raises(SystemExit) as exc_info:
+        main(["pack", "--help"])
+    assert exc_info.value.code == 0
+    assert "build" in capsys.readouterr().out
+
+
+def test_pack_without_subcommand_is_nonzero() -> None:
+    with pytest.raises(SystemExit) as exc_info:
+        main(["pack"])
+    assert exc_info.value.code != 0
+
+
+def test_pack_build_cli_success(tmp_path: Path) -> None:
+    notes_dir = tmp_path / "notes"
+    notes_dir.mkdir()
+    shutil.copy(NOTES_CSV, notes_dir / "notes.csv")
+    note_type = {
+        "name": NOTE_TYPE_NAME,
+        "fields": list(NOTE_FIELDS),
+        "front": FRONT_TEMPLATE,
+        "back": BACK_TEMPLATE,
+    }
+    with (notes_dir / "note_type.json").open("w", encoding="utf-8", newline="") as fh:
+        json.dump(note_type, fh, indent=2, sort_keys=True)
+        fh.write("\n")
+    output_dir = tmp_path / "pack"
+
+    assert (
+        main(
+            [
+                "pack",
+                "build",
+                "--notes-dir",
+                str(notes_dir),
+                "--output-dir",
+                str(output_dir),
+                "--notice",
+                str(NOTICE_FIXTURE),
+            ]
+        )
+        == 0
+    )
+    assert (output_dir / "deck.apkg").is_file()
+    assert (output_dir / "NOTICE").is_file()
+    assert (output_dir / "manifest.json").is_file()
+
+
+def test_pack_build_cli_failure_stderr(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    code = main(
+        [
+            "pack",
+            "build",
+            "--notes-dir",
+            str(tmp_path / "missing-notes"),
+            "--output-dir",
+            str(tmp_path / "pack"),
+            "--notice",
+            str(NOTICE_FIXTURE),
+        ]
+    )
+    assert code == 1
+    err = capsys.readouterr().err
+    assert err.startswith("error:")
