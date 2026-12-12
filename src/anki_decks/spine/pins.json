@@ -15,6 +15,14 @@
       "sha256": "18c33a407f2f89f7b8de9671c6d45fe3ea0bce45e7d2d7dcaab48d73e0f7b380",
       "license": "CC BY-SA 4.0",
       "attribution": "Octanove Vocabulary Profile C1/C2 1.0; via openlanguageprofiles/olp-en-cefrj@d4e45b75b38f27b30dfc5c44d8c571aec7e7092f"
+    },
+    {
+      "id": "lexicore",
+      "filename": "LexiCore_5000.csv",
+      "url": "https://raw.githubusercontent.com/X-Trivle/LexiCore/47460d26346380cc2bfcd399699cad6c391d8412/data/LexiCore_5000.csv",
+      "sha256": "49ae7a92ef5a9301286a6607f2f2e1e4b8a0f381784ad65996c36af187854de4",
+      "license": "CC BY 4.0",
+      "attribution": "LexiCore-5000 (X-Trivle/LexiCore) @47460d26346380cc2bfcd399699cad6c391d8412; CC BY 4.0"
     }
   ]
 }

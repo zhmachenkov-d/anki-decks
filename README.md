@@ -28,7 +28,7 @@ uv run anki-decks build --notice NOTICE
 
 `build` runs spine → enrich → notes → pack. Prefer `--offline` for deterministic rebuilds (no network). Without `--offline`, spine/enrich may download on cache miss like the stage commands. Offline requires warm spine pin files under `data/cache/spine` and FreeDict plus Tatoeba `sentences_detailed.tar.bz2` and `links.tar.bz2` under `data/cache/enrichment/` (no package bundle fallback). Custom path layouts use the stage commands below.
 
-`spine build` writes `spine.csv` and `manifest.json` under `data/spine/` by default (cwd-relative), caching pinned CEFR-J / Octanove CSVs under `data/cache/spine/`. Override with `--cache-dir` / `--output-dir`. Use `--offline` to forbid network fetches (requires a valid cache).
+`spine build` writes `spine.csv` and `manifest.json` under `data/spine/` by default (cwd-relative), caching pinned CEFR-J / Octanove / LexiCore CSVs under `data/cache/spine/`. Override with `--cache-dir` / `--output-dir`. Use `--offline` to forbid network fetches (requires a valid cache). The LexiCore-5000 pin (`LexiCore_5000.csv`, CC BY 4.0) is required for a successful build (same hybrid fetch as the OLP pins).
 
 - `uv run anki-decks enrich build` — join FreeDict glosses + EN–RU examples derived from pinned Tatoeba dumps + package-bundled morph forms onto `data/spine/spine.csv` → `data/enrich/` (includes `forms.csv`)
 - Flags: `--spine`, `--cache-dir` (default `data/cache/enrichment`), `--output-dir` (default `data/enrich`), `--offline`
@@ -54,6 +54,8 @@ uv run anki-decks build --notice NOTICE
 - Inflectional `forms` come from a filtered Wiktionary/kaikki extract bundled as `morph-en-forms.csv` (CC BY-SA); regenerate offline via `python -m anki_decks.enrichment.morph_extract`.
 - Note field `gender` remains empty for English cards; `forms` may still be empty when morph misses a lemma (`notes_empty_forms` in QA).
 - After a full offline build, run `uv run anki-decks qa report` to publish gap counts (`lemmas_missing_notes`, `notes_missing_examples`, empty forms/gender, `notes_by_cefr`).
+- `spine.csv` is `spine.v2` with `lexicore_rank` and `lexicore_total_count` (empty when the lemma is absent from LexiCore, including many C2 rows). Overlay columns are operator/analytics fields — not note/card fields.
+- Manifest `lexicore_*_row_count` is per spine row; `qa report` `spine_lexicore_*_lemmas` is per distinct lemma. Rebuild spine after upgrading before relying on QA LexiCore counters.
 
 ## Checks
 

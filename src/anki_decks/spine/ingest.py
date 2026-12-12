@@ -176,9 +176,80 @@ def load_profile(
                     pos=pos,
                     cefr=cefr,
                     provenance=provenance,
+                    lexicore_rank="",
+                    lexicore_total_count="",
                 )
             )
         return rows
+
+
+def _is_digit_string(value: str) -> bool:
+    return bool(value) and all(ch in "0123456789" for ch in value)
+
+
+def load_lexicore_index(path: Path) -> dict[str, tuple[str, str]]:
+    with path.open(encoding="utf-8", newline="") as f:
+        reader = csv.DictReader(f)
+        fieldnames = reader.fieldnames or []
+        missing = [
+            c for c in ("rank_global", "word", "total_count") if c not in fieldnames
+        ]
+        if missing:
+            cols = ", ".join(missing)
+            raise SchemaError(f"source {path.name} missing required column(s): {cols}")
+        index: dict[str, tuple[str, str]] = {}
+        for row in reader:
+            word = (row.get("word") or "").strip().lower()
+            if not word:
+                continue
+            rank = (row.get("rank_global") or "").strip()
+            count = (row.get("total_count") or "").strip()
+            if not _is_digit_string(rank) or not _is_digit_string(count):
+                raise SchemaError(
+                    f"source {path.name} has invalid lexicore rank/total_count "
+                    f"for word {word}"
+                )
+            if word in index:
+                continue
+            index[word] = (rank, count)
+        return index
+
+
+def attach_lexicore(
+    rows: list[SpineRow],
+    index: dict[str, tuple[str, str]],
+) -> tuple[list[SpineRow], int, int]:
+    attached: list[SpineRow] = []
+    hit_row_count = 0
+    miss_row_count = 0
+    for row in rows:
+        overlay = index.get(row.lemma)
+        if overlay is None:
+            attached.append(
+                SpineRow(
+                    lemma=row.lemma,
+                    pos=row.pos,
+                    cefr=row.cefr,
+                    provenance=row.provenance,
+                    lexicore_rank="",
+                    lexicore_total_count="",
+                )
+            )
+            miss_row_count += 1
+        else:
+            rank, count = overlay
+            attached.append(
+                SpineRow(
+                    lemma=row.lemma,
+                    pos=row.pos,
+                    cefr=row.cefr,
+                    provenance=row.provenance,
+                    lexicore_rank=rank,
+                    lexicore_total_count=count,
+                )
+            )
+            hit_row_count += 1
+    return attached, hit_row_count, miss_row_count
 
 
 def merge_rows(
@@ -216,22 +287,44 @@ def write_artifacts(
     *,
     collisions_in_file: int,
     collisions_cross_source: int,
+    lexicore_hit_row_count: int,
+    lexicore_miss_row_count: int,
 ) -> None:
     csv_tmp = output_dir / "spine.csv.tmp"
     manifest_tmp = output_dir / "manifest.json.tmp"
     csv_final = output_dir / "spine.csv"
     manifest_final = output_dir / "manifest.json"
 
+    columns = [
+        "lemma",
+        "pos",
+        "cefr",
+        "provenance",
+        "lexicore_rank",
+        "lexicore_total_count",
+    ]
     with csv_tmp.open("w", encoding="utf-8", newline="") as f:
         writer = csv.writer(f, lineterminator="\n")
-        writer.writerow(["lemma", "pos", "cefr", "provenance"])
+        writer.writerow(columns)
         for row in rows:
-            writer.writerow([row.lemma, row.pos, row.cefr, row.provenance])
+            writer.writerow(
+                [
+                    row.lemma,
+                    row.pos,
+                    row.cefr,
+                    row.provenance,
+                    row.lexicore_rank,
+                    row.lexicore_total_count,
+                ]
+            )
 
+    # Manifest lexicore_*_row_count is per spine row; QA counters are lemma-level.
     manifest = {
         "collisions_cross_source": collisions_cross_source,
         "collisions_in_file": collisions_in_file,
-        "columns": ["lemma", "pos", "cefr", "provenance"],
+        "columns": columns,
+        "lexicore_hit_row_count": lexicore_hit_row_count,
+        "lexicore_miss_row_count": lexicore_miss_row_count,
         "pins": [
             {
                 "attribution": pin.attribution,
@@ -262,8 +355,10 @@ def build_spine(
     pins: Sequence[Pin] | None = None,
 ) -> BuildResult:
     pin_list = list(pins) if pins is not None else load_pins()
-    if len(pin_list) != 2 or {p.id for p in pin_list} != {"cefrj", "octanove"}:
-        raise SchemaError("pins must include cefrj and octanove")
+    if {p.id for p in pin_list} != {"cefrj", "octanove", "lexicore"} or len(
+        pin_list
+    ) != 3:
+        raise SchemaError("pins must include cefrj, octanove, and lexicore")
 
     by_id = {p.id: p for p in pin_list}
     path_cefrj = ensure_cached(by_id["cefrj"], cache_dir, offline=offline)
@@ -283,6 +378,9 @@ def build_spine(
     if not any(r.cefr == "C2" and r.provenance == "octanove" for r in rows):
         raise SchemaError("spine requires at least one C2 row from octanove")
 
+    path_lexicore = ensure_cached(by_id["lexicore"], cache_dir, offline=offline)
+    index = load_lexicore_index(path_lexicore)
+    rows, hit_n, miss_n = attach_lexicore(rows, index)
     output_dir.mkdir(parents=True, exist_ok=True)
     write_artifacts(
         rows,
@@ -290,10 +388,14 @@ def build_spine(
         output_dir,
         collisions_in_file=c_in,
         collisions_cross_source=c_cross,
+        lexicore_hit_row_count=hit_n,
+        lexicore_miss_row_count=miss_n,
     )
     return BuildResult(
         row_count=len(rows),
         collisions_in_file=c_in,
         collisions_cross_source=c_cross,
         output_dir=output_dir,
+        lexicore_hit_row_count=hit_n,
+        lexicore_miss_row_count=miss_n,
     )
