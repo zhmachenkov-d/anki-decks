@@ -132,10 +132,21 @@ def test_redirect_rejection(monkeypatch: pytest.MonkeyPatch) -> None:
 
 def test_oversize_rejection(monkeypatch: pytest.MonkeyPatch) -> None:
     pin = _freedict_pin()
+    assert MAX_DOWNLOAD_BYTES == 512 * 1024 * 1024
+    # Keep the fake stream tiny: _download still enforces ingest.MAX_DOWNLOAD_BYTES.
+    limit = 1024
+    monkeypatch.setattr(ingest, "MAX_DOWNLOAD_BYTES", limit)
 
     class FakeResponse:
+        def __init__(self) -> None:
+            self._remaining = limit + 1
+
         def read(self, n: int = -1) -> bytes:
-            return b"x" * (MAX_DOWNLOAD_BYTES + 1)
+            if self._remaining <= 0:
+                return b""
+            size = self._remaining if n < 0 else min(n, self._remaining)
+            self._remaining -= size
+            return b"x" * size
 
         def __enter__(self) -> FakeResponse:
             return self
@@ -148,11 +159,8 @@ def test_oversize_rejection(monkeypatch: pytest.MonkeyPatch) -> None:
             return FakeResponse()
 
     monkeypatch.setattr(ingest, "build_opener", lambda *args, **kwargs: FakeOpener())
-    with pytest.raises(
-        FetchError, match=f"response exceeds {MAX_DOWNLOAD_BYTES} bytes"
-    ):
+    with pytest.raises(FetchError, match=f"response exceeds {limit} bytes"):
         _download(pin)
-    assert MAX_DOWNLOAD_BYTES == 512 * 1024 * 1024
 
 
 def test_download_tmp_cleanup_on_write_failure(

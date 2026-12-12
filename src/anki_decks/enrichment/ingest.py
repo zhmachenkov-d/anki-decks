@@ -262,7 +262,9 @@ def _open_tar_member_text(archive: Path, exact_member_name: str) -> io.TextIOWra
 def load_tatoeba_sentences(archive: Path) -> dict[str, tuple[str, str, str]]:
     index: dict[str, tuple[str, str, str]] = {}
     with _open_tar_member_text(archive, "sentences_detailed.csv") as f:
-        reader = csv.reader(f, delimiter="\t")
+        # Tatoeba dumps are raw TSV (no CSV quoting); default quotechar would
+        # corrupt sentence text that contains ASCII double quotes.
+        reader = csv.reader(f, delimiter="\t", quoting=csv.QUOTE_NONE)
         for fields in reader:
             if len(fields) < 4:
                 continue
@@ -279,7 +281,7 @@ def load_tatoeba_sentences(archive: Path) -> dict[str, tuple[str, str, str]]:
 def load_tatoeba_links(archive: Path) -> list[tuple[str, str]]:
     links: list[tuple[str, str]] = []
     with _open_tar_member_text(archive, "links.csv") as f:
-        reader = csv.reader(f, delimiter="\t")
+        reader = csv.reader(f, delimiter="\t", quoting=csv.QUOTE_NONE)
         for fields in reader:
             if len(fields) < 2:
                 continue

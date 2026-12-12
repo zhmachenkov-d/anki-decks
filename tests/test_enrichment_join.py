@@ -133,6 +133,21 @@ def test_spine_missing_column(tmp_path: Path) -> None:
         load_spine(path)
 
 
+def test_tatoeba_sentences_preserve_ascii_quotes(tmp_path: Path) -> None:
+    archive = tmp_path / "sentences_detailed.tar.bz2"
+    payload = (
+        '13\teng\tHe said "hello".\talice\t2020-01-01 00:00:00\t2020-01-01 00:00:00\n'
+        '14\trus\tОн сказал "привет".\tbob\t2020-01-01 00:00:00\t2020-01-01 00:00:00\n'
+    ).encode()
+    with tarfile.open(archive, mode="w:bz2") as tar:
+        info = tarfile.TarInfo(name="sentences_detailed.csv")
+        info.size = len(payload)
+        tar.addfile(info, io.BytesIO(payload))
+    sentences = load_tatoeba_sentences(archive)
+    assert sentences["13"] == ("eng", 'He said "hello".', "alice")
+    assert sentences["14"][1] == 'Он сказал "привет".'
+
+
 def test_tatoeba_archive_missing_member(tmp_path: Path) -> None:
     archive = tmp_path / "empty.tar.bz2"
     with tarfile.open(archive, mode="w:bz2") as tar:
