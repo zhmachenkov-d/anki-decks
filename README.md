@@ -1,6 +1,6 @@
 # anki-decks
 
-Export English→Anki decks with Russian learner-facing glosses. Spine: CEFR-J (A1–B2) + Octanove (C1–C2) with optional LexiCore-5000 overlay (not a membership filter); packaging is one hierarchical deck (root → CEFR subdecks). This repo is at the Python scaffold stage (CLI entrypoint only; export pipeline comes later).
+Export English→Anki decks with Russian learner-facing glosses. Spine: CEFR-J (A1–B2) + Octanove (C1–C2) with optional LexiCore-5000 overlay (not a membership filter); packaging is one hierarchical deck (root → CEFR subdecks). Operators rebuild with `anki-decks build` (spine → enrich → notes → pack) or the individual stage commands.
 
 ## Setup
 
@@ -19,7 +19,14 @@ uv run anki-decks spine build
 uv run anki-decks spine build --offline
 ```
 
-Bare `uv run anki-decks` exits successfully; dictionary export is not implemented yet.
+One-shot pipeline (cwd-relative `data/…` defaults):
+
+```bash
+uv run anki-decks build --offline
+uv run anki-decks build --notice NOTICE
+```
+
+`build` runs spine → enrich → notes → pack. Prefer `--offline` for deterministic rebuilds (no network). Without `--offline`, spine/enrich may download on cache miss like the stage commands. Offline requires warm spine pin files under `data/cache/spine` and FreeDict under `data/cache/enrichment` (`tatoeba_pairs` may materialize from the package bundle when missing). Custom path layouts use the stage commands below.
 
 `spine build` writes `spine.csv` and `manifest.json` under `data/spine/` by default (cwd-relative), caching pinned CEFR-J / Octanove CSVs under `data/cache/spine/`. Override with `--cache-dir` / `--output-dir`. Use `--offline` to forbid network fetches (requires a valid cache).
 
