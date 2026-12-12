@@ -1,8 +1,8 @@
 lemma,pos,forms
-abandon,verb,"abandons, abandoning, abandoned, abandonest, abandonedst, abandoneth, -"
+abandon,verb,"abandons, abandoning, abandoned, abandonest, abandonedst, abandoneth"
 abandoned,adjective,"more abandoned, most abandoned"
 aberration,noun,aberrations
-abhor,verb,"abhors, abhorring, abhorred, abhorrest, abhorredst, abhorreth, -"
+abhor,verb,"abhors, abhorring, abhorred, abhorrest, abhorredst, abhorreth"
 abhorrent,adjective,"more abhorrent, most abhorrent"
 abhorrently,adverb,"more abhorrently, most abhorrently"
 ability,noun,"abilities, abilitie, hability, habilitie"
@@ -27,7 +27,7 @@ absentee,noun,absentees
 absolute,adjective,"more absolute, absoluter, most absolute, absolutest, abs., absolut"
 absolute,noun,"absolutes, abs., absolut"
 absolutely,adverb,"more absolutely, most absolutely"
-absorb,verb,"absorbs, absorbing, absorbed, absorpt, absorbest, absorbedst, absorbeth, -"
+absorb,verb,"absorbs, absorbing, absorbed, absorpt, absorbest, absorbedst, absorbeth"
 abstract,adjective,"more abstract, abstracter, most abstract, abstractest"
 abstraction,noun,abstractions
 absurd,adjective,"absurder, more absurd, absurdest, most absurd"
@@ -38,7 +38,7 @@ abuse,noun,abuses
 academic,adjective,"more academic, most academic, academick, acad, acad."
 academy,noun,academies
 accent,noun,accents
-accept,verb,"accepts, accepting, accepted, acceptest, acceptedst, accepteth, -"
+accept,verb,"accepts, accepting, accepted, acceptest, acceptedst, accepteth"
 acceptable,adjective,"more acceptable, most acceptable, acceptible"
 acceptance,noun,"acceptances, acceptaunce"
 access,noun,accesses
@@ -54,7 +54,7 @@ accompany,verb,"accompanies, accompanying, accompanied"
 accomplish,verb,"accomplishes, accomplishing, accomplished"
 accordingly,adverb,"more accordingly, most accordingly"
 account,noun,accounts
-account,verb,"accounts, accounting, accounted, accountest, accountedst, accounteth, -"
+account,verb,"accounts, accounting, accounted, accountest, accountedst, accounteth"
 accountability,noun,accountabilities
 accountant,noun,accountants
 accrue,verb,"accrues, accruing, accrued"
@@ -63,13 +63,13 @@ accuracy,noun,accuracies
 accurate,adjective,"more accurate, most accurate"
 accurately,adverb,"more accurately, most accurately"
 accusation,noun,"accusations, accusacion, accusasiowne"
-accuse,verb,"accuses, accusing, accused, accusest, accusedst, accuseth, -"
+accuse,verb,"accuses, accusing, accused, accusest, accusedst, accuseth"
 accustom,verb,"accustoms, accustoming, accustomed"
 accustomed,adjective,"more accustomed, most accustomed"
 ache,noun,"aches, ake"
 ache,verb,"aches, aching, ached, oke, aken, ake"
 achievable,adjective,"more achievable, most achievable"
-achieve,verb,"achieves, achieving, achieved, achievest, achievedst, achieveth, -, atchieve"
+achieve,verb,"achieves, achieving, achieved, achievest, achievedst, achieveth, atchieve"
 achievement,noun,"achievements, acheivement"
 acid,noun,acids
 acidic,adjective,"more acidic, most acidic"
@@ -77,7 +77,7 @@ acknowledge,verb,"acknowledges, acknowledging, acknowledged, acknowledg, acknowe
 acoustic,adjective,"acoustical, acoustick"
 acoustics,noun,"acoustics See, acousticks"
 acquaintance,noun,acquaintances
-acquire,verb,"acquires, acquiring, acquired, acquirest, acquiredst, acquireth, -"
+acquire,verb,"acquires, acquiring, acquired, acquirest, acquiredst, acquireth"
 acquisition,noun,"acquisitions, aquisition"
 acre,noun,"acres, acer, aker"
 acreage,noun,acreages
@@ -86,7 +86,7 @@ acrobatically,adverb,"more acrobatically, most acrobatically"
 across,adverb,acrost
 across,preposition,acrost
 act,noun,"ACTs, A.C.T., A. C. T."
-act,verb,"acts, acting, acted, actest, actedst, acteth, -"
+act,verb,"acts, acting, acted, actest, actedst, acteth"
 action,noun,actions
 active,adjective,"more active, most active"
 actively,adverb,"more actively, most actively"
@@ -101,7 +101,7 @@ ad lib,adjective,"more ad lib, most ad lib, ad lib., ad-lib, adlib"
 ad-lib,verb,"ad-libs, ad-libbing, ad-libbed"
 adapt,verb,"adapts, adapting, adapted"
 adaptable,adjective,"more adaptable, most adaptable"
-add,verb,"adds, adding, added, addest, addedst, addeth, -"
+add,verb,"adds, adding, added, addest, addedst, addeth"
 addict,noun,addicts
 addicted,adjective,"more addicted, most addicted"
 addiction,noun,addictions
@@ -121,7 +121,7 @@ adhesion,noun,"adhesions, adhæsion"
 adjective,noun,adjectives
 adjoin,verb,"adjoins, adjoining, adjoined"
 adjoining,adjective,"more adjoining, most adjoining"
-adjust,verb,"adjusts, adjusting, adjusted, adjustest, adjustedst, adjusteth, -"
+adjust,verb,"adjusts, adjusting, adjusted, adjustest, adjustedst, adjusteth"
 adjustable,adjective,"more adjustable, most adjustable"
 adjustment,noun,adjustments
 administration,noun,administrations
@@ -131,9 +131,9 @@ admiration,noun,admirations
 admire,verb,"admires, admiring, admired"
 admiringly,adverb,"more admiringly, most admiringly"
 admission,noun,admissions
-admit,verb,"admits, admitting, admitted, admittest, admittedst, admitteth, -"
+admit,verb,"admits, admitting, admitted, admittest, admittedst, admitteth"
 admittedly,adverb,"more admittedly, most admittedly"
-adopt,verb,"adopts, adopting, adopted, adoptest, adoptedst, adopteth, -"
+adopt,verb,"adopts, adopting, adopted, adoptest, adoptedst, adopteth"
 adopted,adjective,"more adopted, most adopted"
 adoption,noun,adoptions
 adorable,adjective,"more adorable, most adorable"
@@ -143,7 +143,7 @@ adornment,noun,adornments
 adrenaline,noun,"adrenalines, adrenalin"
 adult,adjective,"more adult, most adult"
 adult,noun,adults
-adulterate,verb,"adulterates, adulterating, adulterated, adulteratest, adulteratedst, adulterateth, -"
+adulterate,verb,"adulterates, adulterating, adulterated, adulteratest, adulteratedst, adulterateth"
 advance,noun,"advances, advaunce"
 advance,verb,"advances, advancing, advanced, advaunce"
 advanced,adjective,"more advanced, further advanced, farther advanced, most advanced, furthest advanced, farthest advanced"
@@ -164,12 +164,12 @@ advertise,verb,"advertises, advertising, advertised, advertize"
 advertisement,noun,"advertisements, advertizement"
 advertising,noun,advertisings
 advice,noun,advices
-advise,verb,"advises, advising, advised, advisest, advisedst, adviseth, -, advize, avise, avize"
+advise,verb,"advises, advising, advised, advisest, advisedst, adviseth, advize, avise, avize"
 advisory,adjective,"more advisory, most advisory"
 aesthetic,adjective,"more aesthetic, most aesthetic, æsthetic, esthetic"
 aesthetically,adverb,"more aesthetically, most aesthetically, æsthetically, esthetically"
 affair,noun,"affairs, affaire"
-affect,verb,"affects, affecting, affected, affectest, affectedst, affecteth, -"
+affect,verb,"affects, affecting, affected, affectest, affectedst, affecteth"
 affectation,noun,affectations
 affection,noun,affections
 affectionate,adjective,"more affectionate, most affectionate"
@@ -241,12 +241,12 @@ alleviate,verb,"alleviates, alleviating, alleviated"
 alliance,noun,"alliances, alliaunce"
 allot,verb,"allots, allotting, allotted"
 allotment,noun,allotments
-allow,verb,"allows, allowing, allowed, allowest, allowedst, alloweth, -"
+allow,verb,"allows, allowing, allowed, allowest, allowedst, alloweth"
 allowance,noun,"allowances, allowaunce"
 allude,verb,"alludes, alluding, alluded"
 allusion,noun,allusions
 ally,noun,allies
-ally,verb,"allies, allying, allied, allyest, allyeth, -"
+ally,verb,"allies, allying, allied, allyest, allyeth"
 almost,adverb,aulmos
 alphabet,noun,alphabets
 alright,adjective,"aight, alreet, alrite, awright, oright, o-rite, orite"
@@ -262,7 +262,7 @@ altruistic,adjective,"more altruistic, most altruistic"
 always,adverb,"alwayes, alwayz, alwayez, allus"
 amateur,adjective,"more amateur, most amateur"
 amateur,noun,amateurs
-amaze,verb,"amazes, amazing, amazed, amazest, amazedst, amazeth, -"
+amaze,verb,"amazes, amazing, amazed, amazest, amazedst, amazeth"
 amazed,adjective,"more amazed, most amazed"
 amazement,noun,amazements
 amazing,adjective,"more amazing, most amazing"
@@ -319,7 +319,7 @@ ankle,noun,"ankles, ancle"
 annex,noun,"annexes, annexe, anex"
 annex,verb,"annexes, annexing, annexed, annexe, anex"
 anniversary,noun,anniversaries
-announce,verb,"announces, announcing, announced, announcest, announcedst, announceth, -"
+announce,verb,"announces, announcing, announced, announcest, announcedst, announceth"
 announcement,noun,announcements
 annoy,verb,"annoys, annoying, annoyed"
 annoyance,noun,"annoyances, annoyaunce, annoying, annoyment"
@@ -375,7 +375,7 @@ apparent,adjective,"more apparent, most apparent"
 apparently,adverb,"more apparently, most apparently"
 appeal,noun,"appeals, appeale, appeall"
 appeal,verb,"appeals, appealing, appealed"
-appear,verb,"appears, appearing, appeared, appearest, appearedst, appeareth, -, appeare, appeer, appeere"
+appear,verb,"appears, appearing, appeared, appearest, appearedst, appeareth, appeare, appeer, appeere"
 appearance,noun,"appearances, appearaunce"
 appetite,noun,appetites
 applaud,verb,"applauds, applauding, applauded"
@@ -400,7 +400,7 @@ approach,verb,"approaches, approaching, approached"
 appropriate,adjective,"more appropriate, most appropriate"
 appropriately,adverb,"more appropriately, most appropriately"
 approval,noun,approvals
-approve,verb,"approves, approving, approved, approvest, approvedst, approveth, -, approven"
+approve,verb,"approves, approving, approved, approvest, approvedst, approveth, approven"
 approximate,adjective,"more approximate, most approximate, approx."
 approximately,adverb,approx.
 apron,noun,"aprons, napron"
@@ -458,7 +458,7 @@ artistry,noun,artistries
 as,conjunction,-'s
 ash,noun,ashes
 ashamed,adjective,"more ashamed, most ashamed"
-ask,verb,"asks, asking, asked, aks, aksed, askest, askedst, akses, asketh, asken, -, aksing"
+ask,verb,"asks, asking, asked, aks, aksed, askest, askedst, akses, asketh, asken, aksing, ax"
 aspect,noun,aspects
 aspiration,noun,aspirations
 aspire,verb,"aspires, aspiring, aspired"
@@ -480,7 +480,7 @@ assistant,adjective,assistaunt
 assistant,noun,"assistants, assistaunt"
 associate,verb,"associates, associating, associated"
 association,noun,associations
-assume,verb,"assumes, assuming, assumed, assumest, assumedst, assumeth, -"
+assume,verb,"assumes, assuming, assumed, assumest, assumedst, assumeth"
 assumption,noun,assumptions
 assurance,noun,"assurances, assuraunce"
 assure,verb,"assures, assuring, assured"
@@ -503,24 +503,24 @@ attach,verb,"attaches, attaching, attached"
 attached,adjective,"more attached, most attached"
 attachment,noun,attachments
 attack,noun,attacks
-attack,verb,"attacks, attacking, attacked, attackt, attackted, attackest, attackedst, attacketh, -"
-attain,verb,"attains, attaining, attained, attainest, attainedst, attaineth, -"
+attack,verb,"attacks, attacking, attacked, attackt, attackted, attackest, attackedst, attacketh"
+attain,verb,"attains, attaining, attained, attainest, attainedst, attaineth"
 attainable,adjective,"more attainable, most attainable"
 attainment,noun,attainments
 attempt,noun,attempts
-attempt,verb,"attempts, attempting, attempted, attemptest, attemptedst, attempteth, -"
-attend,verb,"attends, attending, attended, attendest, attendedst, attendeth, -"
+attempt,verb,"attempts, attempting, attempted, attemptest, attemptedst, attempteth"
+attend,verb,"attends, attending, attended, attendest, attendedst, attendeth"
 attendance,noun,"attendances, attendaunce"
 attention,noun,attentions
 attentive,adjective,"more attentive, most attentive"
 attentively,adverb,"more attentively, most attentively"
 attitude,noun,attitudes
-attract,verb,"attracts, attracting, attracted, attractest, attractedst, attracteth, -"
+attract,verb,"attracts, attracting, attracted, attractest, attractedst, attracteth"
 attraction,noun,attractions
 attractive,adjective,"more attractive, most attractive"
 attractiveness,noun,attractivenesses
 attribute,noun,attributes
-attribute,verb,"attributes, attributing, attributed, attributest, attributedst, attributeth, -"
+attribute,verb,"attributes, attributing, attributed, attributest, attributedst, attributeth"
 attributive,adjective,"more attributive, most attributive"
 attrition,noun,attritions
 atypical,adjective,"more atypical, most atypical"
@@ -594,7 +594,7 @@ bake,verb,"bakes, baking, baked, book, baken"
 baker,noun,bakers
 bakery,noun,bakeries
 balance,noun,"balances, balaunce"
-balance,verb,"balances, balancing, balanced, balancest, balancedst, balanceth, -, balaunce"
+balance,verb,"balances, balancing, balanced, balancest, balancedst, balanceth, balaunce"
 balanced,adjective,"more balanced, most balanced"
 balcony,noun,balconies
 bald,adjective,"balder, baldest"
@@ -612,7 +612,7 @@ banana,noun,"bananas, bonana, bonano, bonanoe"
 band,noun,bands
 bandage,noun,bandages
 bang,noun,"bangs, bangue"
-bang,verb,"bangs, banging, banged, bangest, bangedst, bangeth, -, bangue"
+bang,verb,"bangs, banging, banged, bangest, bangedst, bangeth, bangue"
 banish,verb,"banishes, banishing, banished"
 banishment,noun,banishments
 bank,noun,"banks, banck, bancke, banke"
@@ -681,14 +681,14 @@ bearded,adjective,"more bearded, most bearded"
 bearing,noun,bearings
 beast,noun,"beasts, beest"
 beat,noun,beats
-beat,verb,"beats, beating, beated, beaten, beatest, beateth, -"
+beat,verb,"beats, beating, beated, beaten, beatest, beateth"
 beautiful,adjective,"more beautiful, most beautiful"
 beautifully,adverb,"more beautifully, most beautifully"
 beautify,verb,"beautifies, beautifying, beautified"
 beauty,noun,beauties
 beaver,noun,beavers
 because,conjunction,"bycause, becos, 'cause, cause, cos, cuz, coz, 'cos, 'cuz, 'coz, b/c, bc"
-become,verb,"becomes, becoming, became, becomen, becomed, becomest, becamest, becamedst, becometh, -"
+become,verb,"becomes, becoming, became, becomen, becomed, becomest, becamest, becamedst, becometh"
 bed,noun,beds
 bedroom,noun,"bedrooms, bed room, bed-room"
 bedside,noun,"bedsides, bed-side"
@@ -700,20 +700,20 @@ before,conjunction,"befo, befo', b4, be4"
 before,preposition,"befo, befo', b4, be4"
 beforehand,adverb,before-hand
 beg,verb,"begs, begging, begged"
-begin,verb,"begins, beginning, began, begun, beginnest, beganst, begannest, beginneth, -"
+begin,verb,"begins, beginning, began, begun, beginnest, beganst, begannest, beginneth"
 beginner,noun,beginners
 beginning,noun,"beginnings, begynnynge"
 beguiling,adjective,"more beguiling, most beguiling"
 beguilingly,adverb,"more beguilingly, most beguilingly"
 behalf,noun,"behalves, behalfs"
-behave,verb,"behaves, behaving, behaved, behavest, behavedst, behaveth, -"
+behave,verb,"behaves, behaving, behaved, behavest, behavedst, behaveth"
 behest,noun,behests
 behind,adverb,"more behind, behinder, most behind, behindest, ahind, behine"
 behind,preposition,"ahind, behine"
 being,noun,"beings, beeing, beïng"
 belief,noun,beliefs
 believably,adverb,"more believably, most believably"
-believe,verb,"believes, believing, believed, believest, believedst, believeth, -, beleeve"
+believe,verb,"believes, believing, believed, believest, believedst, believeth, beleeve"
 bell,noun,bells
 belligerence,noun,"belligerences, belligerency"
 belligerent,adjective,"more belligerent, most belligerent"
@@ -739,7 +739,7 @@ bequeath,verb,"bequeaths, bequeathing, bequeathed, bequoth, bequethen, bequothen
 berry,noun,berries
 besiege,verb,"besieges, besieging, besieged"
 best,adjective,"bester, bestest"
-bestow,verb,"bestows, bestowing, bestowed, bestowest, bestowedst, bestoweth, -"
+bestow,verb,"bestows, bestowing, bestowed, bestowest, bestowedst, bestoweth"
 bestseller,noun,"bestsellers, best seller, best-seller"
 bet,verb,"bets, betting, betted"
 betray,verb,"betrays, betraying, betrayed"
@@ -780,7 +780,7 @@ black,adjective,"blacker, more black, blackest, most black, blacke, blk, blak"
 black,noun,"blacks, blacke, blk, blak"
 blackboard,noun,blackboards
 blade,noun,blades
-blame,verb,"blames, blaming, blamed, blamest, blamedst, blameth, -"
+blame,verb,"blames, blaming, blamed, blamest, blamedst, blameth"
 blandishment,noun,blandishments
 blank,adjective,"blanker, more blank, blankest, most blank"
 blanket,noun,"blanket A dog wrapped within a blanket, blankets"
@@ -795,7 +795,7 @@ blend,verb,"blends, blending, blended, blent"
 bless,verb,"blesses, blessing, blest, blessed"
 blessing,noun,blessings
 blight,noun,blights
-blight,verb,"blights, blighting, blighted, blightest, blightedst, blighteth, -"
+blight,verb,"blights, blighting, blighted, blightest, blightedst, blighteth"
 blind,adjective,"blinder, blindest, blinde"
 blindly,adverb,"more blindly, most blindly"
 blindness,noun,blindnesses
@@ -878,7 +878,7 @@ bore,verb,"bores, boring, bored"
 bored,adjective,"more bored, boreder, most bored, boredest"
 boredom,noun,boredoms
 boring,adjective,"more boring, boringer, most boring, boringest"
-borrow,verb,"borrows, borrowing, borrowed, borrowest, borrowedst, borroweth, -, boro"
+borrow,verb,"borrows, borrowing, borrowed, borrowest, borrowedst, borroweth, boro"
 boss,noun,bosses
 bossy,adjective,"bossier, bossiest"
 botany,noun,botanies
@@ -929,7 +929,7 @@ bravery,noun,braveries
 bread,noun,"breads, breade"
 breadwinner,noun,breadwinners
 break,noun,breaks
-break,verb,"breaks, breaking, broke, brake, broken, breakest, brokest, breaketh, -"
+break,verb,"breaks, breaking, broke, brake, broken, breakest, brokest, breaketh"
 breakable,adjective,"more breakable, most breakable"
 breakdown,noun,"breakdowns, break-down"
 breakfast,noun,breakfasts
@@ -937,7 +937,7 @@ breakthrough,noun,"breakthroughs, breakthru"
 breakup,noun,"breakups, break up, break-up"
 breast,noun,"breasts, brest"
 breath,noun,"breaths, breth"
-breathe,verb,"breathes, breathing, breathed, breathest, breathedst, breatheth, -"
+breathe,verb,"breathes, breathing, breathed, breathest, breathedst, breatheth"
 breathless,adjective,"more breathless, most breathless"
 breathtaking,adjective,"more breathtaking, most breathtaking"
 breed,noun,"breeds, breede"
@@ -961,9 +961,9 @@ bright,adjective,"brighter, brightest"
 brightly,adverb,"brightlier, more brightly, brightliest, most brightly"
 brilliant,adjective,"more brilliant, most brilliant"
 brilliantly,adverb,"more brilliantly, most brilliantly"
-brim,verb,"brims, brimming, brimmed, brimmest, brimmedst, brimmeth, -"
+brim,verb,"brims, brimming, brimmed, brimmest, brimmedst, brimmeth"
 brimstone,noun,brimstones
-bring,verb,"brings, bringing, brought, brang, brung, broughten, bringed, bringest, broughtest, bringeth, -"
+bring,verb,"brings, bringing, brought, brang, brung, broughten, bringed, bringest, broughtest, bringeth"
 brink,noun,brinks
 broad,adjective,"broader, broadest"
 broadband,noun,broadbands
@@ -1002,7 +1002,7 @@ buffer,verb,"buffers, buffering, buffered"
 buffoon,noun,buffoons
 buffoonery,noun,"buffooneries, buffoonry"
 bug,noun,"bugs, bugg"
-build,verb,"builds, building, built, builded, buildest, buildedst, buildeth, -"
+build,verb,"builds, building, built, builded, buildest, buildedst, buildeth"
 builder,noun,builders
 building,noun,buildings
 bulb,noun,bulbs
@@ -1033,7 +1033,7 @@ burglary,noun,burglaries
 burgle,verb,"burgles, burgling, burgled"
 burial,noun,"burials, buriall"
 burn,noun,"burns, born, burne"
-burn,verb,"burns, burning, burned, burnt, brent, burnest, burnedst, burntest, burneth, -, born, burne"
+burn,verb,"burns, burning, burned, burnt, brent, burnest, burnedst, burntest, burneth, born, burne"
 burning,adjective,"more burning, most burning"
 burst,noun,bursts
 burst,verb,"bursts, bursting, brast, bursted, bursten, brust"
@@ -1054,7 +1054,7 @@ butcher,verb,"butchers, butchering, butchered"
 butter,noun,"butters, butta, buttah"
 butterfly,noun,butterflies
 button,noun,"buttons, btn"
-buy,verb,"buys, buying, bought, boughten, buyest, boughtest, buyeth, -, buie"
+buy,verb,"buys, buying, bought, boughten, buyest, boughtest, buyeth, buie"
 buyer,noun,buyers
 buzz,noun,buzzes
 buzz,verb,"buzzes, buzzing, buzzed"
@@ -1075,13 +1075,13 @@ cake,noun,cakes
 calamitous,adjective,"more calamitous, most calamitous"
 calamitously,adverb,"more calamitously, most calamitously"
 calamity,noun,calamities
-calculate,verb,"calculates, calculating, calculated, calculatest, calculatedst, calculateth, -"
+calculate,verb,"calculates, calculating, calculated, calculatest, calculatedst, calculateth"
 calculation,noun,calculations
 calculator,noun,calculators
 calendar,noun,"calendars, kalendar, calender"
 calf,noun,"calves, calfs"
 call,noun,calls
-call,verb,"calls, calling, called, call'd, callest, calledst, calleth, -"
+call,verb,"calls, calling, called, call'd, callest, calledst, calleth"
 caller,noun,callers
 callous,adjective,"more callous, most callous"
 callously,adverb,"more callously, most callously"
@@ -1136,7 +1136,7 @@ card,noun,cards
 cardboard,noun,cardboards
 cardigan,noun,cardigans
 care,noun,cares
-care,verb,"cares, caring, cared, carest, caredst, careth, -"
+care,verb,"cares, caring, cared, carest, caredst, careth"
 career,noun,careers
 carefree,adjective,"more carefree, most carefree"
 careful,adjective,"more careful, most careful, carefull"
@@ -1164,7 +1164,7 @@ cash,noun,cashes
 cashpoint,noun,"cashpoints, cash point"
 cassette,noun,"cassettes, casette, casset"
 cast,noun,casts
-cast,verb,"casts, casting, casted, castest, casteth, -"
+cast,verb,"casts, casting, casted, castest, casteth"
 castle,noun,castles
 casual,adjective,"more casual, most casual, casuall, cazh"
 casually,adverb,"more casually, most casually"
@@ -1174,13 +1174,13 @@ catastrophe,noun,"catastrophes, catastrophë"
 catastrophic,adjective,"more catastrophic, most catastrophic"
 catastrophically,adverb,"more catastrophically, most catastrophically"
 catch,noun,catches
-catch,verb,"catches, catching, caught, catched, catchest, caughtest, catchedst, catcheth, -"
+catch,verb,"catches, catching, caught, catched, catchest, caughtest, catchedst, catcheth"
 catchy,adjective,"catchier, catchiest"
 category,noun,categories
 catering,noun,caterings
 cathedral,noun,cathedrals
 cause,noun,causes
-cause,verb,"causes, causing, caused, causest, causedst, causeth, -"
+cause,verb,"causes, causing, caused, causest, causedst, causeth"
 caution,noun,cautions
 cautious,adjective,"more cautious, most cautious"
 cave,noun,caves
@@ -1189,10 +1189,10 @@ cay,noun,"cays, cayes, key"
 cd,noun,CDs
 cd player,noun,"CD players, CD-player"
 cd-rom,noun,"CD-ROMs, CD ROM"
-cease,verb,"ceases, ceasing, ceased, ceasest, ceasedst, ceaseth, -"
+cease,verb,"ceases, ceasing, ceased, ceasest, ceasedst, ceaseth"
 ceaselessly,adverb,"more ceaselessly, most ceaselessly"
 ceiling,noun,ceilings
-celebrate,verb,"celebrates, celebrating, celebrated, celebratest, celebratedst, celebrateth, -"
+celebrate,verb,"celebrates, celebrating, celebrated, celebratest, celebratedst, celebrateth"
 celebration,noun,celebrations
 celebrity,noun,celebrities
 cell,noun,cells
@@ -1225,7 +1225,7 @@ championship,noun,championships
 chance,noun,"chances, chaunce"
 chancellor,noun,"chancellors, chanceler, chanceller, chancellour, chancelor, chancelour, chaunceler, chaunceller, chauncellor, chauncellour, chauncelor, chauncelour"
 change,noun,changes
-change,verb,"changes, changing, changed, changest, changedst, changeth, -"
+change,verb,"changes, changing, changed, changest, changedst, changeth"
 channel,noun,channels
 chaos,noun,chaoses
 chaotic,adjective,"more chaotic, most chaotic, chaotick"
@@ -1253,7 +1253,7 @@ chauffer,noun,"chauffers, choffer"
 cheap,adjective,"cheaper, cheapest, chap, chop, ch3ap"
 cheat,verb,"cheats, cheating, cheated"
 check,noun,checks
-check,verb,"checks, checking, checked, checkest, checkedst, checketh, -"
+check,verb,"checks, checking, checked, checkest, checkedst, checketh"
 checkout,noun,"checkouts, check-out"
 checkpoint,noun,checkpoints
 cheek,noun,cheeks
@@ -1297,7 +1297,7 @@ chocolate,noun,chocolates
 choice,noun,"choices, choise, choyse"
 choir,noun,choirs
 choke,verb,"chokes, choking, choked, choak, choake, chock"
-choose,verb,"chooses, choosing, chose, choosed, chosen, choosest, chosest, choosedst, chooseth, -, chuse"
+choose,verb,"chooses, choosing, chose, choosed, chosen, choosest, chosest, choosedst, chooseth, chuse"
 chop,verb,"chops, chopping, chopped"
 choreographical,adjective,"more choreographical, most choreographical"
 choreography,noun,"choreographies, choregraphy"
@@ -1332,12 +1332,12 @@ citizenship,noun,citizenships
 city,noun,"cities, citie, cittie, cyte, cytee"
 civil,adjective,"more civil, civiler, most civil, civilest"
 claim,noun,"claims, claym"
-claim,verb,"claims, claiming, claimed, claimest, claimedst, claimeth, -, claym"
+claim,verb,"claims, claiming, claimed, claimest, claimedst, claimeth, claym"
 clam,noun,clams
 clammy,adjective,"clammier, clammiest"
 clan,noun,clans
 clap,verb,"claps, clapping, clapped, clapt"
-clarify,verb,"clarifies, clarifying, clarified, clarifiest, clarifiedst, clarifieth, -"
+clarify,verb,"clarifies, clarifying, clarified, clarifiest, clarifiedst, clarifieth"
 class,noun,classes
 class,verb,"classes, classing, classed"
 classic,adjective,"more classic, most classic, classick"
@@ -1373,7 +1373,7 @@ climate,noun,climates
 climate change,noun,climate changes
 climax,noun,"climaxes, climaces"
 climb,noun,climbs
-climb,verb,"climbs, climbing, climbed, clomb, clumb, climbest, climbedst, climbeth, -"
+climb,verb,"climbs, climbing, climbed, clomb, clumb, climbest, climbedst, climbeth"
 climber,noun,climbers
 climbing,noun,climbings
 clinch,verb,"clinches, clinching, clinched"
@@ -1387,7 +1387,7 @@ cloister,noun,"cloisters, cloistre"
 cloistered,adjective,"more cloistered, most cloistered"
 clone,verb,"clones, cloning, cloned, clon"
 close,adjective,"closer, closest"
-close,verb,"closes, closing, closed, closest, closedst, closeth, -"
+close,verb,"closes, closing, closed, closest, closedst, closeth"
 closely,adverb,"closelier, more closely, closeliest, most closely"
 closeness,noun,closenesses
 closure,noun,closures
@@ -1444,7 +1444,7 @@ collapse,noun,collapses
 collapse,verb,"collapses, collapsing, collapsed"
 collar,noun,collars
 colleague,noun,colleagues
-collect,verb,"collects, collecting, collected, collectest, collectedst, collecteth, -"
+collect,verb,"collects, collecting, collected, collectest, collectedst, collecteth"
 collection,noun,collections
 collector,noun,"collectors, collecter, collectour"
 college,noun,"colleges, colledg, colledge"
@@ -1464,7 +1464,7 @@ comb,verb,"combs, combing, combed"
 combination,noun,combinations
 combine,verb,"combines, combining, combined"
 combustion,noun,combustions
-come,verb,"comes, coming, came, comen, comed, comest, camest, camedst, comedst, cometh, -, coom"
+come,verb,"comes, coming, came, comen, comed, comest, camest, camedst, comedst, cometh, coom"
 comedian,noun,"comedians, comedienne"
 comedy,noun,"comedies, comedie, comœdie, comœdy"
 comet,noun,comets
@@ -1489,7 +1489,7 @@ commercial,noun,commercials
 commercially,adverb,"more commercially, most commercially"
 commission,noun,commissions
 commission,verb,"commissions, commissioning, commissioned"
-commit,verb,"commits, committing, committed, committest, committedst, committeth, -"
+commit,verb,"commits, committing, committed, committest, committedst, committeth"
 commitment,noun,commitments
 committee,noun,"committees, cttee, cmte, cmte., com, com., comm, comm."
 commode,noun,commodes
@@ -1498,7 +1498,7 @@ common,adjective,"commoner, most common, commonest"
 common sense,noun,"common-sense, commonsense"
 commonly,adverb,"more commonly, most commonly, commonlie"
 commonwealth,noun,"commonwealths, common-wealth"
-communicate,verb,"communicates, communicating, communicated, communicatest, communicatedst, communicateth, -"
+communicate,verb,"communicates, communicating, communicated, communicatest, communicatedst, communicateth"
 communication,noun,communications
 communicative,adjective,"more communicative, most communicative"
 community,noun,"communities, communitie"
@@ -1506,14 +1506,14 @@ commute,verb,"commutes, commuting, commuted"
 companion,noun,companions
 company,noun,"companies, companie"
 comparative,noun,comparatives
-compare,verb,"compares, comparing, compared, comparest, comparedst, compareth, -, cp., comp., cmp"
+compare,verb,"compares, comparing, compared, comparest, comparedst, compareth, cp., comp., cmp"
 comparison,noun,comparisons
 compassion,noun,compassions
 compassionate,adjective,"more compassionate, most compassionate"
 compatible,adjective,"more compatible, most compatible"
 compel,verb,"compels, compelling, compelled"
 compellingly,adverb,"more compellingly, most compellingly"
-compensate,verb,"compensates, compensating, compensated, compensatest, compensatedst, compensateth, -"
+compensate,verb,"compensates, compensating, compensated, compensatest, compensatedst, compensateth"
 compensation,noun,compensations
 compete,verb,"competes, competing, competed"
 competence,noun,competences
@@ -1527,7 +1527,7 @@ complaint,noun,complaints
 complement,noun,complements
 complementary,adjective,"more complementary, most complementary"
 complete,adjective,"more complete, completer, most complete, completest, compleat"
-complete,verb,"completes, completing, completed, completest, completedst, completeth, -, compleat"
+complete,verb,"completes, completing, completed, completest, completedst, completeth, compleat"
 completely,adverb,"more completely, most completely"
 completion,noun,completions
 complex,adjective,"more complex, complexer, most complex, complexest"
@@ -1605,7 +1605,7 @@ confident,adjective,"more confident, most confident"
 confidently,adverb,"more confidently, most confidently"
 confine,verb,"confines, confining, confined"
 confinement,noun,confinements
-confirm,verb,"confirms, confirming, confirmed, confirmest, confirmedst, confirmeth, -, confirme"
+confirm,verb,"confirms, confirming, confirmed, confirmest, confirmedst, confirmeth, confirme"
 confirmation,noun,confirmations
 conflict,noun,conflicts
 conform,verb,"conforms, conforming, conformed"
@@ -1624,11 +1624,11 @@ conjecture,noun,conjectures
 conjecture,verb,"conjectures, conjecturing, conjectured"
 conjunction,noun,conjunctions
 conjure,verb,"conjures, conjuring, conjured"
-connect,verb,"connects, connecting, connected, connectest, connectedst, connecteth, -"
+connect,verb,"connects, connecting, connected, connectest, connectedst, connecteth"
 connoisseur,noun,"connoisseurs, connaisseur"
 connotation,noun,connotations
 connote,verb,"connotes, connoting, connoted"
-conquer,verb,"conquers, conquering, conquered, conquerest, conqueredst, conquereth, -, conquere, conquire"
+conquer,verb,"conquers, conquering, conquered, conquerest, conqueredst, conquereth, conquere, conquire"
 conquest,noun,conquests
 conscience,noun,consciences
 conscientious,adjective,"more conscientious, most conscientious"
@@ -1689,7 +1689,7 @@ contextually,adverb,"more contextually, most contextually"
 continent,noun,continents
 continual,adjective,continuall
 continually,adverb,"more continually, most continually"
-continue,verb,"continues, continuing, continued, continuest, continuedst, continueth, -"
+continue,verb,"continues, continuing, continued, continuest, continuedst, continueth"
 continuity,noun,continuities
 contract,noun,contracts
 contract,verb,"contracts, contracting, contracted"
@@ -1724,7 +1724,7 @@ convince,verb,"convinces, convincing, convinced"
 convinced,adjective,"more convinced, most convinced"
 convoluted,adjective,"more convoluted, most convoluted"
 cook,noun,cooks
-cook,verb,"cooks, cooking, cooked, cooken, cookest, cookedst, cooketh, -"
+cook,verb,"cooks, cooking, cooked, cooken, cookest, cookedst, cooketh"
 cooker,noun,cookers
 cookie,noun,"cookies, cookey, cooky"
 cooking,noun,cookings
@@ -1735,7 +1735,7 @@ cooperate,verb,"cooperates, cooperating, cooperated, co-operate, coöperate"
 cooperation,noun,"cooperations, co-operation, coöperation"
 cooperative,adjective,"more cooperative, most cooperative, co-operative, coöperative, co-öperative"
 cop,noun,cops
-cope,verb,"copes, coping, coped, copest, copedst, copeth, -"
+cope,verb,"copes, coping, coped, copest, copedst, copeth"
 copper,noun,coppers
 copy,noun,"copies, coppy, coppie, copie"
 copy,verb,"copies, copying, copied, coppy, coppie, copie"
@@ -1754,7 +1754,7 @@ corps,noun,corpses
 corpse,noun,"corpses, corps, corse"
 corpus,noun,"corpora, corpuses, corpusses, corpi"
 correct,adjective,"more correct, most correct"
-correct,verb,"corrects, correcting, corrected, correctest, correctedst, correcteth, -"
+correct,verb,"corrects, correcting, corrected, correctest, correctedst, correcteth"
 correction,noun,"corrections, correxion"
 correctly,adverb,"more correctly, most correctly"
 correctness,noun,correctnesses
@@ -1779,11 +1779,11 @@ cottage,noun,cottages
 cotton,noun,cottons
 couch,noun,"couches, cowch"
 cough,noun,coughs
-cough,verb,"coughs, coughing, coughed, coughest, coughedst, cougheth, -"
+cough,verb,"coughs, coughing, coughed, coughest, coughedst, cougheth"
 council,noun,councils
 counsel,noun,counsels
 count,noun,counts
-count,verb,"counts, counting, counted, countest, countedst, counteth, -"
+count,verb,"counts, counting, counted, countest, countedst, counteth"
 counter,noun,counters
 counter,verb,"counters, countering, countered"
 counterproductive,adjective,"more counterproductive, most counterproductive"
@@ -1801,7 +1801,7 @@ court,noun,courts
 courtesy,noun,courtesies
 cousin,noun,cousins
 cover,noun,covers
-cover,verb,"covers, covering, covered, coverest, coveredst, covereth, -"
+cover,verb,"covers, covering, covered, coverest, coveredst, covereth"
 coverage,noun,coverages
 cow,noun,"cows, cattle, kye, kine"
 coward,noun,cowards
@@ -1823,7 +1823,7 @@ cream,adjective,"creme, creyme"
 cream,noun,"creams, creme, creyme"
 creamy,adjective,"creamier, creamiest"
 crease,noun,creases
-create,verb,"creates, creating, created, createst, createdst, createth, -, creäte"
+create,verb,"creates, creating, created, createst, createdst, createth, creäte"
 creation,noun,creations
 creative,adjective,"more creative, most creative"
 creatively,adverb,"more creatively, most creatively"
@@ -1856,7 +1856,7 @@ crocodile,noun,crocodiles
 crony,noun,"cronies, chrony"
 crop,noun,crops
 cross,noun,crosses
-cross,verb,"crosses, crossing, crossed, crossest, crossedst, crosseth, -"
+cross,verb,"crosses, crossing, crossed, crossest, crossedst, crosseth"
 crossing,noun,"crossings, xing"
 crossly,adverb,"more crossly, most crossly"
 crow,noun,crows
@@ -1875,7 +1875,7 @@ crumb,noun,"crumbs, crimb, crum"
 crumble,verb,"crumbles, crumbling, crumbled, crimble"
 crush,noun,crushes
 cry,noun,cries
-cry,verb,"cries, crying, cried, cryed, crode, criest, cryest, criedst, cryedst, crieth, cryeth, -"
+cry,verb,"cries, crying, cried, cryed, crode, criest, cryest, criedst, cryedst, crieth, cryeth"
 cube,noun,cubes
 cubism,noun,cubisms
 cucumber,noun,"cucumbers, cuke, cumber, cowcumber"
@@ -2002,15 +2002,15 @@ deceit,noun,"deceits, deceipt"
 deceive,verb,"deceives, deceiving, deceived, deceave"
 decent,adjective,"more decent, most decent"
 deceptive,adjective,"more deceptive, most deceptive"
-decide,verb,"decides, deciding, decided, decidest, decidedst, decideth, -"
+decide,verb,"decides, deciding, decided, decidest, decidedst, decideth"
 decision,noun,decisions
 decisive,adjective,"more decisive, most decisive"
 deck,noun,decks
 declaration,noun,declarations
-declare,verb,"declares, declaring, declared, declarest, declaredst, declareth, -"
+declare,verb,"declares, declaring, declared, declarest, declaredst, declareth"
 declination,noun,declinations
 decline,noun,declines
-decline,verb,"declines, declining, declined, declinest, declinedst, declineth, -"
+decline,verb,"declines, declining, declined, declinest, declinedst, declineth"
 decomposition,noun,decompositions
 decorate,verb,"decorates, decorating, decorated"
 decoration,noun,decorations
@@ -2019,17 +2019,17 @@ decrease,noun,decreases
 decrease,verb,"decreases, decreasing, decreased"
 dedicate,verb,"dedicates, dedicating, dedicated"
 dedication,noun,dedications
-deduce,verb,"deduces, deducing, deduced, deducest, deducedst, deduceth, -, diduce"
+deduce,verb,"deduces, deducing, deduced, deducest, deducedst, deduceth, diduce"
 deduction,noun,deductions
 deed,noun,deeds
-deem,verb,"deems, deeming, deemed, deemest, deemedst, deemeth, -"
+deem,verb,"deems, deeming, deemed, deemest, deemedst, deemeth"
 deep,adjective,"deeper, more deep, deepest, most deep, deepe"
 deep,adverb,"deeper, more deep, deepest, most deep, deepe"
 deeply,adverb,"more deeply, deeplier, most deeply, deepliest"
 deer,noun,deers
 defeat,noun,defeats
-defeat,verb,"defeats, defeating, defeated, defeatest, defeatedst, defeateth, -"
-defend,verb,"defends, defending, defended, defendest, defendedst, defendeth, -"
+defeat,verb,"defeats, defeating, defeated, defeatest, defeatedst, defeateth"
+defend,verb,"defends, defending, defended, defendest, defendedst, defendeth"
 defender,noun,"defenders, defendor, defendour"
 deficiency,noun,deficiencies
 deficient,adjective,"more deficient, most deficient"
@@ -2065,7 +2065,7 @@ delightful,adjective,"more delightful, delightfuler, delightfuller, most delight
 deliver,verb,"delivers, delivering, delivered, delivre, deliever"
 delivery,noun,deliveries
 demand,noun,"demands, demaund, demaunde"
-demand,verb,"demands, demanding, demanded, demandest, demandedst, demandeth, -, demaund, demaunde"
+demand,verb,"demands, demanding, demanded, demandest, demandedst, demandeth, demaund, demaunde"
 demanding,adjective,"more demanding, most demanding"
 demise,noun,demises
 demo,noun,demos
@@ -2077,7 +2077,7 @@ demographically,adverb,"more demographically, most demographically"
 demography,noun,demographies
 demolish,verb,"demolishes, demolishing, demolished"
 demolition,noun,demolitions
-demonstrate,verb,"demonstrates, demonstrating, demonstrated, demonstratest, demonstratedst, demonstrateth, -"
+demonstrate,verb,"demonstrates, demonstrating, demonstrated, demonstratest, demonstratedst, demonstrateth"
 demonstration,noun,demonstrations
 demystification,noun,demystifications
 demystify,verb,"demystifies, demystifying, demystified"
@@ -2090,8 +2090,8 @@ densely,adverb,"more densely, most densely"
 dental,adjective,"more dental, most dental"
 dentist,noun,dentists
 denunciation,noun,denunciations
-deny,verb,"denies, denying, denied, denyed, deniest, denieth, -"
-depart,verb,"departs, departing, departed, departest, departedst, departeth, -"
+deny,verb,"denies, denying, denied, denyed, deniest, denieth"
+depart,verb,"departs, departing, departed, departest, departedst, departeth"
 department,noun,departments
 department store,noun,department stores
 departure,noun,departures
@@ -2121,7 +2121,7 @@ derision,noun,derisions
 derisive,adjective,"more derisive, most derisive"
 derisively,adverb,"more derisively, most derisively"
 derive,verb,"derives, deriving, derived"
-descend,verb,"descends, descending, descended, descendest, descendedst, descendeth, -"
+descend,verb,"descends, descending, descended, descendest, descendedst, descendeth"
 descent,noun,descents
 describe,verb,"describes, describing, described"
 description,noun,descriptions
@@ -2131,11 +2131,11 @@ desert,verb,"deserts, deserting, deserted"
 desertion,noun,desertions
 deserve,verb,"deserves, deserving, deserved"
 design,noun,designs
-design,verb,"designs, designing, designed, designest, designedst, designeth, -"
+design,verb,"designs, designing, designed, designest, designedst, designeth"
 designer,noun,designers
 desirable,adjective,"more desirable, most desirable"
 desire,noun,desires
-desire,verb,"desires, desiring, desired, desirest, desiredst, desireth, -"
+desire,verb,"desires, desiring, desired, desirest, desiredst, desireth"
 desk,noun,desks
 desktop,noun,desktops
 desolation,noun,desolations
@@ -2191,7 +2191,7 @@ diaper,noun,"diapers, diapre, dieper, dioper, dipar, dyaper, dyapre, dyeper, dyo
 diary,noun,diaries
 dictator,noun,"dictators, dictatour"
 dictionary,noun,"dictionaries, dictionnary, dixnary"
-die,verb,"dies, dying, died, diest, diedst, dieth, -, dye"
+die,verb,"dies, dying, died, diest, diedst, dieth, dye"
 diet,noun,"diets, diët, diate"
 differ,verb,"differs, differing, differed"
 difference,noun,differences
@@ -2256,7 +2256,7 @@ disconnect,verb,"disconnects, disconnecting, disconnected"
 discount,noun,discounts
 discourage,verb,"discourages, discouraging, discouraged"
 discourse,noun,"discourses, discours"
-discover,verb,"discovers, discovering, discovered, discoverest, discoveredst, discovereth, -, discovre"
+discover,verb,"discovers, discovering, discovered, discoverest, discoveredst, discovereth, discovre"
 discovery,noun,"discoveries, discoverie"
 discredit,verb,"discredits, discrediting, discredited"
 discriminate,verb,"discriminates, discriminating, discriminated"
@@ -2276,7 +2276,7 @@ dishwasher,noun,dishwashers
 disillusion,verb,"disillusions, disillusioning, disillusioned"
 disillusionment,noun,disillusionments
 dislike,noun,dislikes
-dislike,verb,"dislikes, disliking, disliked, dislikest, dislikedst, disliketh, -"
+dislike,verb,"dislikes, disliking, disliked, dislikest, dislikedst, disliketh"
 dislodge,verb,"dislodges, dislodging, dislodged"
 dismal,adjective,"more dismal, most dismal"
 dismally,adverb,"more dismally, most dismally"
@@ -2326,7 +2326,7 @@ distortion,noun,distortions
 distract,verb,"distracts, distracting, distracted"
 distraction,noun,distractions
 distressing,adjective,"more distressing, most distressing"
-distribute,verb,"distributes, distributing, distributed, distributest, distributedst, distributeth, -"
+distribute,verb,"distributes, distributing, distributed, distributest, distributedst, distributeth"
 distribution,noun,"distributions, distribucion"
 distributor,noun,"distributors, distributour, distributer"
 district,noun,districts
@@ -2334,7 +2334,7 @@ disturb,verb,"disturbs, disturbing, disturbed"
 disturbance,noun,"disturbances, disturbaunce"
 dither,verb,"dithers, dithering, dithered"
 dive,noun,dives
-dive,verb,"dives, diving, dived, dove, doven, diven, divest, divedst, diveth, -"
+dive,verb,"dives, diving, dived, dove, doven, diven, divest, divedst, diveth"
 diver,noun,divers
 diverge,verb,"diverges, diverging, diverged"
 divergence,noun,divergences
@@ -2344,7 +2344,7 @@ diversion,noun,diversions
 diversity,noun,diversities
 divert,verb,"diverts, diverting, diverted"
 divide,noun,divides
-divide,verb,"divides, dividing, divided, dividest, dividedst, divideth, -"
+divide,verb,"divides, dividing, divided, dividest, dividedst, divideth"
 divided,adjective,"more divided, most divided"
 divination,noun,divinations
 divine,adjective,"more divine, most divine"
@@ -2415,7 +2415,7 @@ dramatically,adverb,"more dramatically, most dramatically"
 dramatist,noun,dramatists
 drapery,noun,draperies
 draw,noun,"draws, drawe"
-draw,verb,"draws, drawing, drew, drawn, drawest, drewest, draweth, -, drawe"
+draw,verb,"draws, drawing, drew, drawn, drawest, drewest, draweth, drawe"
 drawback,noun,drawbacks
 drawer,noun,drawers
 drawing,noun,"drawings, dwg"
@@ -2425,7 +2425,7 @@ dream,noun,"dreams, dreame"
 dream,verb,"dreams, dreaming, dreamed, dreamt, dreame"
 dreamy,adjective,"dreamier, dreamiest"
 dress,noun,dresses
-dress,verb,"dresses, dressing, dressed, drest, -"
+dress,verb,"dresses, dressing, dressed, drest"
 dribble,noun,dribbles
 dribble,verb,"dribbles, dribbling, dribbled"
 drill,noun,drills
@@ -2434,11 +2434,11 @@ drink,noun,"drinks, dhrink, drank, drinck, drinke, dink, thrink"
 drink,verb,"drinks, drinking, drank, drunk, drinked, drunken, drinken, dranken, dhrink, drinck, drinke, dink"
 drinkable,adjective,"more drinkable, most drinkable"
 drive,noun,"drives, Dr."
-drive,verb,"drives, driving, drove, drave, driv, driven, druv, drivest, drovest, dravest, driveth, -"
+drive,verb,"drives, driving, drove, drave, driv, driven, druv, drivest, drovest, dravest, driveth, Dr."
 driver,noun,drivers
 droop,noun,droops
 drop,noun,"drops, drap"
-drop,verb,"drops, dropping, dropped, dropt, droppest, droppedst, droppeth, -, drap"
+drop,verb,"drops, dropping, dropped, dropt, droppest, droppedst, droppeth, drap"
 dropout,noun,"dropouts, drop-out"
 drought,noun,"droughts, drouth, druft"
 drown,verb,"drowns, drowning, drowned"
@@ -2448,7 +2448,7 @@ drugstore,noun,"drugstores, drug store"
 drum,noun,drums
 drunk,adjective,"drunker, drunkest"
 dry,adjective,"drier, dryer, driest, dryest, drie"
-dry,verb,"dries, drying, dried, driest, drieth, -, drie"
+dry,verb,"dries, drying, dried, driest, drieth, drie"
 dubiously,adverb,"more dubiously, most dubiously"
 duck,noun,ducks
 dude,noun,"dudes, dood, dewd, d00d, dud, dued"
@@ -2490,7 +2490,7 @@ ear,noun,"ears, ere, eare"
 earache,noun,earaches
 early,adjective,"earlier, earliest"
 early,adverb,"earlier, earliest"
-earn,verb,"earns, earning, earned, earnt, earnest, earnedst, earneth, -"
+earn,verb,"earns, earning, earned, earnt, earnest, earnedst, earneth"
 earnest,adjective,"earnester, more earnest, earnestest, most earnest"
 earring,noun,"earrings, ear-ring, earing"
 earth,noun,"earths, airth, erd, yearth"
@@ -2503,7 +2503,7 @@ east,noun,easts
 eastern,adjective,"more eastern, most eastern, easternmost"
 eastward,adverb,"more eastward, most eastward"
 easy,adjective,"easier, more easy, easiest, most easy, aisy, easie, eazy, EZ"
-eat,verb,"eats, eating, ate, et, eaten, etten, eatest, atest, eateth, -"
+eat,verb,"eats, eating, ate, et, eaten, etten, eatest, atest, eateth"
 ebb,verb,"ebbs, ebbing, ebbed, ebbe"
 eccentric,adjective,"more eccentric, most eccentric, excentric, eccentrick, excentrick"
 eccentric,noun,"eccentrics, excentric, eccentrick, excentrick"
@@ -2594,7 +2594,7 @@ eligible,adjective,"more eligible, most eligible"
 eliminate,verb,"eliminates, eliminating, eliminated"
 elite,noun,"elites, élite"
 elitist,noun,"elitists, élitist"
-elongate,verb,"elongates, elongating, elongated, elongatest, elongatedst, elongateth, -"
+elongate,verb,"elongates, elongating, elongated, elongatest, elongatedst, elongateth"
 eloquence,noun,eloquences
 eloquent,adjective,"more eloquent, most eloquent"
 elude,verb,"eludes, eluding, eluded"
@@ -2681,7 +2681,7 @@ enough,determiner,"enow, anough, 'nough, enuf, enuff"
 enough,pronoun,"enow, anough, 'nough, enuf, enuff"
 enrich,verb,"enriches, enriching, enriched, inrich"
 ensure,verb,"ensures, ensuring, ensured"
-enter,verb,"enters, entering, entered, entred, enterest, entrest, enteredst, entredst, entres, -, entring, entre"
+enter,verb,"enters, entering, entered, entred, enterest, entrest, enteredst, entredst, entres, entring, entre"
 enterprise,noun,"enterprises, enterprize, entreprise"
 enterprising,adjective,"more enterprising, most enterprising"
 entertain,verb,"entertains, entertaining, entertained, entertaine"
@@ -2813,7 +2813,7 @@ exceptionally,adverb,"more exceptionally, most exceptionally"
 excess,noun,excesses
 excessive,adjective,"more excessive, most excessive"
 exchange,noun,exchanges
-exchange,verb,"exchanges, exchanging, exchanged, exchangest, exchangedst, exchangeth, -"
+exchange,verb,"exchanges, exchanging, exchanged, exchangest, exchangedst, exchangeth"
 exchange rate,noun,exchange rates
 excited,adjective,"more excited, most excited"
 excitedly,adverb,"more excitedly, most excitedly"
@@ -2847,7 +2847,7 @@ exhilarate,verb,"exhilarates, exhilarating, exhilarated"
 exhilarating,adjective,"more exhilarating, most exhilarating"
 exhilaration,noun,exhilarations
 exile,noun,exiles
-exist,verb,"exists, existing, existed, existest, existedst, existeth, -"
+exist,verb,"exists, existing, existed, existest, existedst, existeth"
 existence,noun,existences
 exit,noun,exits
 exit,verb,"exits, exiting, exited"
@@ -2856,9 +2856,9 @@ exorcism,noun,exorcisms
 exorcist,noun,exorcists
 exotic,adjective,"more exotic, most exotic"
 exotically,adverb,"more exotically, most exotically"
-expand,verb,"expands, expanding, expanded, expandest, expandedst, expandeth, -"
+expand,verb,"expands, expanding, expanded, expandest, expandedst, expandeth"
 expansion,noun,expansions
-expect,verb,"expects, expecting, expected, expectest, expectedst, expecteth, -"
+expect,verb,"expects, expecting, expected, expectest, expectedst, expecteth"
 expectation,noun,"expectations, expection"
 expected,adjective,"more expected, most expected"
 expedite,verb,"expedites, expediting, expedited"
@@ -2876,7 +2876,7 @@ expire,verb,"expires, expiring, expired, exspire"
 explain,verb,"explains, explaining, explained, explane"
 explanation,noun,"explanations, explaination"
 explanatory,adjective,"more explanatory, most explanatory"
-explode,verb,"explodes, exploding, exploded, explodest, explodedst, explodeth, -, asplode, esplode"
+explode,verb,"explodes, exploding, exploded, explodest, explodedst, explodeth, asplode, esplode"
 exploit,verb,"exploits, exploiting, exploited"
 exploitation,noun,exploitations
 exploration,noun,explorations
@@ -2888,7 +2888,7 @@ explosive,noun,explosives
 explosively,adverb,"more explosively, most explosively"
 export,noun,exports
 export,verb,"exports, exporting, exported"
-expose,verb,"exposes, exposing, exposed, exposest, exposedst, exposeth, -"
+expose,verb,"exposes, exposing, exposed, exposest, exposedst, exposeth"
 express,noun,expresses
 express,verb,"expresses, expressing, expressed"
 expression,noun,expressions
@@ -2946,7 +2946,7 @@ factor,noun,"factors, factour"
 factory,noun,factories
 faculty,noun,faculties
 fade,verb,"fades, fading, faded, vade"
-fail,verb,"fails, failing, failed, failest, failedst, faileth, -, faile, fayle"
+fail,verb,"fails, failing, failed, failest, failedst, faileth, faile, fayle"
 failure,noun,failures
 faint,adjective,"fainter, faintest, feint"
 faint,verb,"faints, fainting, fainted"
@@ -3026,7 +3026,7 @@ feed,noun,feeds
 feed,verb,"feeds, feeding, fed"
 feedback,noun,feedbacks
 feel,noun,feels
-feel,verb,"feels, feeling, felt, feelest, feltst, feltest, feeleth, -"
+feel,verb,"feels, feeling, felt, feelest, feltst, feltest, feeleth"
 feeling,noun,feelings
 feign,verb,"feigns, feigning, feigned"
 fellow,noun,fellows
@@ -3061,7 +3061,7 @@ fifteen,number,"fifteenth, fiveteen, fifteene"
 fifth,noun,"fifths, fift, fiveth"
 fifty,number,"fiftie, fitty, fiddy"
 fight,noun,fights
-fight,verb,"fights, fighting, fought, fit, foughten, fightest, foughtest, fighteth, -"
+fight,verb,"fights, fighting, fought, fit, foughten, fightest, foughtest, fighteth"
 fighter,noun,fighters
 fighting,noun,fightings
 figurative,adjective,"more figurative, most figurative"
@@ -3082,7 +3082,7 @@ final,noun,"finals, finall"
 finance,noun,finances
 finance,verb,"finances, financing, financed"
 financial,adjective,finantial
-find,verb,"finds, finding, found, fand, founden, findest, foundest, findeth, -"
+find,verb,"finds, finding, found, fand, founden, findest, foundest, findeth"
 finding,noun,findings
 fine,adjective,"finer, finest"
 fine,adverb,"more fine, most fine"
@@ -3092,9 +3092,9 @@ finely,adverb,"finelier, more finely, fineliest, most finely"
 finger,noun,fingers
 fingernail,noun,"fingernails, finger nail, finger-nail"
 finish,noun,finishes
-finish,verb,"finishes, finishing, finished, finishest, finishedst, finisheth, -"
+finish,verb,"finishes, finishing, finished, finishest, finishedst, finisheth"
 fire,noun,"fires, fier, 🜂"
-fire,verb,"fires, firing, fired, firest, firedst, fireth, -"
+fire,verb,"fires, firing, fired, firest, firedst, fireth"
 fire brigade,noun,fire brigades
 fire station,noun,fire stations
 firearm,noun,"firearms, fire arm"
@@ -3127,7 +3127,7 @@ fit,verb,"fits, fitting, fitted"
 fitness,noun,fitnesses
 five,number,"5, V"
 fix,noun,"fixes, fixe"
-fix,verb,"fixes, fixing, fixt, fixed, fixest, fixedst, fixeth, -, fixe"
+fix,verb,"fixes, fixing, fixt, fixed, fixest, fixedst, fixeth, fixe"
 fixed,adjective,"more fixed, most fixed"
 fixture,noun,fixtures
 flag,noun,flags
@@ -3184,7 +3184,7 @@ flunk,verb,"flunks, flunking, flunked"
 flute,noun,flutes
 flutter,noun,flutters
 fly,noun,flies
-fly,verb,"flies, flying, flew, flown, fliest, flyest, flewest, flieth, flyeth, -"
+fly,verb,"flies, flying, flew, flown, fliest, flyest, flewest, flieth, flyeth"
 focus,noun,"foci, focuses, focusses"
 focus,verb,"focuses, focusses, focusing, focussing, focused, focussed"
 fog,noun,fogs
@@ -3194,7 +3194,7 @@ fold,verb,"folds, folding, folded, folden"
 folder,noun,folders
 folk,noun,"folks, vok, volk, volge, volke"
 folktale,noun,"folktales, folk tale"
-follow,verb,"follows, following, followed, followest, followedst, followeth, -"
+follow,verb,"follows, following, followed, followest, followedst, followeth"
 follower,noun,followers
 folly,noun,follies
 fond,adjective,"fonder, fondest"
@@ -3213,7 +3213,7 @@ for,preposition,"fa, fo, foh, fo', fur, fuh, fer"
 forbid,verb,"forbids, forbidding, forbade, forbad, forbidded, forbidden"
 forbidden,adjective,"more forbidden, most forbidden"
 force,noun,forces
-force,verb,"forces, forcing, forced, forcest, forcedst, forceth, -"
+force,verb,"forces, forcing, forced, forcest, forcedst, forceth"
 forcefully,adverb,"more forcefully, most forcefully"
 forecast,noun,forecasts
 forehead,noun,"foreheads, for'ead, forrad, forread, forred, forrid"
@@ -3233,7 +3233,7 @@ fork,noun,forks
 forlorn,adjective,"forlorner, more forlorn, forlornest, most forlorn, forlorne"
 forlornly,adverb,"more forlornly, most forlornly"
 form,noun,"forms, forme"
-form,verb,"forms, forming, formed, formest, formedst, formeth, -, forme"
+form,verb,"forms, forming, formed, formest, formedst, formeth, forme"
 formal,adjective,"more formal, most formal"
 formality,noun,formalities
 formally,adverb,"more formally, most formally"
@@ -3253,7 +3253,7 @@ forty,number,fourty
 forward,adverb,"foreward, forrard, forrad, forred"
 fossil,noun,fossils
 foul,adjective,"fouler, foulest, foule"
-found,verb,"founds, founding, founded, foundest, foundedst, foundeth, -"
+found,verb,"founds, founding, founded, foundest, foundedst, foundeth"
 foundation,noun,foundations
 fountain,noun,fountains
 four,number,"fower, fouh"
@@ -3349,7 +3349,7 @@ future,noun,futures
 gadget,noun,"gadgets, gadjet"
 gaiety,noun,gaieties
 gain,noun,gains
-gain,verb,"gains, gaining, gained, gain'd, gainest, gainedst, gaineth, -"
+gain,verb,"gains, gaining, gained, gain'd, gainest, gainedst, gaineth"
 gale,noun,gales
 gall,noun,galls
 gallery,noun,galleries
@@ -3405,7 +3405,7 @@ geography,noun,geographies
 geology,noun,geologies
 germ,noun,germs
 gesture,noun,gestures
-get,verb,"gets, getting, got, gat, gotten, getten, gettest, gottest, gattest, getteth, -, git"
+get,verb,"gets, getting, got, gat, gotten, getten, gettest, gottest, gattest, getteth, git"
 getaway,noun,"getaways, get-away"
 ghetto,noun,"ghettos, ghettoes, ghetti"
 ghost,noun,"ghosts, ghoast, gost"
@@ -3419,17 +3419,17 @@ ginger,noun,gingers
 giraffe,noun,"giraffes, giraff, jaraff"
 girl,noun,"girls, gal, guhl, gel, girle, gyrle, gorl, gril, grrrl, grrl, guhrl, gurl"
 girlfriend,noun,"girlfriends, girl friend, girl-friend, girlfran"
-give,verb,"gives, giving, gave, given, givest, gavest, giveth, -, giv, yive"
+give,verb,"gives, giving, gave, given, givest, gavest, giveth, giv, yive"
 giveaway,noun,"giveaways, give-away"
 given,adjective,"more given, most given, giv'n"
 glacis,noun,glacises
 glad,adjective,"gladder, more glad, gladdest, most glad"
 glance,noun,"glances, glaunce"
-glance,verb,"glances, glancing, glanced, glancest, glancedst, glanceth, -, glaunce"
+glance,verb,"glances, glancing, glanced, glancest, glancedst, glanceth, glaunce"
 glare,noun,glares
 glass,noun,"glasses, glasse"
 gleam,noun,gleams
-glean,verb,"gleans, gleaning, gleaned, gleanest, gleanedst, gleaneth, -"
+glean,verb,"gleans, gleaning, gleaned, gleanest, gleanedst, gleaneth"
 glee,noun,glees
 glide,noun,glides
 glimpse,noun,"glimpses, glimse, glympse, glinse"
@@ -3449,7 +3449,7 @@ glow,noun,glows
 glum,adjective,"glummer, glummest"
 gnaw,verb,"gnaws, gnawing, gnawed, gnew, gnawn"
 go,noun,"goes, gan"
-go,verb,"goes, going, went, yode, goed, gone, goest, wentest, goeth, -, goand, gan"
+go,verb,"goes, going, went, yode, goed, gone, goest, wentest, goeth, goand, gan"
 goal,noun,goals
 goalkeeper,noun,"goalkeepers, goal-keeper, goal keeper"
 goat,noun,goats
@@ -3505,7 +3505,7 @@ grandparent,noun,"grandparents, grand-parent"
 grandson,noun,grandsons
 granny,noun,"grannies, grammy"
 grant,noun,"grants, graunt"
-grant,verb,"grants, granting, granted, grantest, grantedst, granteth, -, graunt"
+grant,verb,"grants, granting, granted, grantest, grantedst, granteth, graunt"
 grape,noun,grapes
 grapefruit,noun,grapefruits
 graph,noun,graphs
@@ -3563,11 +3563,11 @@ guard,noun,"guards, gard, garde, guarde"
 guard,verb,"guards, guarding, guarded, gard, garde, guarde"
 guerrilla,noun,"guerrillas, guerilla"
 guess,noun,guesses
-guess,verb,"guesses, guessing, guessed, guessest, guessedst, guesseth, -"
+guess,verb,"guesses, guessing, guessed, guessest, guessedst, guesseth"
 guest,noun,guests
 guidance,noun,"guidances, guidaunce"
 guide,noun,guides
-guide,verb,"guides, guiding, guided, guidest, guidedst, guideth, -"
+guide,verb,"guides, guiding, guided, guidest, guidedst, guideth"
 guidebook,noun,guidebooks
 guideline,noun,guidelines
 guilt,noun,guilts
@@ -3609,7 +3609,7 @@ hammer,noun,hammers
 hammer,verb,"hammers, hammering, hammered"
 hamper,verb,"hampers, hampering, hampered, hampire"
 hand,noun,hands
-hand,verb,"hands, handing, handed, handest, handedst, handeth, -"
+hand,verb,"hands, handing, handed, handest, handedst, handeth"
 hand-held,adjective,"hand held, handheld"
 handbag,noun,handbags
 handball,noun,handballs
@@ -3626,7 +3626,7 @@ handsome,adjective,"more handsome, handsomer, most handsome, handsomest"
 handwriting,noun,"handwritings, hand-writing"
 handy,adjective,"handier, handiest, hendy"
 hang,noun,hangs
-hang,verb,"hangs, hanging, hung, hanged, hangest, hungest, hangedst, hangeth, -"
+hang,verb,"hangs, hanging, hung, hanged, hangest, hungest, hangedst, hangeth"
 hanging,noun,hangings
 haphazard,adjective,"more haphazard, most haphazard"
 haphazardly,adverb,"more haphazardly, most haphazardly"
@@ -3660,7 +3660,7 @@ hat,noun,hats
 hatch,noun,hatches
 hatching,noun,hatchings
 hate,noun,hates
-hate,verb,"hates, hating, hated, hatest, hatedst, hateth, -"
+hate,verb,"hates, hating, hated, hatest, hatedst, hateth"
 hatred,noun,hatreds
 haughtily,adverb,"more haughtily, most haughtily"
 haughty,adjective,"haughtier, haughtiest, hautie, hauty"
@@ -3714,7 +3714,7 @@ hello,noun,"hellos, helloes, hullo, hallo, hollo, hilloa"
 helm,noun,helms
 helmet,noun,"helmets, helmette"
 help,noun,"helps, he'p"
-help,verb,"helps, helping, helped, holp, holpen, helpest, helpedst, helpeth, -, he'p"
+help,verb,"helps, helping, helped, holp, holpen, helpest, helpedst, helpeth, he'p"
 helper,noun,helpers
 helpful,adjective,"more helpful, most helpful, helpfull, helpefull"
 helpless,adjective,"more helpless, most helpless"
@@ -3798,7 +3798,7 @@ hook,noun,hooks
 hook,verb,"hooks, hooking, hooked"
 hop,noun,hops
 hope,noun,hopes
-hope,verb,"hopes, hoping, hoped, hopest, hopedst, hopeth, -"
+hope,verb,"hopes, hoping, hoped, hopest, hopedst, hopeth"
 hopeful,adjective,"more hopeful, most hopeful, hopefull"
 hopefully,adverb,"more hopefully, most hopefully"
 hopeless,adjective,"more hopeless, most hopeless"
@@ -3827,7 +3827,7 @@ household,noun,households
 housekeeper,noun,"housekeepers, house keeper, house-keeper"
 housemaster,noun,housemasters
 housewife,noun,"housewives, housewifes, house-wife, houswife, huswife"
-hover,verb,"hovers, hovering, hovered, hoverest, hoveredst, hovereth, -"
+hover,verb,"hovers, hovering, hovered, hoverest, hoveredst, hovereth"
 how,adverb,"'ow, hoo, whow"
 huddle,noun,huddles
 huddle,verb,"huddles, huddling, huddled"
@@ -3859,7 +3859,7 @@ hurriedly,adverb,"more hurriedly, most hurriedly"
 hurry,noun,hurries
 hurry,verb,"hurries, hurrying, hurried"
 hurt,adjective,"more hurt, most hurt"
-hurt,verb,"hurts, hurting, hurted, hurtest, hurtedst, hurteth, -"
+hurt,verb,"hurts, hurting, hurted, hurtest, hurtedst, hurteth"
 husband,noun,husbands
 hush,verb,"hushes, hushing, hushed"
 hut,noun,huts
@@ -3909,7 +3909,7 @@ ignominious,adjective,"more ignominious, most ignominious"
 ignominiously,adverb,"more ignominiously, most ignominiously"
 ignorance,noun,"ignorances, ignoraunce"
 ignorant,adjective,"ignoranter, more ignorant, ignorantest, most ignorant, ignoraunt, ignant"
-ignore,verb,"ignores, ignoring, ignored, ignorest, ignoredst, ignoreth, -"
+ignore,verb,"ignores, ignoring, ignored, ignorest, ignoredst, ignoreth"
 ill,adjective,"iller, more ill, illest, most ill"
 illegal,adjective,"more illegal, illegaler, most illegal, illegalest"
 illegally,adverb,"more illegally, most illegally"
@@ -3921,7 +3921,7 @@ image,noun,images
 imagery,noun,imageries
 imaginary,adjective,"more imaginary, most imaginary"
 imagination,noun,imaginations
-imagine,verb,"imagines, imagining, imagined, imaginest, imaginedst, imagineth, -"
+imagine,verb,"imagines, imagining, imagined, imaginest, imaginedst, imagineth"
 imitate,verb,"imitates, imitating, imitated"
 imitation,noun,imitations
 immediate,adjective,"more immediate, most immediate"
@@ -3961,14 +3961,14 @@ implement,noun,implements
 implement,verb,"implements, implementing, implemented"
 implicate,verb,"implicates, implicating, implicated"
 implication,noun,implications
-imply,verb,"implies, implying, implied, impliest, impliedst, implieth, -"
+imply,verb,"implies, implying, implied, impliest, impliedst, implieth"
 impolite,adjective,"impoliter, more impolite, impolitest, most impolite"
 impolitely,adverb,"more impolitely, most impolitely"
 import,verb,"imports, importing, imported"
 importance,noun,importances
 important,adjective,"more important, importanter, most important, importantest"
 importantly,adverb,"more importantly, most importantly"
-impose,verb,"imposes, imposing, imposed, imposest, imposedst, imposeth, -"
+impose,verb,"imposes, imposing, imposed, imposest, imposedst, imposeth"
 imposition,noun,impositions
 impossibility,noun,impossibilities
 impossible,adjective,"more impossible, most impossible, inpossible"
@@ -4039,7 +4039,7 @@ independent,adjective,"more independent, most independent"
 independently,adverb,"more independently, most independently"
 indescribable,adjective,"more indescribable, most indescribable"
 index,noun,"indexes, indices, index's"
-indicate,verb,"indicates, indicating, indicated, indicatest, indicatedst, indicateth, -"
+indicate,verb,"indicates, indicating, indicated, indicatest, indicatedst, indicateth"
 indifferent,adjective,"more indifferent, most indifferent"
 indignant,adjective,"more indignant, most indignant"
 indignantly,adverb,"more indignantly, most indignantly"
@@ -4193,7 +4193,7 @@ intellectual,adjective,"more intellectual, most intellectual, intellectuall"
 intellectual,noun,"intellectuals, intellectuall"
 intelligence,noun,intelligences
 intelligent,adjective,"more intelligent, intelligenter, most intelligent, intelligentest, entelligent"
-intend,verb,"intends, intending, intended, intendest, intendedst, intendeth, -"
+intend,verb,"intends, intending, intended, intendest, intendedst, intendeth"
 intense,adjective,"intenser, more intense, intensest, most intense"
 intensive,adjective,"more intensive, most intensive"
 intent,adjective,"more intent, most intent, entent"
@@ -4238,7 +4238,7 @@ intimate,adjective,"more intimate, most intimate"
 into,preposition,intiv
 intrinsic,adjective,"more intrinsic, most intrinsic, intrinsick"
 intrinsically,adverb,"more intrinsically, most intrinsically"
-introduce,verb,"introduces, introducing, introduced, introducest, introducedst, introduceth, -, interduce"
+introduce,verb,"introduces, introducing, introduced, introducest, introducedst, introduceth, interduce"
 introduction,noun,introductions
 intrude,verb,"intrudes, intruding, intruded"
 intruder,noun,intruders
@@ -4249,7 +4249,7 @@ intuitive,adjective,"more intuitive, most intuitive"
 intuitively,adverb,"more intuitively, most intuitively"
 invade,verb,"invades, invading, invaded"
 invasion,noun,invasions
-invent,verb,"invents, inventing, invented, inventest, inventedst, inventeth, -"
+invent,verb,"invents, inventing, invented, inventest, inventedst, inventeth"
 invention,noun,inventions
 inventor,noun,"inventors, inventour"
 invest,verb,"invests, investing, invested"
@@ -4264,7 +4264,7 @@ invitingly,adverb,"more invitingly, most invitingly"
 invoice,noun,invoices
 invoke,verb,"invokes, invoking, invoked, envoke"
 involuntarily,adverb,"more involuntarily, most involuntarily"
-involve,verb,"involves, involving, involved, involvest, involvedst, involveth, -, envolve"
+involve,verb,"involves, involving, involved, involvest, involvedst, involveth, envolve"
 involved,adjective,"more involved, most involved"
 involvement,noun,"involvements, envolvement"
 irate,adjective,"more irate, irater, most irate, iratest"
@@ -4323,7 +4323,7 @@ job,noun,"jobs, j*b"
 jog,noun,jogs
 jog,verb,"jogs, jogging, jogged"
 jogging,noun,joggings
-join,verb,"joins, joining, joined, joint, joinest, joinedst, joineth, -, joyn, joyne, joyen"
+join,verb,"joins, joining, joined, joint, joinest, joinedst, joineth, joyn, joyne, joyen"
 joint,noun,joints
 joke,noun,jokes
 joke,verb,"jokes, joking, joked"
@@ -4339,7 +4339,7 @@ jug,noun,jugs
 juice,noun,juices
 juicy,adjective,"juicier, juiciest, juicey"
 jump,noun,jumps
-jump,verb,"jumps, jumping, jumped, jumpest, jumpedst, jumpeth, -"
+jump,verb,"jumps, jumping, jumped, jumpest, jumpedst, jumpeth"
 jumper,noun,jumpers
 jungle,noun,"jungles, jangal"
 junior,adjective,"more junior, most junior, juniour"
@@ -4357,7 +4357,7 @@ juvenile,noun,"American actress Maude Adams playing the juvenile role of Peter P
 kangaroo,noun,"kangaroos, kangooroo, kanguroo, kanguru"
 karaoke,noun,karaokes
 keen,adjective,"keener, more keen, keenest, most keen, keene, kene"
-keep,verb,"keeps, keeping, kept, keepest, keptst, keptest, keepeth, -, keepe"
+keep,verb,"keeps, keeping, kept, keepest, keptst, keptest, keepeth, keepe"
 keeper,noun,keepers
 kerosene,noun,"kerosenes, kerosine"
 kettle,noun,kettles
@@ -4366,10 +4366,10 @@ key,noun,keys
 keyboard,noun,keyboards
 keystroke,noun,keystrokes
 kick,noun,kicks
-kick,verb,"kicks, kicking, kicked, kickest, kickedst, kicketh, -"
+kick,verb,"kicks, kicking, kicked, kickest, kickedst, kicketh"
 kid,noun,kids
 kid,verb,"kids, kidding, kidded"
-kill,verb,"kills, killing, killed, killest, killedst, killeth, -, k1ll"
+kill,verb,"kills, killing, killed, killest, killedst, killeth, k1ll"
 killer,noun,killers
 killing,noun,killings
 kilo,noun,kilos
@@ -4394,7 +4394,7 @@ knit,verb,"knits, knitting, knat, knitted, knitten"
 knock,noun,knocks
 knock,verb,"knocks, knocking, knocked"
 knot,noun,knots
-know,verb,"knows, knowing, knew, knowed, known, knowest, knewest, knoweth, -, knaa, knowe"
+know,verb,"knows, knowing, knew, knowed, known, knowest, knewest, knoweth, knaa, knowe"
 knowingly,adverb,"more knowingly, most knowingly"
 knowledge,noun,"knowledges, knolege, knowlage, knowleche, knowledg, knowlege, knowliche, knowlych, knowlech, knaulege, knaulage, knawlage"
 knowledgeable,adjective,"more knowledgeable, most knowledgeable, knowledgable"
@@ -4444,7 +4444,7 @@ lately,adverb,"latelier, more lately, lateliest, most lately"
 laud,verb,"lauds, lauding, lauded"
 laudatory,adjective,"more laudatory, most laudatory"
 laugh,noun,"laughs, laff, laughe, larf"
-laugh,verb,"laughs, laughing, laughed, laughest, laughedst, laugheth, -, laff, laughe, larf"
+laugh,verb,"laughs, laughing, laughed, laughest, laughedst, laugheth, laff, laughe, larf"
 laughter,noun,"laughters, laughtre"
 launch,noun,"launches, lanch"
 launch,verb,"launches, launching, launched, launcht, lanch"
@@ -4457,7 +4457,7 @@ lawmaker,noun,lawmakers
 lawn,noun,lawns
 lawsuit,noun,lawsuits
 lawyer,noun,"lawyers, lawer"
-lay,verb,"lays, laying, laid, layest, laidst, laidest, layeth, -"
+lay,verb,"lays, laying, laid, layest, laidst, laidest, layeth"
 layabout,noun,layabouts
 layer,noun,layers
 laziness,noun,lazinesses
@@ -4476,14 +4476,14 @@ lean,adjective,"leaner, leanest"
 lean,verb,"leans, leaning, leaned, leant"
 leap,noun,leaps
 leap,verb,"leaps, leaping, leaped, leapt, lept, lope, lopen"
-learn,verb,"learns, learning, learned, learnt, learnest, learnedst, learneth, -, larn, learne"
+learn,verb,"learns, learning, learned, learnt, learnest, learnedst, learneth, larn, learne"
 learner,noun,learners
 learning,noun,"learnings, learnyng"
 lease,noun,leases
 leash,noun,leashes
 leather,noun,leathers
 leave,noun,leaves
-leave,verb,"leaves, leaving, left, leavest, leftest, leaveth, -"
+leave,verb,"leaves, leaving, left, leavest, leftest, leaveth"
 leaven,verb,"leavens, leavening, leavened, leven"
 leavening,noun,leavenings
 lecture,noun,lectures
@@ -4528,7 +4528,7 @@ liaise,verb,"liaises, liaising, liaised"
 liaison,noun,liaisons
 liar,noun,"liars, lyar"
 liberal,adjective,"more liberal, most liberal"
-liberate,verb,"liberates, liberating, liberated, liberatest, liberatedst, liberateth, -"
+liberate,verb,"liberates, liberating, liberated, liberatest, liberatedst, liberateth"
 liberation,noun,liberations
 liberty,noun,"liberties, libertie"
 librarian,noun,librarians
@@ -4536,7 +4536,7 @@ library,noun,libraries
 lick,verb,"licks, licking, licked"
 lid,noun,lids
 lie,noun,lies
-lie,verb,"lies, lying, lay, laid, lain, lien, lyest, layst, lyeth, -"
+lie,verb,"lies, lying, lay, laid, lain, lien, lyest, layst, lyeth"
 life,noun,"lives, lyfe"
 lifeguard,noun,"lifeguards, life-guard"
 lifeless,adjective,"more lifeless, most lifeless, liveless"
@@ -4548,14 +4548,14 @@ lift,verb,"lifts, lifting, lifted, yleft"
 light,adjective,"lighter, lightest, lite, lighte, lyght, lyghte, licht"
 light,noun,"lights, lite, lighte, lyght, lyghte, licht"
 light,verb,"lights, lighting, lit, lighted, lite, lighte, lyght, lyghte, licht"
-lighten,verb,"lightens, lightening, lightened, lightenest, lightenedst, lighteneth, -"
+lighten,verb,"lightens, lightening, lightened, lightenest, lightenedst, lighteneth"
 lighter,noun,lighters
 lighting,noun,lightings
 lightly,adverb,"lightlier, more lightly, lightliest, most lightly, lighty"
 lightning,noun,lightnings
 like,conjunction,lak
 like,preposition,lak
-like,verb,"likes, liking, liked, likest, likedst, liketh, -, lak"
+like,verb,"likes, liking, liked, likest, likedst, liketh, lak"
 likelihood,noun,"likelihoods, likelyhood"
 likely,adjective,"more likely, likelier, most likely, likeliest"
 likeness,noun,likenesses
@@ -4626,12 +4626,12 @@ long,adverb,"longer, longest"
 long-distance,adjective,"longer-distance, longest-distance"
 long-term,adjective,"longer-term, longest-term, long term, longterm"
 look,noun,looks
-look,verb,"looks, looking, looked, lookest, lookedst, looketh, -"
+look,verb,"looks, looking, looked, lookest, lookedst, looketh"
 loom,verb,"looms, looming, loomed"
 loose,adjective,"looser, loosest"
 loosely,adverb,"more loosely, most loosely"
 lorry,noun,"lorries, larry, lorrie"
-lose,verb,"loses, losing, lost, losest, lostest, loseth, -"
+lose,verb,"loses, losing, lost, losest, lostest, loseth"
 loss,noun,losses
 lost,adjective,"loster, more lost, lostest, most lost, los', loss"
 lot,noun,lots
@@ -4642,7 +4642,7 @@ loudly,adverb,"more loudly, loudlier, most loudly, loudliest"
 loudspeaker,noun,"loudspeakers, loud speaker"
 lousy,adjective,"lousier, lousiest, lowsy, lowsie, lousey"
 love,noun,"loves, loue, luv"
-love,verb,"loves, loving, loved, lovest, lovedst, loveth, -, loue, luv"
+love,verb,"loves, loving, loved, lovest, lovedst, loveth, loue, luv"
 lovely,adjective,"lovelier, loveliest"
 lover,noun,"lovers, lovyer"
 lovingly,adverb,"more lovingly, most lovingly"
@@ -4706,7 +4706,7 @@ major,adjective,"more major, most major, majour"
 major,noun,"majors, majour"
 majority,noun,majorities
 make,noun,"makes, mak, makee, myek"
-make,verb,"makes, making, made, maked, makest, madest, maketh, -, makeing, mak, makee, myek"
+make,verb,"makes, making, made, maked, makest, madest, maketh, makeing, mak, makee, myek"
 make-up,noun,make-ups
 maker,noun,makers
 malady,noun,maladies
@@ -4835,7 +4835,7 @@ melodious,adjective,"more melodious, most melodious"
 melodiously,adverb,"more melodiously, most melodiously"
 melody,noun,melodies
 melon,noun,melons
-melt,verb,"melts, melting, melted, molt, molten, meltest, meltedst, melteth, -"
+melt,verb,"melts, melting, melted, molt, molten, meltest, meltedst, melteth"
 member,noun,"members, membre"
 membership,noun,memberships
 memorable,adjective,"more memorable, most memorable"
@@ -4844,7 +4844,7 @@ memory,noun,"memories, memorie"
 menace,noun,menaces
 menacing,adjective,"more menacing, most menacing"
 menacingly,adverb,"more menacingly, most menacingly"
-mend,verb,"mends, mending, mended, mendest, mendedst, mendeth, -"
+mend,verb,"mends, mending, mended, mendest, mendedst, mendeth"
 menial,adjective,"more menial, most menial"
 mental,adjective,"more mental, most mental"
 mentally,adverb,"more mentally, most mentally"
@@ -4861,7 +4861,7 @@ mere,adjective,"merer, merest"
 merge,verb,"merges, merging, merged"
 merger,noun,mergers
 merit,noun,merits
-merit,verb,"merits, meriting, merited, meritest, meritedst, meriteth, -"
+merit,verb,"merits, meriting, merited, meritest, meritedst, meriteth"
 merry,adjective,"merrier, merriest, merie, merrie, mery"
 mesh,verb,"meshes, meshing, meshed"
 mesmeric,adjective,"more mesmeric, most mesmeric"
@@ -4911,13 +4911,13 @@ million,number,millions
 millionaire,noun,"millionaires, millionnaire"
 mimic,noun,"mimics, mimick"
 mind,noun,minds
-mind,verb,"minds, minding, minded, mindest, mindedst, mindeth, -"
+mind,verb,"minds, minding, minded, mindest, mindedst, mindeth"
 mine,noun,mines
 mine,pronoun,myne
 minefield,noun,"minefields, mine field"
 mineral,noun,"minerals, minerall"
 mineral water,noun,mineral waters
-mingle,verb,"mingles, mingling, mingled, minglest, mingledst, mingleth, -"
+mingle,verb,"mingles, mingling, mingled, minglest, mingledst, mingleth"
 miniature,adjective,"more miniature, most miniature"
 minimum,noun,"minima, minimums"
 minister,noun,ministers
@@ -4948,7 +4948,7 @@ misty,adjective,"mistier, mistiest"
 misunderstand,verb,"misunderstands, misunderstanding, misunderstood"
 misunderstanding,noun,misunderstandings
 mix,noun,mixes
-mix,verb,"mixes, mixing, mixed, mix'd, mixt, mixest, mixedst, mixeth, -"
+mix,verb,"mixes, mixing, mixed, mix'd, mixt, mixest, mixedst, mixeth"
 mixing bowl,noun,mixing bowls
 mixture,noun,mixtures
 mobile,adjective,"more mobile, most mobile"
@@ -4965,7 +4965,7 @@ modern,adjective,"moderner, more modern, modernest, most modern, modernmost"
 modernism,noun,modernisms
 modest,adjective,"more modest, modester, most modest, modestest"
 modification,noun,modifications
-modify,verb,"modifies, modifying, modified, modifiest, modifiedst, modifieth, -"
+modify,verb,"modifies, modifying, modified, modifiest, modifiedst, modifieth"
 mogul,noun,Moguls
 moisture,noun,moistures
 molecule,noun,"molecules, moleculae, moleculæ"
@@ -5040,7 +5040,7 @@ mournful,adjective,"mournfuller, more mournful, mournfullest, most mournful, mou
 mouse,noun,"mice, mouses, mowse"
 mouth,noun,mouths
 move,noun,"moves, meve, mieve, mooue, moove"
-move,verb,"moves, moving, moved, movest, movedst, moveth, -, meve, mieve, mooue, moove"
+move,verb,"moves, moving, moved, movest, movedst, moveth, meve, mieve, mooue, moove"
 movement,noun,"movements, mov., movt, mvmt, mvt"
 mover,noun,movers
 movie,noun,movies
@@ -5139,7 +5139,7 @@ neck,noun,necks
 necklace,noun,necklaces
 nectar,noun,nectars
 need,noun,needs
-need,verb,"needs, needing, needed, needest, neededst, needeth, -"
+need,verb,"needs, needing, needed, needest, neededst, needeth"
 needle,noun,needles
 needless,adjective,"more needless, most needless, needles"
 needy,adjective,"needier, neediest"
@@ -5286,13 +5286,13 @@ obscure,adjective,"obscurer, more obscure, obscurest, most obscure"
 obscure,verb,"obscures, obscuring, obscured"
 obscurely,adverb,"more obscurely, most obscurely"
 observation,noun,observations
-observe,verb,"observes, observing, observed, observest, observedst, observeth, -"
+observe,verb,"observes, observing, observed, observest, observedst, observeth"
 observer,noun,observers
 obsess,verb,"obsesses, obsessing, obsessed"
 obsession,noun,obsessions
 obsessive,adjective,"more obsessive, most obsessive"
 obstacle,noun,obstacles
-obtain,verb,"obtains, obtaining, obtained, obtainest, obtainedst, obtaineth, -, obtein, obteyn"
+obtain,verb,"obtains, obtaining, obtained, obtainest, obtainedst, obtaineth, obtein, obteyn"
 obvious,adjective,"more obvious, most obvious"
 obviously,adverb,"more obviously, most obviously"
 occasion,noun,occasions
@@ -5302,7 +5302,7 @@ occasionally,adverb,"more occasionally, most occasionally"
 occupant,noun,occupants
 occupation,noun,occupations
 occupational,adjective,"more occupational, most occupational"
-occupy,verb,"occupies, occupying, occupied, occupiest, occupieth, -"
+occupy,verb,"occupies, occupying, occupied, occupiest, occupieth"
 occur,verb,"occurs, occurring, occurred, occurre"
 ocean,noun,oceans
 october,noun,"Oct, Oct., OCT, Octobre"
@@ -5348,7 +5348,7 @@ onstage,adjective,"on-stage, on stage"
 opacity,noun,opacities
 opaque,adjective,"more opaque, opaquer, most opaque, opaquest, opake"
 open,adjective,"more open, opener, most open, openest"
-open,verb,"opens, opening, opened, openest, openedst, openeth, -"
+open,verb,"opens, opening, opened, openest, openedst, openeth"
 opening,noun,openings
 openly,adverb,"more openly, most openly"
 opera,noun,"operas, opere"
@@ -5358,13 +5358,13 @@ operator,noun,operators
 opinion,noun,opinions
 opponent,noun,opponents
 opportunity,noun,opportunities
-oppose,verb,"opposes, opposing, opposed, opposest, opposedst, opposeth, -"
+oppose,verb,"opposes, opposing, opposed, opposest, opposedst, opposeth"
 opposite,adjective,opposit
 opposite,adverb,opposit
 opposite,noun,"opposites, opposit"
 opposite,preposition,opposit
 opposition,noun,oppositions
-oppress,verb,"oppresses, oppressing, oppressed, oppressest, oppressedst, oppresseth, -"
+oppress,verb,"oppresses, oppressing, oppressed, oppressest, oppressedst, oppresseth"
 oppression,noun,oppressions
 optimism,noun,optimisms
 optimist,noun,optimists
@@ -5383,7 +5383,7 @@ orchestra,noun,"orchestras, orchestrae"
 orchid,noun,orchids
 ordain,verb,"ordains, ordaining, ordained"
 order,noun,"orders, ordre"
-order,verb,"orders, ordering, ordered, orderest, orderedst, ordereth, -, ordre"
+order,verb,"orders, ordering, ordered, orderest, orderedst, ordereth, ordre"
 orderly,adjective,"more orderly, most orderly, ordrely"
 ordinary,adjective,"more ordinary, most ordinary, ordinarie"
 ore,noun,ores
@@ -5401,7 +5401,7 @@ ornament,noun,ornaments
 ornamental,adjective,"more ornamental, most ornamental"
 ornate,adjective,"more ornate, most ornate"
 orphan,noun,"orphans, orphane"
-orphan,verb,"orphans, orphaning, orphaned, orphanest, orphanedst, orphaneth, -, orphane"
+orphan,verb,"orphans, orphaning, orphaned, orphanest, orphanedst, orphaneth, orphane"
 ostensible,adjective,"more ostensible, most ostensible"
 otter,noun,otters
 ounce,noun,ounces
@@ -5568,7 +5568,7 @@ partner,noun,partners
 partnership,noun,partnerships
 party,noun,parties
 pass,noun,passes
-pass,verb,"passes, passing, passed, passest, passedst, passeth, -, passe"
+pass,verb,"passes, passing, passed, passest, passedst, passeth, passe"
 passage,noun,passages
 passenger,noun,passengers
 passion,noun,passions
@@ -5607,7 +5607,7 @@ paw,noun,paws
 pawnbroker,noun,pawnbrokers
 pawnshop,noun,"pawnshops, pawn shop"
 pay,noun,pays
-pay,verb,"pays, paying, paid, payed, payest, paidest, paidst, payedst, payeth, -"
+pay,verb,"pays, paying, paid, payed, payest, paidest, paidst, payedst, payeth"
 payment,noun,payments
 paywall,noun,paywalls
 pc,noun,PCs
@@ -5661,7 +5661,7 @@ perch,verb,"perches, perching, perched"
 perfect,adjective,"perfecter, more perfect, perfectest, most perfect, perfite, perfight, pf., poifect"
 perfect,verb,"perfects, perfecting, perfected, perfite, perfight, pf., poifect"
 perfectly,adverb,"more perfectly, most perfectly, perfightly, perfightlie"
-perform,verb,"performs, performing, performed, performest, performedst, performeth, -, performe"
+perform,verb,"performs, performing, performed, performest, performedst, performeth, performe"
 performance,noun,"performances, performaunce"
 performer,noun,performers
 perfume,noun,perfumes
@@ -5673,8 +5673,8 @@ permanently,adverb,"more permanently, most permanently"
 permeate,verb,"permeates, permeating, permeated"
 permission,noun,"permissions, permistion, permixtion"
 permit,verb,"permits, permitting, permitted"
-perpetuate,verb,"perpetuates, perpetuating, perpetuated, perpetuatest, perpetuatedst, perpetuateth, -"
-persecute,verb,"persecutes, persecuting, persecuted, persecutest, persecutedst, persecuteth, -, persequte, persequute"
+perpetuate,verb,"perpetuates, perpetuating, perpetuated, perpetuatest, perpetuatedst, perpetuateth"
+persecute,verb,"persecutes, persecuting, persecuted, persecutest, persecutedst, persecuteth, persequte, persequute"
 persecution,noun,persecutions
 perseverance,noun,"perseverances, perseveraunce, perseverence, perserverance"
 persist,verb,"persists, persisting, persisted"
@@ -5742,7 +5742,7 @@ physique,noun,"physiques, fizeek"
 pi,noun,pis
 piano,noun,"pianos, pianoes"
 pick,noun,picks
-pick,verb,"picks, picking, picked, pickest, pickedst, picketh, -"
+pick,verb,"picks, picking, picked, pickest, pickedst, picketh"
 pickle,noun,"pickles, pickel"
 picky,adjective,"pickier, pickiest"
 picnic,noun,"picnics, pic-a-nic, picknick"
@@ -5779,7 +5779,7 @@ pitch,verb,"pitches, pitching, pitched"
 pity,noun,"pities, pittie, pitty, pitie"
 pizza,noun,"pizzas, pizze, pitza"
 place,noun,"places, pleace"
-place,verb,"places, placing, placed, placest, placedst, placeth, -, yplaced, pleace"
+place,verb,"places, placing, placed, placest, placedst, placeth, yplaced, pleace"
 placid,adjective,"placider, placidest"
 placidly,adverb,"more placidly, most placidly"
 plague,noun,plagues
@@ -5813,7 +5813,7 @@ plead,verb,"pleads, pleading, pleaded, pled"
 pleasant,adjective,"more pleasant, pleasanter, most pleasant, pleasantest"
 pleasantly,adverb,"more pleasantly, most pleasantly, pleasauntlie, plesantlie, pleasauntly, plesantly, plesauntly"
 please,adverb,puh-lease
-please,verb,"pleases, pleasing, pleased, pleas'd, pleasest, pleasedst, pleaseth, -, pleace, plaise, pls"
+please,verb,"pleases, pleasing, pleased, pleas'd, pleasest, pleasedst, pleaseth, pleace, plaise, pls"
 pleased,adjective,"more pleased, most pleased"
 pleasing,adjective,"more pleasing, most pleasing"
 pleasurable,adjective,"more pleasurable, most pleasurable"
@@ -5903,7 +5903,7 @@ posit,verb,"posits, positing, posited"
 position,noun,positions
 positive,adjective,"more positive, most positive, +ve"
 positively,adverb,"more positively, most positively"
-possess,verb,"possesses, possessing, possessed, possessest, possessedst, possesseth, -, possest, possesst"
+possess,verb,"possesses, possessing, possessed, possessest, possessedst, possesseth, possest, possesst"
 possessed,adjective,"more possessed, most possessed"
 possession,noun,possessions
 possessive,adjective,"more possessive, most possessive"
@@ -5944,7 +5944,7 @@ practically,adverb,"more practically, most practically"
 practice,noun,"practices, practise"
 practitioner,noun,practitioners
 praise,noun,praises
-praise,verb,"praises, praising, praised, praisest, praisedst, praiseth, -"
+praise,verb,"praises, praising, praised, praisest, praisedst, praiseth"
 prance,noun,prances
 prawn,noun,prawns
 pray,verb,"prays, praying, prayed"
@@ -5963,7 +5963,7 @@ predecessor,noun,"predecessors, prædecessor, predecessour"
 predicament,noun,"predicaments, prædicament"
 predicate,verb,"predicates, predicating, predicated, prædicate"
 predicative,adjective,prædicative
-predict,verb,"predicts, predicting, predicted, predictest, predictedst, predicteth, -, prædict"
+predict,verb,"predicts, predicting, predicted, predictest, predictedst, predicteth, prædict"
 prediction,noun,"predictions, prædiction"
 predictive,adjective,"more predictive, most predictive"
 predictor,noun,predictors
@@ -5988,7 +5988,7 @@ premises,noun,præmises
 preoccupation,noun,"preoccupations, pre-occupation"
 preoccupy,verb,"preoccupies, preoccupying, preoccupied"
 preparation,noun,"preparations, præparation"
-prepare,verb,"prepares, preparing, prepared, preparest, preparedst, prepareth, -"
+prepare,verb,"prepares, preparing, prepared, preparest, preparedst, prepareth"
 prepared,adjective,"more prepared, most prepared"
 preposition,noun,"prepositions, præposition"
 preschool,adjective,pre-school
@@ -6008,7 +6008,7 @@ presidency,noun,"presidencies, presidence"
 president,noun,"presidents, pres., Pres., praesident, præsident, præs."
 presidential,adjective,"more presidential, most presidential"
 press,noun,presses
-press,verb,"presses, pressing, pressed, prest, pressest, pressedst, presseth, -"
+press,verb,"presses, pressing, pressed, prest, pressest, pressedst, presseth"
 pressure,noun,pressures
 pressurization,noun,"pressurizations, pressurisation"
 pressurize,verb,"pressurizes, pressurizing, pressurized, pressurise"
@@ -6044,7 +6044,7 @@ principal,adjective,"more principal, most principal, principall"
 principal,noun,"principals, principall"
 principle,noun,principles
 print,noun,prints
-print,verb,"prints, printing, printed, printest, printedst, printeth, -"
+print,verb,"prints, printing, printed, printest, printedst, printeth"
 printer,noun,printers
 priority,noun,priorities
 prise,verb,"prises, prising, prised, prize"
@@ -6149,7 +6149,7 @@ prosperity,noun,prosperities
 prosperous,adjective,"more prosperous, most prosperous"
 prostrate,verb,"prostrates, prostrating, prostrated"
 protagonist,noun,protagonists
-protect,verb,"protects, protecting, protected, protectest, protectedst, protecteth, -"
+protect,verb,"protects, protecting, protected, protectest, protectedst, protecteth"
 protection,noun,protections
 protective,adjective,"more protective, most protective"
 protest,noun,protests
@@ -6158,11 +6158,11 @@ protrude,verb,"protrudes, protruding, protruded"
 protrusion,noun,protrusions
 proud,adjective,"prouder, more proud, proudest, most proud, prowd"
 proudly,adverb,"proudlier, more proudly, proudliest, most proudly, prowdly"
-prove,verb,"proves, proving, proved, proven, provest, provedst, proveth, -, proove"
+prove,verb,"proves, proving, proved, proven, provest, provedst, proveth, proove"
 proven,adjective,"more proven, most proven"
 proverb,noun,proverbs
 proverbial,adjective,"more proverbial, most proverbial"
-provide,verb,"provides, providing, provided, providest, providedst, provideth, -"
+provide,verb,"provides, providing, provided, providest, providedst, provideth"
 province,noun,provinces
 provincial,adjective,"more provincial, most provincial"
 provision,noun,provisions
@@ -6186,10 +6186,10 @@ public transport,noun,public transports
 publication,noun,publications
 publicity,noun,publicities
 publicly,adverb,"more publicly, most publicly, publically, publickly, publiquely, publictly"
-publish,verb,"publishes, publishing, published, publishest, publishedst, publisheth, -"
+publish,verb,"publishes, publishing, published, publishest, publishedst, publisheth"
 publisher,noun,publishers
 pudding,noun,puddings
-pull,verb,"pulls, pulling, pulled, pullest, pulledst, pulleth, -"
+pull,verb,"pulls, pulling, pulled, pullest, pulledst, pulleth"
 pullover,noun,pullovers
 pulse,noun,pulses
 pump,noun,pumps
@@ -6219,10 +6219,10 @@ purse,noun,purses
 pursue,verb,"pursues, pursuing, pursued"
 pursuit,noun,"pursuits, poursuit, pursuite, pursiut"
 push,noun,pushes
-push,verb,"pushes, pushing, pushed, pushest, pushedst, pusheth, -"
-put,verb,"puts, putting, putten, puttest, puttedst, putteth, -, putt"
+push,verb,"pushes, pushing, pushed, pushest, pushedst, pusheth"
+put,verb,"puts, putting, putten, puttest, puttedst, putteth, putt"
 puzzle,noun,puzzles
-puzzle,verb,"puzzles, puzzling, puzzled, puzzlest, puzzledst, puzzleth, -"
+puzzle,verb,"puzzles, puzzling, puzzled, puzzlest, puzzledst, puzzleth"
 puzzled,adjective,"more puzzled, most puzzled"
 pyre,noun,pyres
 quake,noun,quakes
@@ -6236,7 +6236,7 @@ quantify,verb,"quantifies, quantifying, quantified"
 quantity,noun,"quantities, qty"
 quarantine,noun,"quarantines, quarentine, quarantin, quaranteen, quarantain, quarantaine, quarrentine, quarantene, quarentene, quarentyne, querentyne"
 quarrel,noun,"quarrels, quarrell"
-quarrel,verb,"quarrels, quarreling, quarrelling, quarreled, quarrelled, quarrelest, quarrellest, quarrelledst, quarreleth, quarrelleth, -, quarrell"
+quarrel,verb,"quarrels, quarreling, quarrelling, quarreled, quarrelled, quarrelest, quarrellest, quarrelledst, quarreleth, quarrelleth, quarrell"
 quarrelsome,adjective,"more quarrelsome, most quarrelsome"
 quarry,noun,"quarries, currie, curry"
 quarter,noun,quarters
@@ -6262,7 +6262,7 @@ quirk,noun,quirks
 quirk,verb,"quirks, quirking, quirked"
 quirky,adjective,"quirkier, quirkiest"
 quit,adjective,quight
-quit,verb,"quits, quitting, quitted, quittest, quittedst, quitteth, -, quight"
+quit,verb,"quits, quitting, quitted, quittest, quittedst, quitteth, quight"
 quite,adverb,quight
 quiver,noun,quivers
 quiver,verb,"quivers, quivering, quivered"
@@ -6294,14 +6294,14 @@ rail,noun,rails
 railroad,noun,railroads
 railway,noun,railways
 rain,noun,"rains, rayne, raygne"
-rain,verb,"rains, raining, rained, rainest, rainedst, raineth, -"
+rain,verb,"rains, raining, rained, rainest, rainedst, raineth"
 rainbow,noun,rainbows
 raincoat,noun,raincoats
 rainfall,noun,rainfalls
 rainforest,noun,"rainforests, rain forest"
 rainstorm,noun,rainstorms
 rainy,adjective,"rainier, rainiest"
-raise,verb,"raises, raising, raised, raisest, raisedst, raiseth, -"
+raise,verb,"raises, raising, raised, raisest, raisedst, raiseth"
 rally,noun,rallies
 rally,verb,"rallies, rallying, rallied"
 ram,noun,RAMs
@@ -6341,10 +6341,10 @@ raw,adjective,"rawer, rawest"
 ray,noun,rays
 razor,noun,"razors, razour, rasor"
 reach,noun,reaches
-reach,verb,"reaches, reaching, reached, raught, rought, retcht, reachest, reachedst, raughtest, retchtest, reacheth, -"
+reach,verb,"reaches, reaching, reached, raught, rought, retcht, reachest, reachedst, raughtest, retchtest, reacheth"
 react,verb,"reacts, reacting, reacted, reäct"
 reaction,noun,"reactions, reäction"
-read,verb,"reads, reading, readen, redd, readest, readst, readeth, -"
+read,verb,"reads, reading, readen, redd, readest, readst, readeth"
 readable,adjective,"more readable, readabler, most readable, readablest"
 reader,noun,readers
 readily,adverb,"readilier, more readily, readiliest, most readily"
@@ -6376,7 +6376,7 @@ rebuke,verb,"rebukes, rebuking, rebuked"
 recall,noun,"recalls, recal, re-call"
 recall,verb,"recalls, recalling, recalled, recal, re-call"
 receipt,noun,receipts
-receive,verb,"receives, receiving, received, receivest, receivedst, receiveth, -, receave, receyve"
+receive,verb,"receives, receiving, received, receivest, receivedst, receiveth, receave, receyve"
 recent,adjective,"more recent, most recent"
 recently,adverb,"more recently, most recently"
 reception,noun,receptions
@@ -6405,7 +6405,7 @@ record,noun,records
 record,verb,"records, recording, recorded"
 recording,noun,recordings
 recourse,noun,recourses
-recover,verb,"recovers, recovering, recovered, recoverest, recoveredst, recovereth, -, recovre"
+recover,verb,"recovers, recovering, recovered, recoverest, recoveredst, recovereth, recovre"
 recovery,noun,"recoveries, recovre"
 recreation,noun,recreations
 recruit,verb,"recruits, recruiting, recruited"
@@ -6448,8 +6448,8 @@ refund,noun,refunds
 refurbish,verb,"refurbishes, refurbishing, refurbished"
 refurbishment,noun,refurbishments
 refusal,noun,refusals
-refuse,verb,"refuses, refusing, refused, refusest, refusedst, refuseth, -"
-refute,verb,"refutes, refuting, refuted, refutest, refutedst, refuteth, -"
+refuse,verb,"refuses, refusing, refused, refusest, refusedst, refuseth"
+refute,verb,"refutes, refuting, refuted, refutest, refutedst, refuteth"
 regain,verb,"regains, regaining, regained"
 regard,noun,"regards, regarde, reguard, reguarde"
 regard,verb,"regards, regarding, regarded, regarde, reguard, reguarde"
@@ -6503,7 +6503,7 @@ relinquish,verb,"relinquishes, relinquishing, relinquished"
 reluctant,adjective,"more reluctant, most reluctant"
 reluctantly,adverb,"more reluctantly, most reluctantly"
 rely,verb,"relies, relying, relied"
-remain,verb,"remains, remaining, remained, remainest, remainedst, remaineth, -"
+remain,verb,"remains, remaining, remained, remainest, remainedst, remaineth"
 remainder,noun,"remainders, remainer"
 remark,noun,remarks
 remark,verb,"remarks, remarking, remarked"
@@ -6511,7 +6511,7 @@ remarkable,adjective,"more remarkable, most remarkable"
 remarkably,adverb,"more remarkably, most remarkably"
 remedial,adjective,"more remedial, most remedial"
 remedy,noun,remedies
-remember,verb,"remembers, remembering, remembered, rememberest, rememberedst, remembereth, -, remembre, 'member, rmb"
+remember,verb,"remembers, remembering, remembered, rememberest, rememberedst, remembereth, remembre, 'member, rmb"
 remembrance,noun,remembrances
 remind,verb,"reminds, reminding, reminded"
 reminder,noun,reminders
@@ -6528,7 +6528,7 @@ remorselessly,adverb,"more remorselessly, most remorselessly"
 remote,adjective,"more remote, remoter, most remote, remotest"
 remote control,noun,remote controls
 remotely,adverb,"more remotely, most remotely"
-remove,verb,"removes, removing, removed, removest, removedst, removeth, -"
+remove,verb,"removes, removing, removed, removest, removedst, removeth"
 removed,adjective,"more removed, most removed"
 render,verb,"renders, rendering, rendered, rendre"
 rendering,noun,renderings
@@ -6539,26 +6539,26 @@ rent,verb,"rents, renting, rented"
 rental,noun,rentals
 repaint,noun,repaints
 repair,noun,repairs
-repair,verb,"repairs, repairing, repaired, repairest, repairedst, repaireth, -"
+repair,verb,"repairs, repairing, repaired, repairest, repairedst, repaireth"
 repay,verb,"repays, repaying, repaid"
-repeat,verb,"repeats, repeating, repeated, repeatest, repeatedst, repeateth, -"
+repeat,verb,"repeats, repeating, repeated, repeatest, repeatedst, repeateth"
 repeatedly,adverb,"more repeatedly, most repeatedly"
-repel,verb,"repels, repelling, repelled, repellest, repelledst, repelleth, -"
+repel,verb,"repels, repelling, repelled, repellest, repelledst, repelleth"
 repellant,adjective,"more repellant, most repellant"
 repellant,noun,repellants
 repertoire,noun,"repertoires, répertoire"
 repertory,noun,repertories
 repetition,noun,repetitions
-replace,verb,"replaces, replacing, replaced, replacest, replacedst, replaceth, -"
+replace,verb,"replaces, replacing, replaced, replacest, replacedst, replaceth"
 replacement,noun,replacements
 replica,noun,"replicas, repliche"
 reply,noun,replies
 reply,verb,"replies, replying, replied"
 report,noun,reports
-report,verb,"reports, reporting, reported, reportest, reportedst, reporteth, -"
+report,verb,"reports, reporting, reported, reportest, reportedst, reporteth"
 reporter,noun,"reporters, reportor, reportour"
 repose,noun,reposes
-repose,verb,"reposes, reposing, reposed, reposest, reposedst, reposeth, -"
+repose,verb,"reposes, reposing, reposed, reposest, reposedst, reposeth"
 represent,verb,"represents, representing, represented, repræsent"
 representative,noun,representatives
 repress,verb,"represses, repressing, repressed"
@@ -6573,7 +6573,7 @@ reputation,noun,reputations
 repute,noun,reputes
 repute,verb,"reputes, reputing, reputed"
 request,noun,"requests, requeste"
-request,verb,"requests, requesting, requested, requestest, requestedst, requesteth, -, requeste"
+request,verb,"requests, requesting, requested, requestest, requestedst, requesteth, requeste"
 require,verb,"requires, requiring, required"
 requirement,noun,requirements
 requisition,noun,requisitions
@@ -6592,12 +6592,12 @@ resident,adjective,"more resident, most resident"
 resident,noun,residents
 residential,adjective,"more residential, most residential"
 residue,noun,residues
-resign,verb,"resigns, resigning, resigned, resignest, resignedst, resigneth, -"
+resign,verb,"resigns, resigning, resigned, resignest, resignedst, resigneth"
 resignation,noun,resignations
 resilience,noun,resiliences
 resilient,adjective,"more resilient, most resilient"
 resin,noun,"resins, rosin"
-resist,verb,"resists, resisting, resisted, resistest, resistedst, resisteth, -"
+resist,verb,"resists, resisting, resisted, resistest, resistedst, resisteth"
 resistance,noun,"resistances, resistaunce, resistence"
 resolution,noun,resolutions
 resolve,verb,"resolves, resolving, resolved"
@@ -6625,16 +6625,16 @@ rest,verb,"rests, resting, rested"
 restaurant,noun,"restaurants, resto"
 restoration,noun,"restorations, restauration"
 restorative,adjective,"more restorative, most restorative"
-restore,verb,"restores, restoring, restored, restorest, restoredst, restoreth, -"
+restore,verb,"restores, restoring, restored, restorest, restoredst, restoreth"
 restrict,verb,"restricts, restricting, restricted"
 restriction,noun,restrictions
 result,noun,results
-result,verb,"results, resulting, resulted, resultest, resultedst, resulteth, -"
+result,verb,"results, resulting, resulted, resultest, resultedst, resulteth"
 resume,verb,"resumes, resuming, resumed"
 resuscitate,verb,"resuscitates, resuscitating, resuscitated"
 resuscitation,noun,resuscitations
 retailer,noun,retailers
-retain,verb,"retains, retaining, retained, retainest, retainedst, retaineth, -"
+retain,verb,"retains, retaining, retained, retainest, retainedst, retaineth"
 retard,verb,"retards, retarding, retarded"
 retell,verb,"retells, retelling, retold"
 retention,noun,retentions
@@ -6650,7 +6650,7 @@ retrospect,noun,retrospects
 retrospection,noun,retrospections
 retrospective,adjective,"more retrospective, most retrospective"
 return,noun,"returns, returne"
-return,verb,"returns, returning, returned, returnest, returnedst, returneth, -, returne"
+return,verb,"returns, returning, returned, returnest, returnedst, returneth, returne"
 reunification,noun,reunifications
 reunify,verb,"reunifies, reunifying, reunified"
 reunion,noun,"reunions, re-union, reünion"
@@ -6660,7 +6660,7 @@ revelation,noun,revelations
 revelatory,adjective,"more revelatory, most revelatory"
 revenge,noun,revenges
 revenue,noun,revenues
-reverberate,verb,"reverberates, reverberating, reverberated, reverberatest, reverberatedst, reverberateth, -"
+reverberate,verb,"reverberates, reverberating, reverberated, reverberatest, reverberatedst, reverberateth"
 reverberation,noun,"reverberations, reverbation"
 revere,verb,"reveres, revering, revered"
 reverence,noun,reverences
@@ -6671,7 +6671,7 @@ revile,verb,"reviles, reviling, reviled"
 revise,verb,"revises, revising, revised"
 revision,noun,revisions
 revival,noun,revivals
-revive,verb,"revives, reviving, revived, revivest, revivedst, reviveth, -"
+revive,verb,"revives, reviving, revived, revivest, revivedst, reviveth"
 revolution,noun,revolutions
 revolutionary,adjective,"more revolutionary, most revolutionary"
 revolve,verb,"revolves, revolving, revolved"
@@ -6689,11 +6689,11 @@ ribbon,noun,"ribbons, ribband, reebon"
 rice,noun,rices
 rich,adjective,"richer, more rich, richest, most rich"
 rickety,adjective,"ricketier, more rickety, ricketiest, most rickety, ricketty, rickedy"
-rid,verb,"rids, ridding, ridded, ridden, riddest, riddedst, riddeth, -"
+rid,verb,"rids, ridding, ridded, ridden, riddest, riddedst, riddeth"
 riddle,noun,riddles
 riddle,verb,"riddles, riddling, riddled"
 ride,noun,rides
-ride,verb,"rides, riding, rode, rade, rid, ridden, ridest, rodest, rideth, -"
+ride,verb,"rides, riding, rode, rade, rid, ridden, ridest, rodest, rideth"
 rider,noun,riders
 ridge,noun,"ridges, rig"
 ridiculous,adjective,"more ridiculous, most ridiculous, rediculous, radiculous"
@@ -6710,7 +6710,7 @@ ring,verb,"rings, ringing, ringed"
 rip,verb,"rips, ripping, ripped"
 ripe,adjective,"riper, ripest, rype"
 rise,noun,"rises, rize"
-rise,verb,"rises, rising, rose, risen, rised, risest, rosest, riseth, -, rize"
+rise,verb,"rises, rising, rose, risen, rised, risest, rosest, riseth, rize"
 risk,noun,"risks, risque"
 risk,verb,"risks, risking, risked, risque"
 risky,adjective,"riskier, riskiest"
@@ -6737,7 +6737,7 @@ rocket,noun,rockets
 rocky,adjective,"rockier, more rocky, rockiest, most rocky"
 role,noun,"roles, rôle"
 roll,noun,rolls
-roll,verb,"rolls, rolling, rolled, rollest, rolledst, rolleth, -"
+roll,verb,"rolls, rolling, rolled, rollest, rolledst, rolleth"
 rolling,adjective,"more rolling, most rolling"
 romance,noun,romances
 romantic,adjective,"more romantic, most romantic, romantick"
@@ -6751,7 +6751,7 @@ root,noun,roots
 rope,noun,"ropes, roap, roape"
 rose,noun,roses
 rosy,adjective,"rosier, rosiest"
-rotate,verb,"rotates, rotating, rotated, rotatest, rotatedst, rotateth, -"
+rotate,verb,"rotates, rotating, rotated, rotatest, rotatedst, rotateth"
 rotten,adjective,"rottener, more rotten, rottenest, most rotten"
 rough,adjective,"rougher, roughest, ruff"
 roughly,adverb,"roughlier, more roughly, roughliest, most roughly"
@@ -6781,16 +6781,16 @@ ruin,noun,ruins
 ruin,verb,"ruins, ruining, ruined, ruint"
 ruinous,adjective,"more ruinous, most ruinous"
 rule,noun,rules
-rule,verb,"rules, ruling, ruled, rulest, ruledst, ruleth, -"
+rule,verb,"rules, ruling, ruled, rulest, ruledst, ruleth"
 ruler,noun,rulers
 rumble,noun,"rumbles, rummle, rommle"
 rumble,verb,"rumbles, rumbling, rumbled, rummle, rommle"
 ruminant,adjective,"more ruminant, most ruminant"
-ruminate,verb,"ruminates, ruminating, ruminated, ruminatest, ruminatedst, ruminateth, -"
+ruminate,verb,"ruminates, ruminating, ruminated, ruminatest, ruminatedst, ruminateth"
 rumination,noun,ruminations
 ruminative,adjective,"more ruminative, most ruminative"
 run,noun,"runs, rin, ren"
-run,verb,"runs, running, ran, runnest, ranst, rannest, runneth, -, rin, ren"
+run,verb,"runs, running, ran, runnest, ranst, rannest, runneth, rin, ren"
 runaway,noun,"runaways, run-away"
 runner,noun,runners
 running,noun,runnings
@@ -6807,7 +6807,7 @@ ruthlessness,noun,ruthlessnesses
 sack,verb,"sacks, sacking, sacked"
 sacred,adjective,"more sacred, most sacred"
 sacrifice,noun,sacrifices
-sacrifice,verb,"sacrifices, sacrificing, sacrificed, sacrificest, sacrificedst, sacrificeth, -"
+sacrifice,verb,"sacrifices, sacrificing, sacrificed, sacrificest, sacrificedst, sacrificeth"
 sad,adjective,"sadder, more sad, saddest, most sad"
 sadly,adverb,"sadlier, more sadly, sadliest, most sadly"
 sadness,noun,"sadnesses, sadnesse"
@@ -6865,11 +6865,11 @@ saucepan,noun,saucepans
 saucer,noun,saucers
 sauna,noun,saunas
 sausage,noun,sausages
-save,verb,"saves, saving, saved, savest, savedst, saveth, -"
+save,verb,"saves, saving, saved, savest, savedst, saveth"
 saw,noun,saws
 saw,verb,"saws, sawing, sawed, sawn"
 say,noun,"says, saie, saye, seye, thay, zay"
-say,verb,"says, saying, said, sayest, saidst, sayeth, saith, -, saie, saye, seye, thay"
+say,verb,"says, saying, said, sayest, saidst, sayeth, saith, saie, saye, seye, thay, zay"
 scale,noun,scales
 scan,noun,scans
 scan,verb,"scans, scanning, scanned"
@@ -6912,7 +6912,7 @@ scold,verb,"scolds, scolding, scolded"
 scooter,noun,scooters
 scope,noun,scopes
 score,noun,scores
-score,verb,"scores, scoring, scored, scorest, scoredst, scoreth, -"
+score,verb,"scores, scoring, scored, scorest, scoredst, scoreth"
 scorn,noun,scorns
 scornful,adjective,"more scornful, most scornful"
 scornfully,adverb,"more scornfully, most scornfully"
@@ -6921,7 +6921,7 @@ scramble,verb,"scrambles, scrambling, scrambled"
 scratch,noun,scratches
 scratch,verb,"scratches, scratching, scratched"
 scream,noun,screams
-scream,verb,"screams, screaming, screamed, screamt, screamest, screamedst, screameth, -"
+scream,verb,"screams, screaming, screamed, screamt, screamest, screamedst, screameth"
 screen,noun,"screens, skreen"
 screen,verb,"screens, screening, screened, skreen"
 screenplay,noun,"screenplays, screen play"
@@ -6940,7 +6940,7 @@ sea,noun,seas
 seafood,noun,seafoods
 seal,noun,seals
 search,noun,searches
-search,verb,"searches, searching, searched, searchest, searchedst, searcheth, -"
+search,verb,"searches, searching, searched, searchest, searchedst, searcheth"
 seaside,noun,seasides
 season,noun,seasons
 seasonal,adjective,"more seasonal, most seasonal"
@@ -6962,24 +6962,24 @@ sector,noun,sectors
 secular,adjective,"more secular, most secular, sæcular"
 secularly,adverb,"more secularly, most secularly"
 secure,adjective,"securer, more secure, securest, most secure, secuer"
-secure,verb,"secures, securing, secured, securest, securedst, secureth, -, secuer"
+secure,verb,"secures, securing, secured, securest, securedst, secureth, secuer"
 security,noun,"securities, secuerity"
 sedate,adjective,"more sedate, sedater, most sedate, sedatest"
 sedate,verb,"sedates, sedating, sedated"
 sedately,adverb,"more sedately, most sedately"
 sedentary,adjective,"more sedentary, most sedentary"
-see,verb,"sees, seeing, saw, seen, seent, seed, sawn, seest, sawest, seeth, -"
+see,verb,"sees, seeing, saw, seen, seent, seed, sawn, seest, sawest, seeth"
 seed,noun,"seeds, sede"
 seedling,noun,seedlings
 seedy,adjective,"seedier, seediest"
-seek,verb,"seeks, seeking, sought, seeked, seekest, soughtest, seeketh, -, seech, seeke"
+seek,verb,"seeks, seeking, sought, seeked, seekest, soughtest, seeketh, seech, seeke"
 seem,verb,"seems, seeming, seemed, seme"
 seesaw,noun,"seesaws, see-saw"
 segment,noun,segments
 seize,verb,"seizes, seizing, seized"
 seldom,adverb,"more seldom, seldomer, most seldom, seldomest, seldome"
 select,adjective,"more select, most select"
-select,verb,"selects, selecting, selected, selectest, selectedst, selecteth, -"
+select,verb,"selects, selecting, selected, selectest, selectedst, selecteth"
 selection,noun,selections
 selectivity,noun,selectivities
 self,noun,"selves, selfs, selfe, silf, silfe"
@@ -6996,7 +6996,7 @@ semi-final,noun,semi-finals
 semicolon,noun,"semicolons, semicola, semi-colon"
 seminar,noun,seminars
 senator,noun,"senators, senatour"
-send,verb,"sends, sending, sent, sended, sendest, sentest, sendeth, -"
+send,verb,"sends, sending, sent, sended, sendest, sentest, sendeth"
 senior,adjective,"more senior, most senior, seniour"
 senior,noun,"seniors, seniour"
 sensation,noun,sensations
@@ -7025,7 +7025,7 @@ service,noun,"services, seruice"
 service,verb,"services, servicing, serviced, seruice"
 session,noun,sessions
 set,noun,sets
-set,verb,"sets, setting, setten, settest, setteth, -"
+set,verb,"sets, setting, setten, settest, setteth"
 setback,noun,setbacks
 settee,noun,settees
 setting,noun,settings
@@ -7038,7 +7038,7 @@ seventy,number,"70, LXX"
 several,determiner,severall
 severe,adjective,"severer, more severe, severest, most severe"
 severely,adverb,"more severely, most severely"
-sew,verb,"sews, sewing, sewed, sewn, sewen, sewest, sewedst, seweth, -"
+sew,verb,"sews, sewing, sewed, sewn, sewen, sewest, sewedst, seweth"
 sex,noun,"sexes, sexe, s*x"
 sexism,noun,sexisms
 sexual,adjective,"more sexual, most sexual"
@@ -7059,9 +7059,9 @@ shame,noun,shames
 shameful,adjective,"more shameful, most shameful"
 shampoo,noun,"shampoos, champoo"
 shape,noun,shapes
-shape,verb,"shapes, shaping, shaped, shope, shapen, shapest, shapedst, shapeth, -"
+shape,verb,"shapes, shaping, shaped, shope, shapen, shapest, shapedst, shapeth"
 share,noun,shares
-share,verb,"shares, sharing, shared, sharest, sharedst, shareth, -"
+share,verb,"shares, sharing, shared, sharest, sharedst, shareth"
 sharp,adjective,"sharper, sharpest"
 sharp,adverb,"sharper, sharpest"
 sharply,adverb,"sharplier, more sharply, sharpliest, most sharply"
@@ -7097,7 +7097,7 @@ shock,verb,"shocks, shocking, shocked, choque"
 shocked,adjective,"more shocked, most shocked"
 shocking,adjective,"more shocking, most shocking"
 shoe,noun,"shoes, shoon, shoen"
-shoot,verb,"shoots, shooting, shot, shotten, shooted, shootest, shootedst, shotst, shottest, shooteth, -"
+shoot,verb,"shoots, shooting, shot, shotten, shooted, shootest, shootedst, shotst, shottest, shooteth"
 shooting,noun,shootings
 shop,noun,shops
 shop,verb,"shops, shopping, shopped"
@@ -7120,7 +7120,7 @@ shoulder,noun,"shoulders, shouder"
 shout,noun,shouts
 shout,verb,"shouts, shouting, shouted"
 show,noun,"shows, shew, shewe, showe"
-show,verb,"shows, showing, showed, shew, shown, showest, showedst, showeth, -, shewe, showe"
+show,verb,"shows, showing, showed, shew, shown, showest, showedst, showeth, shewe, showe"
 showcase,noun,showcases
 shower,noun,showers
 shower,verb,"showers, showering, showered"
@@ -7136,11 +7136,11 @@ sickness,noun,"sicknesses, sicknes"
 side,noun,sides
 sidewalk,noun,"sidewalks, side-walk"
 sigh,noun,sighs
-sigh,verb,"sighs, sighing, sighed, sighest, sighedst, sigheth, -"
+sigh,verb,"sighs, sighing, sighed, sighest, sighedst, sigheth"
 sight,noun,"sights, sicht"
 sightseeing,noun,"sightseeings, sight-seeing"
 sign,noun,signs
-sign,verb,"signs, signing, signed, signest, signedst, signeth, -"
+sign,verb,"signs, signing, signed, signest, signedst, signeth"
 signal,noun,"signals, signall"
 signal,verb,"signals, signaling, signalling, signaled, signalled, signall"
 signature,noun,signatures
@@ -7171,7 +7171,7 @@ since,conjunction,sence
 since,preposition,sence
 sincere,adjective,"more sincere, sincerer, most sincere, sincerest"
 sincerity,noun,sincerities
-sing,verb,"sings, singing, sang, sung, sungen, singest, sangest, sungest, singeth, -"
+sing,verb,"sings, singing, sang, sung, sungen, singest, sangest, sungest, singeth"
 singe,verb,"singes, singeing, singed"
 singer,noun,singers
 singing,noun,singings
@@ -7183,7 +7183,7 @@ sink,verb,"sinks, sinking, sank, sunk, sunken"
 sir,noun,"sirs, saar, ser"
 sister,noun,"sisters, sistren"
 sister-in-law,noun,"sisters-in-law, sister-in-laws"
-sit,verb,"sits, sitting, sat, sate, sitten, sattest, -"
+sit,verb,"sits, sitting, sat, sate, sitten, sattest"
 site,noun,"sites, scite"
 sitting room,noun,"sitting rooms, sitting-room"
 situation,noun,"situations, situatia, scituation"
@@ -7206,7 +7206,7 @@ skill,noun,"skills, skil"
 skilled,adjective,"more skilled, most skilled"
 skim,verb,"skims, skimming, skimmed"
 skin,noun,"skins, skinne"
-skip,verb,"skips, skipping, skipped, skippest, skippedst, skippeth, -"
+skip,verb,"skips, skipping, skipped, skippest, skippedst, skippeth"
 skirt,noun,skirts
 sky,noun,"skies, skie"
 skylark,noun,skylarks
@@ -7226,7 +7226,7 @@ slaughter,noun,"slaughters, slaughtre"
 slave,noun,slaves
 slavery,noun,slaveries
 sleep,noun,"sleeps, sleepe"
-sleep,verb,"sleeps, sleeping, slept, sleepest, sleptst, sleptest, sleepeth, -, sleepe"
+sleep,verb,"sleeps, sleeping, slept, sleepest, sleptst, sleptest, sleepeth, sleepe"
 sleepless,adjective,"more sleepless, most sleepless"
 sleepy,adjective,"sleepier, sleepiest, sleeby"
 sleeve,noun,sleeves
@@ -7284,7 +7284,7 @@ snooze,verb,"snoozes, snoozing, snoozed, snooz"
 snore,noun,snores
 snore,verb,"snores, snoring, snored"
 snow,noun,snows
-snow,verb,"snows, snowing, snowed, snew, snown, snowest, snowedst, snoweth, -"
+snow,verb,"snows, snowing, snowed, snew, snown, snowest, snowedst, snoweth"
 snowball,noun,snowballs
 snowboard,noun,snowboards
 snowstorm,noun,"snowstorms, snow storm, snow-storm"
@@ -7351,7 +7351,7 @@ sore,adjective,"sorer, sorest"
 sorrow,noun,"sorrows, sorrowe"
 sorry,adjective,"sorrier, sorriest"
 sort,noun,sorts
-sort,verb,"sorts, sorting, sorted, sortest, sortedst, sorteth, -"
+sort,verb,"sorts, sorting, sorted, sortest, sortedst, sorteth"
 soul,noun,"souls, sowl, soule"
 sound,adjective,"sounder, soundest, soune, sownd, sowne"
 sound,noun,"sounds, soune, sownd, sowne"
@@ -7378,14 +7378,14 @@ spacious,adjective,"more spacious, most spacious, spatious"
 spaghetti,noun,spaghettis
 span,verb,"spans, spanning, spanned"
 spare,adjective,"sparer, sparest"
-spare,verb,"spares, sparing, spared, sparest, sparedst, spareth, -"
+spare,verb,"spares, sparing, spared, sparest, sparedst, spareth"
 sparerib,noun,"spareribs, spare-rib, spare rib, spear-rib"
 spark,noun,sparks
 sparkle,noun,sparkles
 sparrow,noun,sparrows
 spartan,adjective,"more spartan, most spartan"
 spatial,adjective,spacial
-speak,verb,"speaks, speaking, spoke, spake, speakest, spokest, speaketh, -, spoken, speake, speke"
+speak,verb,"speaks, speaking, spoke, spake, speakest, spokest, speaketh, spoken, speake, speke"
 speaker,noun,speakers
 special,adjective,"more special, specialer, most special, specialest"
 specialist,noun,specialists
@@ -7489,9 +7489,9 @@ stall,noun,stalls
 stamina,noun,staminas
 stammer,verb,"stammers, stammering, stammered"
 stamp,noun,stamps
-stamp,verb,"stamps, stamping, stamped, stampest, stampedst, stampeth, -"
+stamp,verb,"stamps, stamping, stamped, stampest, stampedst, stampeth"
 stand,noun,stands
-stand,verb,"stands, standing, stood, standen, standest, stoodst, stoodest, standeth, -, stooden"
+stand,verb,"stands, standing, stood, standen, standest, stoodst, stoodest, standeth, stooden"
 standard,adjective,most standard
 standard,noun,standards
 standing,noun,standings
@@ -7507,7 +7507,7 @@ startle,verb,"startles, startling, startled"
 startling,adjective,"more startling, most startling"
 startlingly,adverb,"more startlingly, most startlingly"
 starvation,noun,starvations
-starve,verb,"starves, starving, starved, starven, starvest, starvedst, starveth, -, sterve"
+starve,verb,"starves, starving, starved, starven, starvest, starvedst, starveth, sterve"
 starving,adjective,"more starving, most starving"
 state,adjective,"more state, most state"
 state,noun,states
@@ -7520,11 +7520,11 @@ statistics,noun,statisticks
 statue,noun,statues
 status,noun,"statuses, stati"
 stay,noun,stays
-stay,verb,"stays, staying, stayed, staid, stayest, stayedst, stayeth, -"
+stay,verb,"stays, staying, stayed, staid, stayest, stayedst, stayeth"
 steadily,adverb,"more steadily, most steadily"
 steady,adjective,"steadier, steadiest, steddy, stedy"
 steak,noun,steaks
-steal,verb,"steals, stealing, stole, stolen, stealest, stolest, stealeth, -"
+steal,verb,"steals, stealing, stole, stolen, stealest, stolest, stealeth"
 steam,noun,steams
 steel,noun,"steels, steele"
 steely,adjective,"steelier, steeliest"
@@ -7555,7 +7555,7 @@ stingy,adjective,"stingier, stingiest"
 stink,verb,"stinks, stinking, stank, stunk"
 stipulate,verb,"stipulates, stipulating, stipulated"
 stipulation,noun,stipulations
-stir,verb,"stirs, stirring, stirred, stirrest, stirredst, stirreth, -"
+stir,verb,"stirs, stirring, stirred, stirrest, stirredst, stirreth"
 stitch,noun,"stitches, stich"
 stock,noun,"stocks, stocken"
 stock,verb,"stocks, stocking, stocked"
@@ -7569,12 +7569,12 @@ stone,noun,"stones, styen, stean"
 stonework,noun,stoneworks
 stool,noun,"stools, stoole"
 stop,noun,stops
-stop,verb,"stops, stopping, stopped, stoppest, stoppedst, stoppeth, -, stap, stahp, stawp"
+stop,verb,"stops, stopping, stopped, stoppest, stoppedst, stoppeth, stap, stahp, stawp"
 stopover,noun,"stopovers, stop-over"
 stopwatch,noun,stopwatches
 storage,noun,storages
 store,noun,stores
-store,verb,"stores, storing, stored, storest, storedst, storeth, -"
+store,verb,"stores, storing, stored, storest, storedst, storeth"
 storm,noun,storms
 stormy,adjective,"stormier, stormiest"
 story,noun,"stories, storie"
@@ -7628,7 +7628,7 @@ stringently,adverb,"more stringently, most stringently"
 strip,noun,strips
 strip,verb,"strips, stripping, stripped"
 stripe,noun,stripes
-strive,verb,"strives, striving, strove, strived, striven, -"
+strive,verb,"strives, striving, strove, strived, striven"
 stroke,noun,"strokes, stroak"
 stroke,verb,"strokes, stroking, stroked"
 strong,adjective,"stronger, strongest, strang, stronk"
@@ -7643,7 +7643,7 @@ stuck,adjective,"more stuck, most stuck"
 student,noun,students
 studio,noun,studios
 study,noun,studies
-study,verb,"studies, studying, studied, studiest, studieth, -"
+study,verb,"studies, studying, studied, studiest, studieth"
 stuff,noun,stuffs
 stuff,verb,"stuffs, stuffing, stuffed"
 stuffed,adjective,"more stuffed, most stuffed"
@@ -7668,7 +7668,7 @@ subdivision,noun,"subdivisions, subdiv., sbdv., subd."
 subject,noun,subjects
 subjunctive,noun,"subjunctives, subj."
 submarine,noun,"submarines, sub-marine"
-submit,verb,"submits, submitting, submitted, submittest, submittedst, submitteth, -"
+submit,verb,"submits, submitting, submitted, submittest, submittedst, submitteth"
 subordinate,noun,subordinates
 subplot,noun,subplots
 subside,verb,"subsides, subsiding, subsided"
@@ -7706,7 +7706,7 @@ sudden,adjective,"suddener, suddenest"
 suddenly,adverb,"more suddenly, most suddenly, sodeinly"
 suds,noun,sud
 sue,verb,"sues, suing, sued"
-suffer,verb,"suffers, suffering, suffered, sufferest, sufferedst, suffereth, -"
+suffer,verb,"suffers, suffering, suffered, sufferest, sufferedst, suffereth"
 suffering,noun,sufferings
 suffice,verb,"suffices, sufficing, sufficed"
 sufficient,adjective,"more sufficient, most sufficient, suff."
@@ -7762,7 +7762,7 @@ supplier,noun,suppliers
 supply,noun,supplies
 supply,verb,"supplies, supplying, supplied"
 support,noun,supports
-support,verb,"supports, supporting, supported, supportest, supportedst, supporteth, -"
+support,verb,"supports, supporting, supported, supportest, supportedst, supporteth"
 supporter,noun,supporters
 supportive,adjective,"more supportive, most supportive"
 suppose,verb,"supposes, supposing, supposed"
@@ -7793,7 +7793,7 @@ surround,verb,"surrounds, surrounding, surrounded"
 surveillance,noun,surveillances
 survey,noun,surveys
 survival,noun,survivals
-survive,verb,"survives, surviving, survived, survivest, survivedst, surviveth, -"
+survive,verb,"survives, surviving, survived, survivest, survivedst, surviveth"
 survivor,noun,"survivors, surviver, survivour"
 suspect,noun,suspects
 suspect,verb,"suspects, suspecting, suspected"
@@ -7822,7 +7822,7 @@ sweetheart,noun,sweethearts
 swell,verb,"swells, swelling, swelled, swole, swoll, swollen"
 swift,adjective,"swifter, swiftest"
 swim,noun,swims
-swim,verb,"swims, swimming, swam, swum, swammest, -, swimmand"
+swim,verb,"swims, swimming, swam, swum, swammest, swimmand"
 swimmer,noun,swimmers
 swimming,noun,swimmings
 swimming costume,noun,swimming costumes
@@ -7873,13 +7873,13 @@ tail,noun,tails
 tailor,noun,"tailors, tailour, taylor, taylour"
 tailor,verb,"tailors, tailoring, tailored, tailour, taylor, taylour"
 take,noun,"takes, tek"
-take,verb,"takes, taking, took, taken, tane, takest, tookst, tookest, taketh, -, tek"
+take,verb,"takes, taking, took, taken, tane, takest, tookst, tookest, taketh, tek"
 takeaway,noun,"takeaways, take-away"
 tale,noun,tales
 talent,noun,talents
 talented,adjective,"more talented, most talented"
 talk,noun,talks
-talk,verb,"talks, talking, talked, talkest, talkedst, talketh, -, talke, taulke"
+talk,verb,"talks, talking, talked, talkest, talkedst, talketh, talke, taulke"
 talkative,adjective,"more talkative, most talkative"
 tall,adjective,"taller, tallest"
 tame,adjective,"tamer, tamest"
@@ -7892,7 +7892,7 @@ tanned,adjective,"more tanned, most tanned"
 tantamount,adjective,"more tantamount, most tantamount"
 tantrum,noun,"tantrums, tantrem"
 tap,noun,taps
-tap,verb,"taps, tapping, tapped, tappest, tappedst, tappeth, -"
+tap,verb,"taps, tapping, tapped, tappest, tappedst, tappeth"
 tape,noun,tapes
 tape,verb,"tapes, taping, taped"
 target,noun,targets
@@ -7910,7 +7910,7 @@ tautly,adverb,"more tautly, most tautly"
 tax,noun,taxes
 taxi,noun,"taxis, taxies"
 tea,noun,"teas, tay"
-teach,verb,"teaches, teaching, taught, teachest, taughtest, teacheth, -"
+teach,verb,"teaches, teaching, taught, teachest, taughtest, teacheth"
 teacher,noun,teachers
 teaching,noun,"teachings, teachyng"
 team,noun,teams
@@ -7938,7 +7938,7 @@ telephone,verb,"telephones, telephoning, telephoned"
 telescope,noun,telescopes
 telescopic,adjective,"more telescopic, most telescopic"
 television,noun,televisions
-tell,verb,"tells, telling, told, telled, tolled, tellest, toldest, telleth, -"
+tell,verb,"tells, telling, told, telled, tolled, tellest, toldest, telleth"
 teller,noun,tellers
 telltale,adjective,"more telltale, most telltale, tell-tale, tell tale"
 temper,noun,"tempers, tempre"
@@ -7980,9 +7980,9 @@ terror,noun,"terrors, terrour"
 terrorism,noun,terrorisms
 terrorist,noun,terrorists
 test,noun,tests
-test,verb,"tests, testing, tested, testest, testedst, testeth, -"
+test,verb,"tests, testing, tested, testest, testedst, testeth"
 testament,noun,testaments
-testify,verb,"testifies, testifying, testified, testifiest, testifiedst, testifieth, -"
+testify,verb,"testifies, testifying, testified, testifiest, testifiedst, testifieth"
 testimonial,noun,testimonials
 testimony,noun,"testimonies, testimonie"
 tetchy,adjective,"tetchier, tetchiest, titchy, techy, techie, teachy, teachie, teechy, tetchie, tecchy, titchie, tichy"
@@ -8023,7 +8023,7 @@ thief,noun,"thieves, theef"
 thigh,noun,thighs
 thin,adjective,"thinner, thinnest"
 thing,noun,"things, thang, thin', thinge, thynge, ting"
-think,verb,"thinks, thinking, thought, thinkest, thoughtest, thinketh, -, thunk, thinck, thinke"
+think,verb,"thinks, thinking, thought, thinkest, thoughtest, thinketh, thunk, thinck, thinke"
 thinker,noun,thinkers
 third person,noun,"third persons, 3rd person, IIIrd person"
 thirdly,adverb,"3rdly, thyrdly, 3dly, 3ᵈˡʸ"
@@ -8054,7 +8054,7 @@ throat,noun,"throats, throate, throte"
 through,adverb,"thru, thro', thorough, thoo, thorow, throughe, thrue, thurrow"
 through,preposition,"thru, thro', thorough, thoo, thorow, throughe, thrue, thurrow"
 throw,noun,throws
-throw,verb,"throws, throwing, threw, throwed, thrown, throwest, threwst, throweth, -, thrun"
+throw,verb,"throws, throwing, threw, throwed, thrown, throwest, threwst, throweth, thrun"
 thumb,noun,"thumbs, thum, thume, thumbe"
 thump,verb,"thumps, thumping, thumped"
 thunder,noun,thunders
@@ -8148,7 +8148,7 @@ total,adjective,"more total, most total, totall"
 total,noun,"totals, totall"
 totter,verb,"totters, tottering, tottered"
 touch,noun,touches
-touch,verb,"touches, touching, touched, toucht, touchest, touchedst, toucheth, -"
+touch,verb,"touches, touching, touched, toucht, touchest, touchedst, toucheth"
 tough,adjective,"tougher, toughest, tuff"
 toughness,noun,toughnesses
 tour,noun,tours
@@ -8198,7 +8198,7 @@ tranquility,noun,tranquilities
 transatlantic,adjective,trans-Atlantic
 transcript,noun,transcripts
 transfer,noun,"transfers, xfer"
-transfer,verb,"transfers, transferring, transferred, transferrest, transferredst, transferreth, -, xfer"
+transfer,verb,"transfers, transferring, transferred, transferrest, transferredst, transferreth, xfer"
 transfix,verb,"transfixes, transfixing, transfixed"
 transform,verb,"transforms, transforming, transformed, xform"
 transformation,noun,transformations
@@ -8207,7 +8207,7 @@ transient,adjective,"more transient, most transient"
 transistor,noun,transistors
 transit,noun,transits
 transition,noun,transitions
-translate,verb,"translates, translating, translated, translatest, translatedst, translateth, -"
+translate,verb,"translates, translating, translated, translatest, translatedst, translateth"
 translation,noun,"translations, translatioun, tr., trans., transl."
 translator,noun,"translators, tr., trans., transl., translater, translatour, translatoure, traunslatour, translacttor, translature, translatar, translatare"
 transmission,noun,"transmissions, trans, xmission"
@@ -8215,14 +8215,14 @@ transmit,verb,"transmits, transmitting, transmitted"
 transmitter,noun,transmitters
 transparent,adjective,"more transparent, most transparent"
 transport,noun,transports
-transport,verb,"transports, transporting, transported, transportest, transportedst, transporteth, -"
+transport,verb,"transports, transporting, transported, transportest, transportedst, transporteth"
 transportation,noun,transportations
 trap,noun,traps
 trash,noun,trashes
 trauma,noun,"traumas, traumata"
 traumatic,adjective,"more traumatic, most traumatic"
 travel,noun,"travels, travail, travell"
-travel,verb,"travels, traveling, travelling, traveled, travelled, travellest, travelest, travelledst, traveledst, travelleth, traveleth, -"
+travel,verb,"travels, traveling, travelling, traveled, travelled, travellest, travelest, travelledst, traveledst, travelleth, traveleth, travail"
 travel agent,noun,travel agents
 traverse,noun,traverses
 tray,noun,trays
@@ -8233,7 +8233,7 @@ tread,noun,"treads, treade"
 tread,verb,"treads, treading, trod, treaded, trodden, treade"
 treasure,noun,"treasures, threasure"
 treat,noun,treats
-treat,verb,"treats, treating, treated, tret, treatest, treatedst, treateth, -"
+treat,verb,"treats, treating, treated, tret, treatest, treatedst, treateth"
 treatment,noun,treatments
 treaty,noun,treaties
 tree,noun,"trees, treen, tre"
@@ -8274,14 +8274,14 @@ truly,adverb,"trulier, more truly, truliest, most truly, trooly, truely, trully"
 trumpet,noun,trumpets
 trunk,noun,trunks
 trust,noun,trusts
-trust,verb,"trusts, trusting, trusted, trustest, trustedst, trusteth, -"
+trust,verb,"trusts, trusting, trusted, trustest, trustedst, trusteth"
 trustworthy,adjective,"more trustworthy, trustworthier, most trustworthy, trustworthiest"
 trusty,adjective,"trustier, trustiest"
 truth,noun,"truths, trewth"
 truthful,adjective,"more truthful, most truthful"
 truthfulness,noun,truthfulnesses
 try,noun,"tries, trie"
-try,verb,"tries, trying, tried, triest, triedst, trieth, -, trie"
+try,verb,"tries, trying, tried, triest, triedst, trieth, trie"
 trying,adjective,"more trying, most trying"
 tub,noun,tubs
 tube,noun,tubes
@@ -8300,7 +8300,7 @@ turbulent,adjective,"more turbulent, most turbulent"
 turkey,noun,"turkeys, turkies, turkie"
 turmoil,noun,turmoils
 turn,noun,turns
-turn,verb,"turns, turning, turned, turnt, turnest, turnedst, turneth, -"
+turn,verb,"turns, turning, turned, turnt, turnest, turnedst, turneth"
 turn to,verb,"turns to, turning to, turned to"
 turning,noun,turnings
 turret,noun,turrets
@@ -8367,7 +8367,7 @@ underground,adverb,"more underground, most underground, under ground, under-grou
 underline,noun,underlines
 underline,verb,"underlines, underlining, underlined"
 underpants,noun,underpant
-understand,verb,"understands, understanding, understood, understanded, understandest, understoodest, understandeth, -, understaund, unduhstand, unnuhstand"
+understand,verb,"understands, understanding, understood, understanded, understandest, understoodest, understandeth, understaund, unduhstand, unnuhstand"
 understandable,adjective,"more understandable, most understandable"
 understanding,adjective,"more understanding, most understanding"
 understanding,noun,understandings
@@ -8428,7 +8428,7 @@ union,noun,unions
 unique,adjective,"uniquer, more unique, uniquest, most unique, unic, unick"
 unison,noun,unisons
 unit,noun,units
-unite,verb,"unites, uniting, united, unitest, unitedst, uniteth, -"
+unite,verb,"unites, uniting, united, unitest, unitedst, uniteth"
 universal,adjective,"more universal, most universal"
 universe,noun,universes
 university,noun,universities
@@ -8462,7 +8462,7 @@ unplug,verb,"unplugs, unplugging, unplugged"
 unpopular,adjective,"more unpopular, most unpopular"
 unpredictable,adjective,"more unpredictable, most unpredictable"
 unpromising,adjective,"more unpromising, most unpromising"
-unravel,verb,"unravels, unraveling, unravelling, unraveled, unravelled, unravellest, unravelest, unravelledst, unraveledst, unravelleth, unraveleth, -"
+unravel,verb,"unravels, unraveling, unravelling, unraveled, unravelled, unravellest, unravelest, unravelledst, unraveledst, unravelleth, unraveleth"
 unrealistic,adjective,"more unrealistic, most unrealistic"
 unreasonable,adjective,"more unreasonable, most unreasonable"
 unrelated,adjective,"more unrelated, most unrelated"
@@ -8520,13 +8520,13 @@ upstairs,noun,"up stairs, up-stairs"
 upward,adjective,"more upward, most upward"
 urban,adjective,"more urban, most urban, urbane"
 urge,noun,urges
-urge,verb,"urges, urging, urged, urgest, urgedst, urgeth, -"
+urge,verb,"urges, urging, urged, urgest, urgedst, urgeth"
 urgent,adjective,"more urgent, most urgent"
 urgently,adverb,"more urgently, most urgently"
 us,pronoun,"-'s, uz, is, iz"
 usage,noun,"usages, usuage"
 use,noun,uses
-use,verb,"uses, using, used, usest, usedst, useth, -"
+use,verb,"uses, using, used, usest, usedst, useth"
 used,adjective,"more used, most used"
 useful,adjective,"more useful, usefuller, most useful, usefullest, usefull"
 useless,adjective,"more useless, uselesser, most useless, uselessest"
@@ -8540,7 +8540,7 @@ utilitarian,adjective,"more utilitarian, most utilitarian"
 utility,noun,utilities
 utilize,verb,"utilizes, utilizing, utilized, utilise"
 utter,adjective,"uttermore, utmost, uttermost"
-utter,verb,"utters, uttering, uttered, utterest, utteredst, uttereth, -"
+utter,verb,"utters, uttering, uttered, utterest, utteredst, uttereth"
 vacancy,noun,vacancies
 vacant,adjective,"more vacant, most vacant"
 vacation,noun,vacations
@@ -8622,7 +8622,7 @@ villager,noun,villagers
 vindicate,verb,"vindicates, vindicating, vindicated"
 vindication,noun,vindications
 vinegar,noun,vinegars
-violate,verb,"violates, violating, violated, violatest, violatedst, violateth, -"
+violate,verb,"violates, violating, violated, violatest, violatedst, violateth"
 violence,noun,violences
 violent,adjective,"violenter, more violent, violentest, most violent"
 violently,adverb,"more violently, most violently"
@@ -8641,7 +8641,7 @@ visible,adjective,"more visible, most visible"
 visibly,adverb,"more visibly, most visibly"
 vision,noun,visions
 visit,noun,visits
-visit,verb,"visits, visiting, visited, visitest, visitedst, visiteth, -"
+visit,verb,"visits, visiting, visited, visitest, visitedst, visiteth"
 visitor,noun,"visitors, visitour, visiter"
 visual,adjective,"more visual, most visual, visuall"
 visually,adverb,"more visually, most visually"
@@ -8667,7 +8667,7 @@ voraciously,adverb,"more voraciously, most voraciously"
 voracity,noun,voracities
 vortex,noun,"vortices, vortexes"
 vote,noun,votes
-vote,verb,"votes, voting, voted, votest, votedst, voteth, -"
+vote,verb,"votes, voting, voted, votest, votedst, voteth"
 voter,noun,voters
 vow,noun,vows
 vowel,noun,vowels
@@ -8677,13 +8677,13 @@ wagon,noun,"wagons, waggon"
 waist,noun,"waists, waste, wast"
 waistcoat,noun,waistcoats
 wait,noun,"waits, waight"
-wait,verb,"waits, waiting, waited, waitest, waitedst, waiteth, -, waight"
+wait,verb,"waits, waiting, waited, waitest, waitedst, waiteth, waight"
 waiter,noun,waiters
 waitress,noun,waitresses
 wake,noun,wakes
-wake,verb,"wakes, waking, woke, waked, woken, wakest, wokest, waketh, -"
+wake,verb,"wakes, waking, woke, waked, woken, wakest, wokest, waketh"
 walk,noun,walks
-walk,verb,"walks, walking, walked, walkest, walkedst, walketh, -, walke"
+walk,verb,"walks, walking, walked, walkest, walkedst, walketh, walke"
 walkabout,noun,walkabouts
 walker,noun,walkers
 walking,noun,walkings
@@ -8695,7 +8695,7 @@ walnut,noun,walnuts
 wander,verb,"wanders, wandering, wandered"
 wane,verb,"wanes, waning, waned"
 want,noun,"wants, waunt"
-want,verb,"wants, wanting, wanted, wantest, wantedst, wanteth, -, waunt"
+want,verb,"wants, wanting, wanted, wantest, wantedst, wanteth, waunt"
 war,noun,"wars, warr, warre"
 ward,noun,wards
 wardrobe,noun,wardrobes
@@ -8711,17 +8711,17 @@ warship,noun,warships
 wartime,noun,"wartimes, war time"
 wary,adjective,"warier, wariest"
 wash,noun,washes
-wash,verb,"washes, washing, washed, washen, -"
+wash,verb,"washes, washing, washed, washen"
 washbowl,noun,washbowls
 washing machine,noun,"washing machines, washing-machine"
 washtub,noun,"washtubs, wash tub"
 wasp,noun,"wasps, waps"
 waste,adjective,"more waste, most waste"
 waste,noun,wastes
-waste,verb,"wastes, wasting, wasted, wastest, wastedst, wasteth, -"
+waste,verb,"wastes, wasting, wasted, wastest, wastedst, wasteth"
 wasteful,adjective,"more wasteful, most wasteful"
 watch,noun,watches
-watch,verb,"watches, watching, watched, watchest, watchedst, watcheth, -"
+watch,verb,"watches, watching, watched, watchest, watchedst, watcheth"
 water,noun,"waters, wahter, wahtuh"
 water,verb,"waters, watering, watered"
 waterfall,noun,waterfalls
@@ -8829,7 +8829,7 @@ willing,adjective,"more willing, most willing"
 willingly,adverb,"more willingly, most willingly"
 willingness,noun,willingnesses
 win,noun,wins
-win,verb,"wins, winning, won, wan, winnest, wonnest, winneth, -"
+win,verb,"wins, winning, won, wan, winnest, wonnest, winneth"
 wind,noun,"winds, winde"
 wind,verb,"winds, winding, winded, wound, winde"
 winding,adjective,"more winding, most winding"
@@ -8848,12 +8848,12 @@ wire,verb,"wires, wiring, wired"
 wisdom,noun,"wisdoms, wisedome, wisdome"
 wise,adjective,"wiser, more wise, wisest, most wise, wize"
 wish,noun,wishes
-wish,verb,"wishes, wishing, wished, wishest, wishedst, wisheth, -"
+wish,verb,"wishes, wishing, wished, wishest, wishedst, wisheth"
 wistful,adjective,"more wistful, most wistful"
 wistfully,adverb,"more wistfully, most wistfully"
 wit,noun,wits
 with,preposition,"wyth, whith, wᵗʰ, wᵗ, w/, w, whit, wi', wit, wit', wid, wif"
-withdraw,verb,"withdraws, withdrawing, withdrew, withdrawn, withdrawest, withdrewst, withdraweth, -"
+withdraw,verb,"withdraws, withdrawing, withdrew, withdrawn, withdrawest, withdrewst, withdraweth"
 withdrawal,noun,withdrawals
 withdrawn,adjective,"more withdrawn, most withdrawn"
 wither,verb,"withers, withering, withered"
@@ -8866,7 +8866,7 @@ wizened,adjective,"more wizened, most wizened"
 wolf,noun,wolves
 woman,noun,"women, womxn, womyn, wom*n, wymyn, womin, wommon, womon, wimin, wimmin, wimmen, wymmyn"
 wonder,noun,"wonders, wonda, wondre"
-wonder,verb,"wonders, wondering, wondered, wonderest, wonderedst, wondereth, -, wonda, wondre"
+wonder,verb,"wonders, wondering, wondered, wonderest, wonderedst, wondereth, wonda, wondre"
 wonderful,adjective,"wonderfuller, wonderfuler, more wonderful, wonderfullest, wonderfulest, most wonderful, wonderfool, woonderful, wonderfull, wondreful, wondrefull, 1drfl"
 wondrous,adjective,"more wondrous, most wondrous, wonderous"
 woo,verb,"woos, wooing, wooed, wo, wow, wowe"
@@ -8879,7 +8879,7 @@ word,noun,"words, wurd, worde"
 wordage,noun,wordages
 wordsmith,noun,wordsmiths
 work,noun,"works, werke, worke, wuhk, wuk, werk, werq"
-work,verb,"works, working, worked, wrought, workest, workedst, worketh, -, werke, worke, wuhk, wuk"
+work,verb,"works, working, worked, wrought, workest, workedst, worketh, werke, worke, wuhk, wuk, werk"
 workaholic,adjective,"more workaholic, most workaholic"
 workbench,noun,workbenches
 worker,noun,workers
@@ -8909,9 +8909,9 @@ worthless,adjective,"more worthless, worthlesser, most worthless, worthlessest, 
 worthwhile,adjective,"more worthwhile, most worthwhile, worth while, worthwile"
 worthy,adjective,"worthier, worthiest"
 wound,noun,"wounds, wounde"
-wound,verb,"wounds, wounding, wounded, woundest, woundedst, woundeth, -, wounde"
+wound,verb,"wounds, wounding, wounded, woundest, woundedst, woundeth, wounde"
 wrack,verb,"wracks, wracking, wracked"
-wrangle,verb,"wrangles, wrangling, wrangled, wranglest, wrangledst, wrangleth, -"
+wrangle,verb,"wrangles, wrangling, wrangled, wranglest, wrangledst, wrangleth"
 wrap,noun,wraps
 wrap,verb,"wraps, wrapping, wrapped, wrapt, wrop"
 wrapping,noun,wrappings
@@ -8919,7 +8919,7 @@ wreck,noun,wrecks
 wrench,verb,"wrenches, wrenching, wrenched, wrenche, wrinche, wringe"
 wrist,noun,wrists
 wristwatch,noun,"wristwatches, wrist watch, wrist-watch"
-write,verb,"writes, writing, wrote, writ, written, ywriten, writest, wrotest, writeth, -"
+write,verb,"writes, writing, wrote, writ, written, ywriten, writest, wrotest, writeth"
 writer,noun,writers
 writing,noun,writings
 wrong,adjective,"more wrong, most wrong"
@@ -8933,7 +8933,7 @@ yard,noun,"yards, yaird, yeard, yerd, yod"
 yawn,noun,yawns
 yawn,verb,"yawns, yawning, yawned"
 year,noun,"years, yeah, yeare, yeer, yeere, yere, yur"
-yearn,verb,"yearns, yearning, yearned, yearnt, yearnest, yearnedst, yearneth, -"
+yearn,verb,"yearns, yearning, yearned, yearnt, yearnest, yearnedst, yearneth"
 yell,noun,yells
 yell,verb,"yells, yelling, yelled"
 yellow,adjective,"yellower, yellowest, yeallow, yeller, yaller"

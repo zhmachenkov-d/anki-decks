@@ -63,7 +63,7 @@ def _forms_from_obj(obj: dict, lemma: str) -> str:
         if not isinstance(el, dict):
             continue
         form = str(el.get("form") or "").strip()
-        if not form or form.lower() == lemma:
+        if not form or form == "-" or form.lower() == lemma:
             continue
         tags = el.get("tags")
         if not isinstance(tags, list):
