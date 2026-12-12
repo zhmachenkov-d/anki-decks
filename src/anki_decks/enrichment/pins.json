@@ -23,6 +23,14 @@
       "sha256": "e13d97e4a4f7ccf0bc02b3498f6e1b4e10889f3bec006e1b43d3c54f39de486e",
       "license": "CC BY 2.0 FR",
       "attribution": "Tatoeba Project weekly export links"
+    },
+    {
+      "id": "morph_forms",
+      "filename": "morph-en-forms.csv",
+      "url": "",
+      "sha256": "822b5075f5218df8b7fb4a08dcf493df9e3741463d47139c3779fea422500fee",
+      "license": "CC BY-SA 4.0",
+      "attribution": "Filtered EN morph extract from Wiktionary via kaikki.org / wiktextract; attribute Wiktionary/kaikki"
     }
   ]
 }

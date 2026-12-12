@@ -110,10 +110,53 @@ def test_non_allowlisted_url() -> None:
         _download(pin)
 
 
-def test_empty_download_url(tmp_path: Path) -> None:
-    pin = _freedict_pin(url="")
-    with pytest.raises(FetchError, match="empty download url"):
+def test_empty_url_missing_bundle_fails(tmp_path: Path) -> None:
+    pin = _freedict_pin(url="", filename="not-bundled-pin.bin")
+    with pytest.raises(SchemaError, match="bundled pin missing: not-bundled-pin.bin"):
         ensure_cached(pin, tmp_path, offline=False)
+
+
+def test_offline_morph_cache_miss_copies_bundle(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    morph_path = (
+        Path(__file__).parent
+        / "fixtures"
+        / "enrichment"
+        / "morph"
+        / "morph-en-forms.csv"
+    )
+    morph_bytes = morph_path.read_bytes()
+    pin = Pin(
+        id="morph_forms",
+        filename="morph-en-forms.csv",
+        url="",
+        sha256=hashlib.sha256(morph_bytes).hexdigest(),
+        license="test",
+        attribution="test",
+    )
+
+    class _Bundled:
+        def is_file(self) -> bool:
+            return True
+
+        def read_bytes(self) -> bytes:
+            return morph_bytes
+
+    class _Traversible:
+        def joinpath(self, name: str) -> _Bundled:
+            assert name == pin.filename
+            return _Bundled()
+
+    monkeypatch.setattr(
+        ingest.resources,
+        "files",
+        lambda package: _Traversible() if package == "anki_decks.enrichment" else None,
+    )
+    target = ensure_cached(pin, tmp_path, offline=True)
+    assert target.read_bytes() == morph_bytes
+    assert hashlib.sha256(target.read_bytes()).hexdigest() == pin.sha256
 
 
 def test_redirect_rejection(monkeypatch: pytest.MonkeyPatch) -> None:

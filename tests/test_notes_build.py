@@ -26,6 +26,7 @@ def _seed_enrich_dir(tmp_path: Path) -> Path:
     enrich_dir.mkdir()
     shutil.copy(FIXTURES / "gloss_sample.csv", enrich_dir / "gloss.csv")
     shutil.copy(FIXTURES / "examples_sample.csv", enrich_dir / "examples.csv")
+    shutil.copy(FIXTURES / "forms_sample.csv", enrich_dir / "forms.csv")
     return enrich_dir
 
 
@@ -42,6 +43,7 @@ def test_build_notes_e2e(tmp_path: Path) -> None:
     assert result.spine_row_count == 9
     assert result.gloss_row_count == 7
     assert result.example_row_count == 2
+    assert result.forms_row_count == 3
     assert result.note_count == 5
     assert result.multi_pos_note_count == 3
     assert result.dropped_no_gloss_count == 1
@@ -64,6 +66,7 @@ def test_build_notes_e2e(tmp_path: Path) -> None:
     assert manifest["spine_row_count"] == 9
     assert manifest["gloss_row_count"] == 7
     assert manifest["example_row_count"] == 2
+    assert manifest["forms_row_count"] == 3
     assert manifest["note_count"] == 5
     assert manifest["multi_pos_note_count"] == 3
     assert manifest["dropped_no_gloss_count"] == 1
@@ -119,6 +122,33 @@ def test_cli_notes_build_success(tmp_path: Path) -> None:
     assert (output_dir / "notes.csv").is_file()
     assert (output_dir / "note_type.json").is_file()
     assert (output_dir / "manifest.json").is_file()
+
+
+def test_missing_forms_csv_fails(tmp_path: Path) -> None:
+    enrich_dir = tmp_path / "enrich"
+    enrich_dir.mkdir()
+    shutil.copy(FIXTURES / "gloss_sample.csv", enrich_dir / "gloss.csv")
+    shutil.copy(FIXTURES / "examples_sample.csv", enrich_dir / "examples.csv")
+    with pytest.raises(SchemaError, match="missing enrichment file"):
+        build_notes(
+            spine_path=FIXTURES / "spine_sample.csv",
+            enrich_dir=enrich_dir,
+            output_dir=tmp_path / "notes",
+        )
+
+
+def test_forms_missing_columns_fails(tmp_path: Path) -> None:
+    enrich_dir = _seed_enrich_dir(tmp_path)
+    (enrich_dir / "forms.csv").write_text("lemma,pos\ngo,verb\n", encoding="utf-8")
+    with pytest.raises(
+        SchemaError,
+        match=r"forms missing required column\(s\):",
+    ):
+        build_notes(
+            spine_path=FIXTURES / "spine_sample.csv",
+            enrich_dir=enrich_dir,
+            output_dir=tmp_path / "notes",
+        )
 
 
 def test_cli_notes_build_missing_enrich_fails(

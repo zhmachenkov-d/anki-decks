@@ -69,8 +69,14 @@ Example sentences come from pinned Tatoeba weekly exports
 per-sentence author usernames carried on example rows. Do not omit attribution
 when redistributing example text.
 
+Inflectional forms come from a filtered extract of Wiktionary data via
+kaikki.org / wiktextract (CC BY-SA; GFDL also applies upstream). Attribute
+Wiktionary/kaikki when redistributing forms text.
+
 Do not redistribute Oxford wordlists or LexiDeck paid content as project data.
 """
+
+FORMS_REQUIRED_COLUMNS = ("lemma", "pos", "forms")
 
 
 @dataclass(frozen=True, slots=True)
@@ -104,12 +110,23 @@ class ExampleRow:
 
 
 @dataclass(frozen=True, slots=True)
+class FormRow:
+    lemma: str
+    pos: str
+    forms: str
+    match_kind: str  # "pos" | "lemma_fallback"
+
+
+@dataclass(frozen=True, slots=True)
 class EnrichBuildResult:
     spine_row_count: int
     gloss_row_count: int
     gloss_match_pos: int
     gloss_match_lemma_fallback: int
     example_row_count: int
+    forms_row_count: int
+    forms_match_pos: int
+    forms_match_lemma_fallback: int
     output_dir: Path
 
 

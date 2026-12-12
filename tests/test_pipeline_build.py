@@ -74,6 +74,8 @@ def _make_freedict_archive(tei_bytes: bytes, dest: Path) -> bytes:
 
 def _enrich_pins(cache_dir: Path, freedict_bytes: bytes) -> list[EnrichPin]:
     s_path, l_path = make_tatoeba_archives(cache_dir)
+    morph_bytes = (ENRICH_FIX / "morph" / "morph-en-forms.csv").read_bytes()
+    (cache_dir / "morph-en-forms.csv").write_bytes(morph_bytes)
     return [
         EnrichPin(
             id="freedict",
@@ -96,6 +98,14 @@ def _enrich_pins(cache_dir: Path, freedict_bytes: bytes) -> list[EnrichPin]:
             filename="links.tar.bz2",
             url="",
             sha256=hashlib.sha256(l_path.read_bytes()).hexdigest(),
+            license="test",
+            attribution="test",
+        ),
+        EnrichPin(
+            id="morph_forms",
+            filename="morph-en-forms.csv",
+            url="",
+            sha256=hashlib.sha256(morph_bytes).hexdigest(),
             license="test",
             attribution="test",
         ),
