@@ -1,0 +1,12 @@
+1	eng	Hello, world!	alice	2020-01-01 00:00:00	2020-01-01 00:00:00
+2	rus	Привет, мир!	bob	2020-01-01 00:00:00	2020-01-01 00:00:00
+3	eng	They abandon the plan.	carol	2020-01-01 00:00:00	2020-01-01 00:00:00
+4	rus	Они оставляют план.	dave	2020-01-01 00:00:00	2020-01-01 00:00:00
+5	eng	Cast the line carefully.	eve	2020-01-01 00:00:00	2020-01-01 00:00:00
+6	rus	Забрось леску аккуратно.	frank	2020-01-01 00:00:00	2020-01-01 00:00:00
+7	eng	The ship dropped anchor.	grace	2020-01-01 00:00:00	2020-01-01 00:00:00
+8	rus	Корабль бросил якорь.	heidi	2020-01-01 00:00:00	2020-01-01 00:00:00
+9	eng	Short.	ian	2020-01-01 00:00:00	2020-01-01 00:00:00
+10	rus	Коротко.	jane	2020-01-01 00:00:00	2020-01-01 00:00:00
+11	eng	This sentence is deliberately made longer than one hundred twenty characters so that the enrichment length filter rejects it as an example candidate for hello.	kim	2020-01-01 00:00:00	2020-01-01 00:00:00
+12	rus	Это слишком длинно.	lee	2020-01-01 00:00:00	2020-01-01 00:00:00

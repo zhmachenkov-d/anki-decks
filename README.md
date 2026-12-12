@@ -26,13 +26,13 @@ uv run anki-decks build --offline
 uv run anki-decks build --notice NOTICE
 ```
 
-`build` runs spine → enrich → notes → pack. Prefer `--offline` for deterministic rebuilds (no network). Without `--offline`, spine/enrich may download on cache miss like the stage commands. Offline requires warm spine pin files under `data/cache/spine` and FreeDict under `data/cache/enrichment` (`tatoeba_pairs` may materialize from the package bundle when missing). Custom path layouts use the stage commands below.
+`build` runs spine → enrich → notes → pack. Prefer `--offline` for deterministic rebuilds (no network). Without `--offline`, spine/enrich may download on cache miss like the stage commands. Offline requires warm spine pin files under `data/cache/spine` and FreeDict plus Tatoeba `sentences_detailed.tar.bz2` and `links.tar.bz2` under `data/cache/enrichment/` (no package bundle fallback). Custom path layouts use the stage commands below.
 
 `spine build` writes `spine.csv` and `manifest.json` under `data/spine/` by default (cwd-relative), caching pinned CEFR-J / Octanove CSVs under `data/cache/spine/`. Override with `--cache-dir` / `--output-dir`. Use `--offline` to forbid network fetches (requires a valid cache).
 
-- `uv run anki-decks enrich build` — join FreeDict glosses + pilot EN–RU example pairs onto `data/spine/spine.csv` → `data/enrich/`
+- `uv run anki-decks enrich build` — join FreeDict glosses + EN–RU examples derived from pinned Tatoeba dumps onto `data/spine/spine.csv` → `data/enrich/`
 - Flags: `--spine`, `--cache-dir` (default `data/cache/enrichment`), `--output-dir` (default `data/enrich`), `--offline`
-- FreeDict may download into the cache when not `--offline`; example pairs come from the package pilot seed (`pairs_source=pilot_schema_seed`), not a full Tatoeba dump
+- FreeDict may download into the cache when not `--offline`; example pairs are derived from dumps downloaded/cached from `downloads.tatoeba.org` (`pairs_source=tatoeba_exports`); offline needs both dump archives in the enrichment cache
 
 - `uv run anki-decks notes build` — collapse spine + enrichment layers into lemma-only notes → `data/notes/`
 - Flags: `--spine`, `--enrich-dir` (default `data/enrich`), `--output-dir` (default `data/notes`)
@@ -49,7 +49,7 @@ uv run anki-decks build --notice NOTICE
 
 ## Known limitations
 
-- Example pairs remain the pilot schema seed (`pairs_source=pilot_schema_seed`), not a full Tatoeba dump — do not redistribute example text as Tatoeba.
+- Examples are Tatoeba CC BY 2.0 FR with per-sentence author usernames on example rows; forms/gender still empty.
 - Note fields `forms` and `gender` are empty in v1.
 - After a full offline build, run `uv run anki-decks qa report` to publish gap counts (`lemmas_missing_notes`, `notes_missing_examples`, empty forms/gender, `notes_by_cefr`).
 

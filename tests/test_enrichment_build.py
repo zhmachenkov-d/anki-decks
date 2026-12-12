@@ -5,19 +5,21 @@ from __future__ import annotations
 import hashlib
 import io
 import json
+import sys
 import tarfile
 from pathlib import Path
 
 import pytest
 
+sys.path.insert(0, str(Path(__file__).parent))
 from anki_decks.cli import main
 from anki_decks.enrichment import ingest
 from anki_decks.enrichment.ingest import (
-    _bundled_pairs_bytes,
     build_enrichment,
     load_pins,
 )
 from anki_decks.enrichment.model import NOTICE_TEXT, Pin, SchemaError
+from enrichment_tatoeba_fixtures import make_tatoeba_archives  # noqa: E402
 
 FIXTURES = Path(__file__).parent / "fixtures" / "enrichment"
 
@@ -30,22 +32,30 @@ def _make_freedict_archive(tei_bytes: bytes, dest: Path) -> bytes:
     return dest.read_bytes()
 
 
-def _fixture_pins(archive_bytes: bytes) -> list[Pin]:
-    pairs = _bundled_pairs_bytes()
+def _fixture_pins(cache_dir: Path, freedict_bytes: bytes) -> list[Pin]:
+    s_path, l_path = make_tatoeba_archives(cache_dir)
     return [
         Pin(
             id="freedict",
             filename="freedict-sample.src.tar.xz",
             url="",
-            sha256=hashlib.sha256(archive_bytes).hexdigest(),
+            sha256=hashlib.sha256(freedict_bytes).hexdigest(),
             license="test",
             attribution="test",
         ),
         Pin(
-            id="tatoeba_pairs",
-            filename="tatoeba-en-ru-pairs.tsv",
+            id="tatoeba_sentences_detailed",
+            filename="sentences_detailed.tar.bz2",
             url="",
-            sha256=hashlib.sha256(pairs).hexdigest(),
+            sha256=hashlib.sha256(s_path.read_bytes()).hexdigest(),
+            license="test",
+            attribution="test",
+        ),
+        Pin(
+            id="tatoeba_links",
+            filename="links.tar.bz2",
+            url="",
+            sha256=hashlib.sha256(l_path.read_bytes()).hexdigest(),
             license="test",
             attribution="test",
         ),
@@ -61,7 +71,7 @@ def seeded_cache(tmp_path: Path) -> tuple[Path, Path, list[Pin]]:
         (FIXTURES / "freedict_sample.tei").read_bytes(),
         archive_path,
     )
-    pins = _fixture_pins(archive_bytes)
+    pins = _fixture_pins(cache_dir, archive_bytes)
     return cache_dir, archive_path, pins
 
 
@@ -92,7 +102,7 @@ def test_build_enrichment_offline_goldens(
     ).read_text(encoding="utf-8")
     assert (output_dir / "NOTICE").read_text(encoding="utf-8") == NOTICE_TEXT
     manifest = json.loads((output_dir / "manifest.json").read_text(encoding="utf-8"))
-    assert manifest["pairs_source"] == "pilot_schema_seed"
+    assert manifest["pairs_source"] == "tatoeba_exports"
     assert manifest["spine_basename"] == "spine_sample.csv"
     assert manifest["gloss_match_pos"] == 3
     assert manifest["gloss_match_lemma_fallback"] == 1
@@ -184,4 +194,8 @@ def test_cli_enrich_build_offline_empty_cache_fails(
 
 def test_load_pins_production_set() -> None:
     pins = load_pins()
-    assert {p.id for p in pins} == {"freedict", "tatoeba_pairs"}
+    assert {p.id for p in pins} == {
+        "freedict",
+        "tatoeba_sentences_detailed",
+        "tatoeba_links",
+    }

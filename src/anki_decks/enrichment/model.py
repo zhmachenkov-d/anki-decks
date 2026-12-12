@@ -6,8 +6,8 @@ from dataclasses import dataclass
 from pathlib import Path
 
 SCHEMA_VERSION = "enrichment.v1"
-ALLOWED_HOSTS = frozenset({"download.freedict.org"})
-MAX_DOWNLOAD_BYTES = 32 * 1024 * 1024
+ALLOWED_HOSTS = frozenset({"download.freedict.org", "downloads.tatoeba.org"})
+MAX_DOWNLOAD_BYTES = 512 * 1024 * 1024
 MAX_TEI_ENTRIES = 200_000
 TEI_NS = {"tei": "http://www.tei-c.org/ns/1.0"}
 EXAMPLE_EN_MIN_LEN = 3
@@ -21,7 +21,15 @@ PAIRS_REQUIRED_COLUMNS = (
     "en_username",
     "ru_username",
 )
-PAIRS_SOURCE = "pilot_schema_seed"
+PAIRS_SOURCE = "tatoeba_exports"
+TATOEBA_SENTENCE_COLUMNS = (
+    "id",
+    "lang",
+    "text",
+    "username",
+    "date_added",
+    "date_last_modified",
+)  # documentation only; parser uses index positions 0..3
 
 POS_ALIASES: dict[str, str] = {
     "noun": "n",
@@ -56,9 +64,10 @@ Enrichment layer (separable)
 ----------------------------
 FreeDict eng-rus — CC BY-SA 3.0 (WikDict/Wiktionary-derived); attribution required;
 ShareAlike obligations may apply to adapted enrichment gloss data.
-Example pairs in this change are a project pilot schema seed (Tatoeba export
-column layout), not a redistributed Tatoeba dump. Replace with attributed
-Tatoeba exports before redistributing example text (CC BY 2.0 FR).
+Example sentences come from pinned Tatoeba weekly exports
+(sentences_detailed + links) under CC BY 2.0 FR; attribute Tatoeba and the
+per-sentence author usernames carried on example rows. Do not omit attribution
+when redistributing example text.
 
 Do not redistribute Oxford wordlists or LexiDeck paid content as project data.
 """
