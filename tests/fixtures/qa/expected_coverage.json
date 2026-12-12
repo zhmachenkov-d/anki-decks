@@ -1,0 +1,18 @@
+{
+  "lemmas_missing_notes": 1,
+  "note_count": 2,
+  "notes_by_cefr": {
+    "A1": 1,
+    "A2": 0,
+    "B1": 1,
+    "B2": 0,
+    "C1": 0,
+    "C2": 0
+  },
+  "notes_empty_forms": 2,
+  "notes_empty_gender": 2,
+  "notes_missing_examples": 1,
+  "schema_version": "qa.v1",
+  "spine_lemma_count": 3,
+  "spine_row_count": 4
+}

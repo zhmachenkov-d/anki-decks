@@ -23,6 +23,7 @@ from anki_decks.pipeline import (
     PipelineError,
     run_pipeline,
 )
+from anki_decks.qa import DEFAULT_OUTPUT_DIR, QaError, build_report
 from anki_decks.spine import SpineError, build_spine
 
 
@@ -122,6 +123,13 @@ def build_parser() -> argparse.ArgumentParser:
         type=Path,
         default=DEFAULT_NOTICE,
     )
+
+    qa_parser = subparsers.add_parser("qa")
+    qa_sub = qa_parser.add_subparsers(dest="qa_command", required=True)
+    qa_report = qa_sub.add_parser("report")
+    qa_report.add_argument("--spine", type=Path, default=SPINE_CSV)
+    qa_report.add_argument("--notes-dir", type=Path, default=NOTES_OUTPUT_DIR)
+    qa_report.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT_DIR)
     return parser
 
 
@@ -185,6 +193,17 @@ def main(argv: Sequence[str] | None = None) -> int:
                 notice_path=args.notice,
             )
         except PackError as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 1
+        return 0
+    if args.command == "qa" and args.qa_command == "report":
+        try:
+            build_report(
+                spine_path=args.spine,
+                notes_dir=args.notes_dir,
+                output_dir=args.output_dir,
+            )
+        except QaError as exc:
             print(f"error: {exc}", file=sys.stderr)
             return 1
         return 0
