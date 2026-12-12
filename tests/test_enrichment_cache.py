@@ -3,13 +3,14 @@
 from __future__ import annotations
 
 import hashlib
+import sys
 from pathlib import Path
 
 import pytest
 
+sys.path.insert(0, str(Path(__file__).parent))
 from anki_decks.enrichment import ingest
 from anki_decks.enrichment.ingest import (
-    _bundled_pairs_bytes,
     _download,
     ensure_cached,
 )
@@ -21,6 +22,7 @@ from anki_decks.enrichment.model import (
     Pin,
     SchemaError,
 )
+from enrichment_tatoeba_fixtures import make_tatoeba_archives  # noqa: E402
 
 
 def _freedict_pin(**overrides: object) -> Pin:
@@ -39,13 +41,12 @@ def _freedict_pin(**overrides: object) -> Pin:
     return Pin(**base)  # type: ignore[arg-type]
 
 
-def _pairs_pin(**overrides: object) -> Pin:
-    data = _bundled_pairs_bytes()
+def _tatoeba_sentences_pin(**overrides: object) -> Pin:
     base = {
-        "id": "tatoeba_pairs",
-        "filename": "tatoeba-en-ru-pairs.tsv",
-        "url": "",
-        "sha256": hashlib.sha256(data).hexdigest(),
+        "id": "tatoeba_sentences_detailed",
+        "filename": "sentences_detailed.tar.bz2",
+        "url": "https://downloads.tatoeba.org/exports/sentences_detailed.tar.bz2",
+        "sha256": "deadbeef",
         "license": "test",
         "attribution": "test",
     }
@@ -67,6 +68,34 @@ def test_freedict_checksum_mismatch_offline(tmp_path: Path) -> None:
     (tmp_path / pin.filename).write_bytes(b"wrong")
     with pytest.raises(ChecksumError, match="checksum mismatch for pin freedict"):
         ensure_cached(pin, tmp_path, offline=True)
+
+
+def test_tatoeba_dump_offline_miss(tmp_path: Path) -> None:
+    pin = _tatoeba_sentences_pin()
+    with pytest.raises(
+        MissingSourceError,
+        match="missing cached source for pin tatoeba_sentences_detailed",
+    ):
+        ensure_cached(pin, tmp_path, offline=True)
+
+
+def test_tatoeba_dump_checksum_mismatch_offline(tmp_path: Path) -> None:
+    pin = _tatoeba_sentences_pin(sha256="0" * 64)
+    (tmp_path / pin.filename).write_bytes(b"wrong")
+    with pytest.raises(
+        ChecksumError,
+        match="checksum mismatch for pin tatoeba_sentences_detailed",
+    ):
+        ensure_cached(pin, tmp_path, offline=True)
+
+
+def test_tatoeba_allowlisted_host_reaches_download(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    pin = _tatoeba_sentences_pin(sha256=hashlib.sha256(b"ok").hexdigest())
+    monkeypatch.setattr(ingest, "_download", lambda p: b"ok")
+    target = ensure_cached(pin, tmp_path, offline=False)
+    assert target.read_bytes() == b"ok"
 
 
 def test_unsafe_filename(tmp_path: Path) -> None:
@@ -91,7 +120,7 @@ def test_redirect_rejection(monkeypatch: pytest.MonkeyPatch) -> None:
     pin = _freedict_pin()
 
     class FakeOpener:
-        def open(self, request, timeout=60):  # noqa: ANN001
+        def open(self, request, timeout=600):  # noqa: ANN001
             raise FetchError(
                 f"failed to download pin {pin.id} from {pin.url}: redirect not allowed"
             )
@@ -115,27 +144,15 @@ def test_oversize_rejection(monkeypatch: pytest.MonkeyPatch) -> None:
             return None
 
     class FakeOpener:
-        def open(self, request, timeout=60):  # noqa: ANN001
+        def open(self, request, timeout=600):  # noqa: ANN001
             return FakeResponse()
 
     monkeypatch.setattr(ingest, "build_opener", lambda *args, **kwargs: FakeOpener())
-    with pytest.raises(FetchError, match="response exceeds 33554432 bytes"):
+    with pytest.raises(
+        FetchError, match=f"response exceeds {MAX_DOWNLOAD_BYTES} bytes"
+    ):
         _download(pin)
-
-
-def test_bundled_pairs_cache_without_network(tmp_path: Path) -> None:
-    pin = _pairs_pin()
-    target = ensure_cached(pin, tmp_path, offline=True)
-    assert target.read_bytes() == _bundled_pairs_bytes()
-    assert hashlib.sha256(target.read_bytes()).hexdigest() == pin.sha256
-
-
-def test_bundled_pairs_repairs_stale_cache(tmp_path: Path) -> None:
-    pin = _pairs_pin()
-    stale = tmp_path / pin.filename
-    stale.write_bytes(b"stale")
-    target = ensure_cached(pin, tmp_path, offline=True)
-    assert target.read_bytes() == _bundled_pairs_bytes()
+    assert MAX_DOWNLOAD_BYTES == 512 * 1024 * 1024
 
 
 def test_download_tmp_cleanup_on_write_failure(
@@ -156,3 +173,11 @@ def test_download_tmp_cleanup_on_write_failure(
         ensure_cached(pin, tmp_path, offline=False)
     assert not (tmp_path / f"{pin.filename}.tmp").exists()
     monkeypatch.setattr(ingest.os, "replace", real_replace)
+
+
+def test_make_tatoeba_archives_helper(tmp_path: Path) -> None:
+    s_path, l_path = make_tatoeba_archives(tmp_path)
+    assert s_path.is_file()
+    assert l_path.is_file()
+    assert s_path.name == "sentences_detailed.tar.bz2"
+    assert l_path.name == "links.tar.bz2"

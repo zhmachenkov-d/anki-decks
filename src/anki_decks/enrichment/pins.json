@@ -9,12 +9,20 @@
       "attribution": "FreeDict eng-rus 2026.12.07 (WikDict/Wiktionary-derived); https://freedict.org/"
     },
     {
-      "id": "tatoeba_pairs",
-      "filename": "tatoeba-en-ru-pairs.tsv",
-      "url": "",
-      "sha256": "0b8f12b1cead4d51f2362e69f5af921b83dbed902d5a3c6aa5abd86c919740f2",
-      "license": "pilot schema seed (not a Tatoeba dump); columns mirror Tatoeba exports for Phase 6",
-      "attribution": "Project-bundled EN-RU pairs pilot seed for offline fixture-N enrichment; replace with attributed Tatoeba exports before redistributing example text"
+      "id": "tatoeba_sentences_detailed",
+      "filename": "sentences_detailed.tar.bz2",
+      "url": "https://downloads.tatoeba.org/exports/sentences_detailed.tar.bz2",
+      "sha256": "1153da0b73c139a70a95bf41568b9a4b9989fd6e26136b3054d6326a13fd1edd",
+      "license": "CC BY 2.0 FR",
+      "attribution": "Tatoeba Project weekly export sentences_detailed; attribute Tatoeba and sentence authors"
+    },
+    {
+      "id": "tatoeba_links",
+      "filename": "links.tar.bz2",
+      "url": "https://downloads.tatoeba.org/exports/links.tar.bz2",
+      "sha256": "e13d97e4a4f7ccf0bc02b3498f6e1b4e10889f3bec006e1b43d3c54f39de486e",
+      "license": "CC BY 2.0 FR",
+      "attribution": "Tatoeba Project weekly export links"
     }
   ]
 }

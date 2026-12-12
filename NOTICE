@@ -14,8 +14,9 @@ Enrichment layer (separable)
 ----------------------------
 FreeDict eng-rus — CC BY-SA 3.0 (WikDict/Wiktionary-derived); attribution required;
 ShareAlike obligations may apply to adapted enrichment gloss data.
-Example pairs in this change are a project pilot schema seed (Tatoeba export
-column layout), not a redistributed Tatoeba dump. Replace with attributed
-Tatoeba exports before redistributing example text (CC BY 2.0 FR).
+Example sentences come from pinned Tatoeba weekly exports
+(sentences_detailed + links) under CC BY 2.0 FR; attribute Tatoeba and the
+per-sentence author usernames carried on example rows. Do not omit attribution
+when redistributing example text.
 
 Do not redistribute Oxford wordlists or LexiDeck paid content as project data.

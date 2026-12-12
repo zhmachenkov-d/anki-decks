@@ -4,15 +4,17 @@ from __future__ import annotations
 
 import hashlib
 import io
+import sys
 import tarfile
 from pathlib import Path
 
 import pytest
 
+sys.path.insert(0, str(Path(__file__).parent))
 from anki_decks.cli import main
-from anki_decks.enrichment.ingest import _bundled_pairs_bytes
 from anki_decks.enrichment.model import Pin as EnrichPin
 from anki_decks.spine.model import Pin as SpinePin
+from enrichment_tatoeba_fixtures import make_tatoeba_archives  # noqa: E402
 
 SPINE_FIX = Path(__file__).parent / "fixtures" / "spine"
 ENRICH_FIX = Path(__file__).parent / "fixtures" / "enrichment"
@@ -70,22 +72,30 @@ def _make_freedict_archive(tei_bytes: bytes, dest: Path) -> bytes:
     return dest.read_bytes()
 
 
-def _enrich_pins(archive_bytes: bytes) -> list[EnrichPin]:
-    pairs = _bundled_pairs_bytes()
+def _enrich_pins(cache_dir: Path, freedict_bytes: bytes) -> list[EnrichPin]:
+    s_path, l_path = make_tatoeba_archives(cache_dir)
     return [
         EnrichPin(
             id="freedict",
             filename="freedict-sample.src.tar.xz",
             url="",
-            sha256=hashlib.sha256(archive_bytes).hexdigest(),
+            sha256=hashlib.sha256(freedict_bytes).hexdigest(),
             license="test",
             attribution="test",
         ),
         EnrichPin(
-            id="tatoeba_pairs",
-            filename="tatoeba-en-ru-pairs.tsv",
+            id="tatoeba_sentences_detailed",
+            filename="sentences_detailed.tar.bz2",
             url="",
-            sha256=hashlib.sha256(pairs).hexdigest(),
+            sha256=hashlib.sha256(s_path.read_bytes()).hexdigest(),
+            license="test",
+            attribution="test",
+        ),
+        EnrichPin(
+            id="tatoeba_links",
+            filename="links.tar.bz2",
+            url="",
+            sha256=hashlib.sha256(l_path.read_bytes()).hexdigest(),
             license="test",
             attribution="test",
         ),
@@ -109,12 +119,13 @@ def _write_notice(root: Path, name: str = "NOTICE", data: bytes | None = None) -
 def _warm_both(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.chdir(tmp_path)
     spine_pins = _spine_pins(tmp_path / "data" / "cache" / "spine")
-    archive = tmp_path / "data" / "cache" / "enrichment" / "freedict-sample.src.tar.xz"
+    enrich_cache_dir = tmp_path / "data" / "cache" / "enrichment"
+    archive = enrich_cache_dir / "freedict-sample.src.tar.xz"
     archive_bytes = _make_freedict_archive(
         (ENRICH_FIX / "freedict_sample.tei").read_bytes(),
         archive,
     )
-    enrich_pins = _enrich_pins(archive_bytes)
+    enrich_pins = _enrich_pins(enrich_cache_dir, archive_bytes)
     monkeypatch.setattr("anki_decks.spine.ingest.load_pins", lambda: spine_pins)
     monkeypatch.setattr("anki_decks.enrichment.ingest.load_pins", lambda: enrich_pins)
     _write_notice(tmp_path)
@@ -148,8 +159,9 @@ def test_pipeline_offline_empty_freedict_fails(
     monkeypatch.chdir(tmp_path)
     spine_pins = _spine_pins(tmp_path / "data" / "cache" / "spine")
     monkeypatch.setattr("anki_decks.spine.ingest.load_pins", lambda: spine_pins)
-    (tmp_path / "data" / "cache" / "enrichment").mkdir(parents=True)
-    enrich_pins = _enrich_pins(b"missing-body")
+    enrich_cache = tmp_path / "data" / "cache" / "enrichment"
+    enrich_cache.mkdir(parents=True)
+    enrich_pins = _enrich_pins(enrich_cache, b"missing-body")
     monkeypatch.setattr("anki_decks.enrichment.ingest.load_pins", lambda: enrich_pins)
     _write_notice(tmp_path)
     apkg = _seed_prior_apkg(tmp_path)

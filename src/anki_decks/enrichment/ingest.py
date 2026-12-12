@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 import hashlib
+import io
 import json
 import os
 import re
@@ -27,7 +28,6 @@ from anki_decks.enrichment.model import (
     MAX_DOWNLOAD_BYTES,
     MAX_TEI_ENTRIES,
     NOTICE_TEXT,
-    PAIRS_REQUIRED_COLUMNS,
     PAIRS_SOURCE,
     POS_ALIASES,
     SCHEMA_VERSION,
@@ -58,14 +58,6 @@ def load_pins() -> list[Pin]:
         )
         for entry in payload["pins"]
     ]
-
-
-def _bundled_pairs_bytes() -> bytes:
-    return (
-        resources.files("anki_decks.enrichment")
-        .joinpath("data/tatoeba-en-ru-pairs.tsv")
-        .read_bytes()
-    )
 
 
 def _cache_target(pin: Pin, cache_dir: Path) -> Path:
@@ -105,7 +97,7 @@ def _download(pin: Pin) -> bytes:
     opener = build_opener(_NoRedirect)
     request = Request(pin.url)
     try:
-        with opener.open(request, timeout=60) as response:
+        with opener.open(request, timeout=600) as response:
             chunks: list[bytes] = []
             total = 0
             while True:
@@ -136,24 +128,6 @@ def ensure_cached(pin: Pin, cache_dir: Path, *, offline: bool) -> Path:
         actual = _sha256_file(target)
         if actual == pin.sha256:
             return target
-
-    if pin.id == "tatoeba_pairs":
-        tmp = cache_dir / f"{target.name}.tmp"
-        try:
-            data = _bundled_pairs_bytes()
-            tmp.write_bytes(data)
-            actual = _sha256_bytes(data)
-            if actual != pin.sha256:
-                raise ChecksumError(
-                    f"checksum mismatch for pin {pin.id} ({pin.filename}): "
-                    f"expected {pin.sha256}, got {actual}"
-                )
-            os.replace(tmp, target)
-        except Exception:
-            if tmp.exists():
-                tmp.unlink()
-            raise
-        return target
 
     if target.exists() and offline:
         actual = _sha256_file(target)
@@ -265,20 +239,101 @@ def load_freedict_gloss_index(archive_path: Path) -> dict[str, list[tuple[str, s
     return index
 
 
-def load_tatoeba_pairs(path: Path) -> list[dict[str, str]]:
-    with path.open(encoding="utf-8", newline="") as f:
-        reader = csv.DictReader(f, delimiter="\t")
-        missing = [
-            c for c in PAIRS_REQUIRED_COLUMNS if c not in (reader.fieldnames or [])
+def _open_tar_member_text(archive: Path, exact_member_name: str) -> io.TextIOWrapper:
+    with tarfile.open(archive, mode="r:bz2") as tar:
+        matches = [
+            member
+            for member in tar.getmembers()
+            if Path(member.name).name == exact_member_name
         ]
-        if missing:
-            raise SchemaError(
-                f"tatoeba pairs missing required column(s): {', '.join(missing)}"
-            )
-        return [
-            {k: (row.get(k) or "").strip() for k in PAIRS_REQUIRED_COLUMNS}
-            for row in reader
-        ]
+        if len(matches) == 0:
+            raise SchemaError(f"archive missing {exact_member_name}")
+        if len(matches) > 1:
+            raise SchemaError(f"archive has duplicate {exact_member_name}")
+        member_file = tar.extractfile(matches[0])
+        if member_file is None:
+            raise SchemaError(f"archive missing {exact_member_name}")
+        payload = member_file.read()
+    return io.TextIOWrapper(
+        io.BytesIO(payload), encoding="utf-8", errors="strict", newline=""
+    )
+
+
+def load_tatoeba_sentences(archive: Path) -> dict[str, tuple[str, str, str]]:
+    index: dict[str, tuple[str, str, str]] = {}
+    with _open_tar_member_text(archive, "sentences_detailed.csv") as f:
+        reader = csv.reader(f, delimiter="\t")
+        for fields in reader:
+            if len(fields) < 4:
+                continue
+            sid = fields[0].strip()
+            lang = fields[1].strip()
+            text = fields[2].strip()
+            username = fields[3].strip()
+            if not sid or lang not in {"eng", "rus"} or not text:
+                continue
+            index[sid] = (lang, text, username)
+    return index
+
+
+def load_tatoeba_links(archive: Path) -> list[tuple[str, str]]:
+    links: list[tuple[str, str]] = []
+    with _open_tar_member_text(archive, "links.csv") as f:
+        reader = csv.reader(f, delimiter="\t")
+        for fields in reader:
+            if len(fields) < 2:
+                continue
+            left = fields[0].strip()
+            right = fields[1].strip()
+            if not left or not right:
+                continue
+            links.append((left, right))
+    return links
+
+
+def derive_en_ru_pairs(
+    sentences: dict[str, tuple[str, str, str]],
+    links: list[tuple[str, str]],
+) -> list[dict[str, str]]:
+    out: list[dict[str, str]] = []
+    seen: set[frozenset[str]] = set()
+    for left_id, right_id in links:
+        left = sentences.get(left_id)
+        right = sentences.get(right_id)
+        if left is None or right is None:
+            continue
+        left_lang, left_text, left_user = left
+        right_lang, right_text, right_user = right
+        if {left_lang, right_lang} != {"eng", "rus"}:
+            continue
+        if left_lang == "eng":
+            en_id, ru_id = left_id, right_id
+            en_text, ru_text = left_text, right_text
+            en_user, ru_user = left_user, right_user
+        else:
+            en_id, ru_id = right_id, left_id
+            en_text, ru_text = right_text, left_text
+            en_user, ru_user = right_user, left_user
+        if not en_text or not ru_text:
+            continue
+        if not (en_id.isdigit() and ru_id.isdigit()):
+            continue
+        key = frozenset({en_id, ru_id})
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(
+            {
+                "en_id": en_id,
+                "ru_id": ru_id,
+                "en_text": en_text,
+                "ru_text": ru_text,
+                "en_username": en_user,
+                "ru_username": ru_user,
+            }
+        )
+    out.sort(key=lambda r: (int(r["en_id"]), int(r["ru_id"])))
+    return out
 
 
 def map_spine_pos(pos: str) -> str | None:
@@ -467,15 +522,24 @@ def build_enrichment(
     pins: Sequence[Pin] | None = None,
 ) -> EnrichBuildResult:
     pin_list = list(pins) if pins is not None else load_pins()
-    if len(pin_list) != 2 or {p.id for p in pin_list} != {"freedict", "tatoeba_pairs"}:
-        raise SchemaError("pins must include freedict and tatoeba_pairs")
+    required = {"freedict", "tatoeba_sentences_detailed", "tatoeba_links"}
+    if len(pin_list) != 3 or {p.id for p in pin_list} != required:
+        raise SchemaError(
+            "pins must include freedict, tatoeba_sentences_detailed, and tatoeba_links"
+        )
 
     by_id = {p.id: p for p in pin_list}
     freedict_path = ensure_cached(by_id["freedict"], cache_dir, offline=offline)
-    pairs_path = ensure_cached(by_id["tatoeba_pairs"], cache_dir, offline=offline)
+    sentences_path = ensure_cached(
+        by_id["tatoeba_sentences_detailed"], cache_dir, offline=offline
+    )
+    links_path = ensure_cached(by_id["tatoeba_links"], cache_dir, offline=offline)
     spine_rows = load_spine(spine_path)
     gloss_index = load_freedict_gloss_index(freedict_path)
-    pairs = load_tatoeba_pairs(pairs_path)
+    pairs = derive_en_ru_pairs(
+        load_tatoeba_sentences(sentences_path),
+        load_tatoeba_links(links_path),
+    )
     gloss_rows, example_rows, g_pos, g_fb = join_enrichment(
         spine_rows, gloss_index, pairs
     )
