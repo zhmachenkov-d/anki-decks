@@ -171,3 +171,33 @@ def test_pack_build_cli_failure_stderr(
     assert code == 1
     err = capsys.readouterr().err
     assert err.startswith("error:")
+
+
+def test_root_help_lists_build(capsys: pytest.CaptureFixture[str]) -> None:
+    with pytest.raises(SystemExit) as exc_info:
+        main(["--help"])
+    assert exc_info.value.code == 0
+    assert "build" in capsys.readouterr().out
+
+
+def test_build_help_mentions_flags(capsys: pytest.CaptureFixture[str]) -> None:
+    with pytest.raises(SystemExit) as exc_info:
+        main(["build", "--help"])
+    assert exc_info.value.code == 0
+    out = capsys.readouterr().out
+    assert "--offline" in out
+    assert "--notice" in out
+    assert "--cache-dir" not in out
+    assert "--spine" not in out
+    assert "--enrich-dir" not in out
+    assert "--notes-dir" not in out
+
+
+def test_bare_invocation_skips_pipeline(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    assert main([]) == 0
+    assert not (tmp_path / "data" / "spine" / "spine.csv").exists()
+    assert not (tmp_path / "data" / "pack" / "deck.apkg").exists()

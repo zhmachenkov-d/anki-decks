@@ -11,6 +11,18 @@ from anki_decks import __version__
 from anki_decks.enrichment import EnrichmentError, build_enrichment
 from anki_decks.notes import NotesError, build_notes
 from anki_decks.pack import PackError, build_pack
+from anki_decks.pipeline import (
+    DEFAULT_NOTICE,
+    ENRICH_CACHE_DIR,
+    ENRICH_OUTPUT_DIR,
+    NOTES_OUTPUT_DIR,
+    PACK_OUTPUT_DIR,
+    SPINE_CACHE_DIR,
+    SPINE_CSV,
+    SPINE_OUTPUT_DIR,
+    PipelineError,
+    run_pipeline,
+)
 from anki_decks.spine import SpineError, build_spine
 
 
@@ -26,18 +38,22 @@ def build_parser() -> argparse.ArgumentParser:
     )
     subparsers = parser.add_subparsers(dest="command")
 
+    build_cmd = subparsers.add_parser("build")
+    build_cmd.add_argument("--offline", action="store_true", default=False)
+    build_cmd.add_argument("--notice", type=Path, default=DEFAULT_NOTICE)
+
     spine_parser = subparsers.add_parser("spine")
     spine_sub = spine_parser.add_subparsers(dest="spine_command", required=True)
     spine_build = spine_sub.add_parser("build")
     spine_build.add_argument(
         "--cache-dir",
         type=Path,
-        default=Path("data/cache/spine"),
+        default=SPINE_CACHE_DIR,
     )
     spine_build.add_argument(
         "--output-dir",
         type=Path,
-        default=Path("data/spine"),
+        default=SPINE_OUTPUT_DIR,
     )
     spine_build.add_argument(
         "--offline",
@@ -51,17 +67,17 @@ def build_parser() -> argparse.ArgumentParser:
     enrich_build.add_argument(
         "--spine",
         type=Path,
-        default=Path("data/spine/spine.csv"),
+        default=SPINE_CSV,
     )
     enrich_build.add_argument(
         "--cache-dir",
         type=Path,
-        default=Path("data/cache/enrichment"),
+        default=ENRICH_CACHE_DIR,
     )
     enrich_build.add_argument(
         "--output-dir",
         type=Path,
-        default=Path("data/enrich"),
+        default=ENRICH_OUTPUT_DIR,
     )
     enrich_build.add_argument(
         "--offline",
@@ -75,17 +91,17 @@ def build_parser() -> argparse.ArgumentParser:
     notes_build.add_argument(
         "--spine",
         type=Path,
-        default=Path("data/spine/spine.csv"),
+        default=SPINE_CSV,
     )
     notes_build.add_argument(
         "--enrich-dir",
         type=Path,
-        default=Path("data/enrich"),
+        default=ENRICH_OUTPUT_DIR,
     )
     notes_build.add_argument(
         "--output-dir",
         type=Path,
-        default=Path("data/notes"),
+        default=NOTES_OUTPUT_DIR,
     )
 
     pack_parser = subparsers.add_parser("pack")
@@ -94,17 +110,17 @@ def build_parser() -> argparse.ArgumentParser:
     pack_build.add_argument(
         "--notes-dir",
         type=Path,
-        default=Path("data/notes"),
+        default=NOTES_OUTPUT_DIR,
     )
     pack_build.add_argument(
         "--output-dir",
         type=Path,
-        default=Path("data/pack"),
+        default=PACK_OUTPUT_DIR,
     )
     pack_build.add_argument(
         "--notice",
         type=Path,
-        default=Path("NOTICE"),
+        default=DEFAULT_NOTICE,
     )
     return parser
 
@@ -113,6 +129,19 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(list(argv) if argv is not None else None)
     if args.command is None:
+        return 0
+    if args.command == "build":
+        try:
+            run_pipeline(offline=args.offline, notice_path=args.notice)
+        except (
+            PipelineError,
+            SpineError,
+            EnrichmentError,
+            NotesError,
+            PackError,
+        ) as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 1
         return 0
     if args.command == "spine" and args.spine_command == "build":
         try:
