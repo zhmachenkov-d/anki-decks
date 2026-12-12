@@ -1,6 +1,8 @@
-lemma,pos,cefr,provenance
-hello,noun,A1,cefrj
-anchor,noun,B2,cefrj
-abandon,verb,B1,cefrj
-cast,verb,C1,octanove
-zeitgeist,noun,C2,octanove
+lemma,pos,cefr,provenance,lexicore_rank,lexicore_total_count
+hello,noun,A1,cefrj,10,1000
+anchor,noun,B2,cefrj,20,2000
+abandon,verb,B1,cefrj,30,3000
+access,noun,B1,cefrj,50,5000
+access,verb,B2,cefrj,50,5000
+cast,verb,C1,octanove,40,4000
+zeitgeist,noun,C2,octanove,,

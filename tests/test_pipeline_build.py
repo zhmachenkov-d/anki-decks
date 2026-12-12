@@ -21,9 +21,14 @@ ENRICH_FIX = Path(__file__).parent / "fixtures" / "enrichment"
 PACK_NOTICE = Path(__file__).parent / "fixtures" / "pack" / "NOTICE"
 CEFRJ_NAME = "cefrj-vocabulary-profile-1.5.csv"
 OCTANOVE_NAME = "octanove-vocabulary-profile-c1c2-1.0.csv"
+LEXICORE_NAME = "LexiCore_5000.csv"
 PIN_URL_BASE = (
     "https://raw.githubusercontent.com/openlanguageprofiles/olp-en-cefrj/"
     "d4e45b75b38f27b30dfc5c44d8c571aec7e7092f"
+)
+LEXICORE_URL = (
+    "https://raw.githubusercontent.com/X-Trivle/LexiCore/"
+    "47460d26346380cc2bfcd399699cad6c391d8412/data/LexiCore_5000.csv"
 )
 PRIOR_APKG = b"PRIOR_APKG"
 ALT_NOTICE_BYTES = b"ALT_NOTICE_BYTES\n"
@@ -43,6 +48,9 @@ def _spine_pins(cache_dir: Path) -> list[SpinePin]:
     (cache_dir / OCTANOVE_NAME).write_bytes(
         (SPINE_FIX / "octanove_sample.csv").read_bytes()
     )
+    (cache_dir / LEXICORE_NAME).write_bytes(
+        (SPINE_FIX / "lexicore_sample.csv").read_bytes()
+    )
     return [
         SpinePin(
             id="cefrj",
@@ -59,6 +67,14 @@ def _spine_pins(cache_dir: Path) -> list[SpinePin]:
             sha256=hashlib.sha256((cache_dir / OCTANOVE_NAME).read_bytes()).hexdigest(),
             license="test",
             attribution="test",
+        ),
+        SpinePin(
+            id="lexicore",
+            filename=LEXICORE_NAME,
+            url=LEXICORE_URL,
+            sha256=hashlib.sha256((cache_dir / LEXICORE_NAME).read_bytes()).hexdigest(),
+            license="CC BY 4.0",
+            attribution="fixture",
         ),
     ]
 

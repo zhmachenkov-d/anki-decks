@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from anki_decks.spine.ingest import load_profile, merge_rows
+from anki_decks.spine.ingest import load_lexicore_index, load_profile, merge_rows
 from anki_decks.spine.model import SchemaError, SpineRow
 
 FIXTURES = Path(__file__).parent / "fixtures" / "spine"
@@ -25,11 +25,11 @@ def test_golden_merge_counters_and_rows() -> None:
     )
     rows, collisions_in_file, collisions_cross_source = merge_rows(cefrj, octanove)
 
-    assert len(rows) == 5
+    assert len(rows) == 7
     assert collisions_in_file == 2
     assert collisions_cross_source == 1
 
-    expected_text = (FIXTURES / "expected_spine.csv").read_text(encoding="utf-8")
+    expected_text = (FIXTURES / "expected_merge.csv").read_text(encoding="utf-8")
     expected_lines = [line for line in expected_text.strip().splitlines()[1:]]
     actual_lines = [f"{r.lemma},{r.pos},{r.cefr},{r.provenance}" for r in rows]
     assert actual_lines == expected_lines
@@ -47,6 +47,8 @@ def test_lowercasing_and_provenance() -> None:
         pos="verb",
         cefr="B1",
         provenance="cefrj",
+        lexicore_rank="",
+        lexicore_total_count="",
     )
 
 
@@ -122,3 +124,13 @@ def test_cross_source_collision_prefers_cefrj() -> None:
     anchor = next(r for r in rows if r.lemma == "anchor")
     assert anchor.cefr == "B2"
     assert anchor.provenance == "cefrj"
+
+
+def test_lexicore_partial_row_fails(tmp_path: Path) -> None:
+    path = tmp_path / "LexiCore_5000.csv"
+    path.write_text(
+        "rank_global,word,total_count\n1,broken,\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(SchemaError, match="invalid lexicore rank/total_count"):
+        load_lexicore_index(path)

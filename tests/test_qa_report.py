@@ -111,7 +111,8 @@ def test_cli_qa_report_invalid_spine_cefr(
 ) -> None:
     spine = tmp_path / "spine.csv"
     spine.write_text(
-        "lemma,pos,cefr,provenance\nalpha,noun,Z9,test\n",
+        "lemma,pos,cefr,provenance,lexicore_rank,lexicore_total_count\n"
+        "alpha,noun,Z9,test,,\n",
         encoding="utf-8",
     )
     notes_dir = tmp_path / "notes"

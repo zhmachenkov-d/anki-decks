@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
-SCHEMA_VERSION = "spine.v1"
+SCHEMA_VERSION = "spine.v2"
 ALLOWED_HOSTS = frozenset({"raw.githubusercontent.com"})
 MAX_DOWNLOAD_BYTES = 32 * 1024 * 1024
 CEFRJ_BANDS = frozenset({"A1", "A2", "B1", "B2"})
@@ -29,6 +29,8 @@ class SpineRow:
     pos: str
     cefr: str
     provenance: str
+    lexicore_rank: str
+    lexicore_total_count: str
 
 
 @dataclass(frozen=True, slots=True)
@@ -37,6 +39,8 @@ class BuildResult:
     collisions_in_file: int
     collisions_cross_source: int
     output_dir: Path
+    lexicore_hit_row_count: int
+    lexicore_miss_row_count: int
 
 
 class SpineError(Exception):

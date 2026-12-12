@@ -1,4 +1,4 @@
-"""Build qa.v1 coverage.json from spine + notes artifacts."""
+"""Build qa.v2 coverage.json from spine + notes artifacts."""
 
 from __future__ import annotations
 
@@ -7,11 +7,41 @@ import json
 import os
 from pathlib import Path
 
-from anki_decks.notes.map import load_spine
-from anki_decks.notes.model import CEFR_RANK, NOTE_FIELDS, SchemaError
+from anki_decks.notes.model import CEFR_RANK, NOTE_FIELDS
 from anki_decks.qa.model import SCHEMA_VERSION, QaError
 
 CEFR_BANDS: tuple[str, ...] = tuple(CEFR_RANK.keys())
+SPINE_QA_COLUMNS = (
+    "lemma",
+    "pos",
+    "cefr",
+    "provenance",
+    "lexicore_rank",
+    "lexicore_total_count",
+)
+
+
+def _load_spine_for_qa(path: Path) -> list[tuple[str, str, str, str, str]]:
+    if not path.is_file():
+        raise QaError(f"spine file not found: {path}")
+    with path.open(encoding="utf-8", newline="") as fh:
+        reader = csv.DictReader(fh)
+        missing = [c for c in SPINE_QA_COLUMNS if c not in (reader.fieldnames or [])]
+        if missing:
+            raise QaError(f"spine missing required column(s): {', '.join(missing)}")
+        rows: list[tuple[str, str, str, str, str]] = []
+        for row in reader:
+            lemma = (row.get("lemma") or "").strip()
+            pos = (row.get("pos") or "").strip()
+            if not lemma or not pos:
+                continue
+            cefr = (row.get("cefr") or "").strip()
+            if cefr not in CEFR_RANK:
+                raise QaError(f"invalid spine cefr band: {cefr}")
+            provenance = (row.get("provenance") or "").strip()
+            lexicore_rank = (row.get("lexicore_rank") or "").strip()
+            rows.append((lemma.lower(), pos, cefr, provenance, lexicore_rank))
+        return rows
 
 
 def _load_notes(path: Path) -> list[dict[str, str]]:
@@ -44,11 +74,10 @@ def _load_notes(path: Path) -> list[dict[str, str]]:
 
 
 def build_report(*, spine_path: Path, notes_dir: Path, output_dir: Path) -> None:
-    try:
-        spine_rows = load_spine(spine_path)
-    except SchemaError as exc:
-        raise QaError(str(exc)) from exc
-    spine_lemmas = {lemma for lemma, _pos, _cefr, _prov in spine_rows}
+    spine_rows = _load_spine_for_qa(spine_path)
+    spine_lemmas = {lemma for lemma, _pos, _cefr, _prov, _rank in spine_rows}
+    hit_lemmas = {lemma for lemma, _pos, _cefr, _prov, rank in spine_rows if rank}
+    miss_lemmas = spine_lemmas - hit_lemmas
     notes = _load_notes(notes_dir / "notes.csv")
     note_lemmas = {n["lemma"] for n in notes}
     notes_by_cefr = {b: 0 for b in CEFR_BANDS}
@@ -67,6 +96,8 @@ def build_report(*, spine_path: Path, notes_dir: Path, output_dir: Path) -> None
         "schema_version": SCHEMA_VERSION,
         "spine_row_count": len(spine_rows),
         "spine_lemma_count": len(spine_lemmas),
+        "spine_lexicore_hit_lemmas": len(hit_lemmas),
+        "spine_lexicore_miss_lemmas": len(miss_lemmas),
         "note_count": len(notes),
         "lemmas_missing_notes": len(spine_lemmas - note_lemmas),
         "notes_missing_examples": missing_examples,
