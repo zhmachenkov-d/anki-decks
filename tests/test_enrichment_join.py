@@ -13,19 +13,22 @@ import pytest
 sys.path.insert(0, str(Path(__file__).parent))
 from anki_decks.enrichment.ingest import (
     _open_tar_member_text,
+    attach_forms,
     derive_en_ru_pairs,
     join_enrichment,
     load_freedict_gloss_index,
+    load_morph_index,
     load_spine,
     load_tatoeba_links,
     load_tatoeba_sentences,
     select_example,
     select_gloss,
 )
-from anki_decks.enrichment.model import SchemaError
+from anki_decks.enrichment.model import GlossRow, SchemaError
 from enrichment_tatoeba_fixtures import make_tatoeba_archives  # noqa: E402
 
 FIXTURES = Path(__file__).parent / "fixtures" / "enrichment"
+MORPH_FIXTURE = FIXTURES / "morph" / "morph-en-forms.csv"
 
 
 def _make_freedict_archive(tei_bytes: bytes, dest: Path) -> Path:
@@ -171,3 +174,23 @@ def test_tatoeba_archive_duplicate_member(tmp_path: Path) -> None:
         SchemaError, match="archive has duplicate sentences_detailed.csv"
     ):
         _open_tar_member_text(archive, "sentences_detailed.csv")
+
+
+def test_attach_forms_pos_hit_fallback_and_multi_skip() -> None:
+    by_pos, by_lemma_rows = load_morph_index(MORPH_FIXTURE)
+    gloss_rows = [
+        GlossRow("go", "verb", "идти", "pos"),
+        GlossRow("sheep", "verb", "овца", "lemma_fallback"),
+        GlossRow("access", "verb", "доступ", "pos"),
+        GlossRow("missing", "noun", "нет", "pos"),
+    ]
+    form_rows, match_pos, match_fb = attach_forms(gloss_rows, by_pos, by_lemma_rows)
+    assert match_pos == 1
+    assert match_fb == 1
+    by_identity = {(r.lemma, r.pos): r for r in form_rows}
+    assert by_identity[("go", "verb")].forms == "goes, went, gone"
+    assert by_identity[("go", "verb")].match_kind == "pos"
+    assert by_identity[("sheep", "verb")].forms == "sheep"
+    assert by_identity[("sheep", "verb")].match_kind == "lemma_fallback"
+    assert ("access", "verb") not in by_identity
+    assert ("missing", "noun") not in by_identity

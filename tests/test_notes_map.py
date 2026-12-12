@@ -10,6 +10,7 @@ import pytest
 from anki_decks.notes.map import (
     collapse_notes,
     load_examples,
+    load_forms,
     load_gloss,
     load_spine,
 )
@@ -44,7 +45,8 @@ def test_golden_notes_bytes() -> None:
     spine = load_spine(FIXTURES / "spine_sample.csv")
     gloss = load_gloss(FIXTURES / "gloss_sample.csv")
     examples = load_examples(FIXTURES / "examples_sample.csv")
-    notes, dropped, multi = collapse_notes(spine, gloss, examples)
+    forms = load_forms(FIXTURES / "forms_sample.csv")
+    notes, dropped, multi = collapse_notes(spine, gloss, examples, forms)
     assert len(notes) == 5
     assert multi == 3
     assert dropped == 1
@@ -64,12 +66,26 @@ def test_partial_gloss_book() -> None:
     spine = load_spine(FIXTURES / "spine_sample.csv")
     gloss = load_gloss(FIXTURES / "gloss_sample.csv")
     examples = load_examples(FIXTURES / "examples_sample.csv")
-    notes, _, _ = collapse_notes(spine, gloss, examples)
+    forms = load_forms(FIXTURES / "forms_sample.csv")
+    notes, _, _ = collapse_notes(spine, gloss, examples, forms)
     book = next(n for n in notes if n.lemma == "book")
     assert book.pos == "noun, verb"
     assert book.cefr == "A2"
     assert book.gloss_ru == "noun: книга"
+    assert book.forms == ""
+    assert book.gender == ""
     assert "zeitgeist" not in {n.lemma for n in notes}
+
+
+def test_forms_concat_access_and_go() -> None:
+    spine = load_spine(FIXTURES / "spine_sample.csv")
+    gloss = load_gloss(FIXTURES / "gloss_sample.csv")
+    examples = load_examples(FIXTURES / "examples_sample.csv")
+    forms = load_forms(FIXTURES / "forms_sample.csv")
+    notes, _, _ = collapse_notes(spine, gloss, examples, forms)
+    access = next(n for n in notes if n.lemma == "access")
+    assert access.forms == "noun: accesses; verb: accessed, accessing"
+    assert forms[("go", "verb")] == "goes, went, gone"
 
 
 def test_invalid_cefr_raises(tmp_path: Path) -> None:

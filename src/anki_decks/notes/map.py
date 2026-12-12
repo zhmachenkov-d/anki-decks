@@ -11,6 +11,7 @@ from anki_decks.notes.model import (
     BACK_TEMPLATE,
     CEFR_RANK,
     EXAMPLES_REQUIRED_COLUMNS,
+    FORMS_REQUIRED_COLUMNS,
     FRONT_TEMPLATE,
     GLOSS_REQUIRED_COLUMNS,
     NOTE_FIELDS,
@@ -92,10 +93,31 @@ def load_examples(path: Path) -> dict[tuple[str, str], tuple[str, str]]:
         return examples
 
 
+def load_forms(path: Path) -> dict[tuple[str, str], str]:
+    with path.open(encoding="utf-8", newline="") as fh:
+        reader = csv.DictReader(fh)
+        fields = reader.fieldnames or []
+        missing = [c for c in FORMS_REQUIRED_COLUMNS if c not in fields]
+        if missing:
+            raise SchemaError(f"forms missing required column(s): {', '.join(missing)}")
+        forms: dict[tuple[str, str], str] = {}
+        for row in reader:
+            lemma = (row.get("lemma") or "").strip().lower()
+            pos = (row.get("pos") or "").strip()
+            forms_cell = (row.get("forms") or "").strip()
+            if not lemma or not pos or not forms_cell:
+                continue
+            key = (lemma, pos)
+            if key not in forms:
+                forms[key] = forms_cell
+        return forms
+
+
 def collapse_notes(
     spine_rows: list[tuple[str, str, str, str]],
     gloss: dict[tuple[str, str], str],
     examples: dict[tuple[str, str], tuple[str, str]],
+    forms: dict[tuple[str, str], str],
 ) -> tuple[list[NoteRow], int, int]:
     lemma_order: list[str] = []
     by_lemma: dict[str, list[tuple[str, str]]] = {}
@@ -124,6 +146,10 @@ def collapse_notes(
             if (lemma, p) in examples:
                 example_en, example_ru = examples[(lemma, p)]
                 break
+        form_segments = [
+            f"{p}: {forms[(lemma, p)]}" for p in all_pos if (lemma, p) in forms
+        ]
+        forms_field = "; ".join(form_segments)
         if len(all_pos) > 1:
             multi += 1
         notes.append(
@@ -133,7 +159,7 @@ def collapse_notes(
                 gloss_ru="; ".join(gloss_segments),
                 example_en=example_en,
                 example_ru=example_ru,
-                forms="",
+                forms=forms_field,
                 cefr=cefr,
                 gender="",
             )
@@ -150,6 +176,7 @@ def write_artifacts(
     spine_row_count: int,
     gloss_row_count: int,
     example_row_count: int,
+    forms_row_count: int,
     multi_pos_note_count: int,
     dropped_no_gloss_count: int,
 ) -> None:
@@ -192,6 +219,7 @@ def write_artifacts(
         "spine_row_count": spine_row_count,
         "gloss_row_count": gloss_row_count,
         "example_row_count": example_row_count,
+        "forms_row_count": forms_row_count,
         "note_count": len(notes),
         "multi_pos_note_count": multi_pos_note_count,
         "dropped_no_gloss_count": dropped_no_gloss_count,
@@ -222,15 +250,19 @@ def build_notes(
 
     gloss_path = enrich_dir / "gloss.csv"
     examples_path = enrich_dir / "examples.csv"
+    forms_path = enrich_dir / "forms.csv"
     if not gloss_path.is_file():
         raise SchemaError(f"missing enrichment file: {gloss_path}")
     if not examples_path.is_file():
         raise SchemaError(f"missing enrichment file: {examples_path}")
+    if not forms_path.is_file():
+        raise SchemaError(f"missing enrichment file: {forms_path}")
 
     spine_rows = load_spine(spine_path)
     gloss = load_gloss(gloss_path)
     examples = load_examples(examples_path)
-    notes, dropped, multi = collapse_notes(spine_rows, gloss, examples)
+    forms = load_forms(forms_path)
+    notes, dropped, multi = collapse_notes(spine_rows, gloss, examples, forms)
 
     output_dir.mkdir(parents=True, exist_ok=True)
     write_artifacts(
@@ -241,6 +273,7 @@ def build_notes(
         spine_row_count=len(spine_rows),
         gloss_row_count=len(gloss),
         example_row_count=len(examples),
+        forms_row_count=len(forms),
         multi_pos_note_count=multi,
         dropped_no_gloss_count=dropped,
     )
@@ -248,6 +281,7 @@ def build_notes(
         spine_row_count=len(spine_rows),
         gloss_row_count=len(gloss),
         example_row_count=len(examples),
+        forms_row_count=len(forms),
         note_count=len(notes),
         multi_pos_note_count=multi,
         dropped_no_gloss_count=dropped,

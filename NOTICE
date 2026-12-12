@@ -19,4 +19,8 @@ Example sentences come from pinned Tatoeba weekly exports
 per-sentence author usernames carried on example rows. Do not omit attribution
 when redistributing example text.
 
+Inflectional forms come from a filtered extract of Wiktionary data via
+kaikki.org / wiktextract (CC BY-SA; GFDL also applies upstream). Attribute
+Wiktionary/kaikki when redistributing forms text.
+
 Do not redistribute Oxford wordlists or LexiDeck paid content as project data.

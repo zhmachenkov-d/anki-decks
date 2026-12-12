@@ -29,6 +29,7 @@ EXAMPLES_REQUIRED_COLUMNS = (
     "en_username",
     "ru_username",
 )
+FORMS_REQUIRED_COLUMNS = ("lemma", "pos", "forms")
 CEFR_RANK: dict[str, int] = {
     "A1": 0,
     "A2": 1,
@@ -88,6 +89,7 @@ class NotesBuildResult:
     spine_row_count: int
     gloss_row_count: int
     example_row_count: int
+    forms_row_count: int
     note_count: int
     multi_pos_note_count: int
     dropped_no_gloss_count: int

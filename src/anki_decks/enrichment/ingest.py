@@ -25,6 +25,7 @@ from anki_decks.enrichment.model import (
     ALLOWED_HOSTS,
     EXAMPLE_EN_MAX_LEN,
     EXAMPLE_EN_MIN_LEN,
+    FORMS_REQUIRED_COLUMNS,
     MAX_DOWNLOAD_BYTES,
     MAX_TEI_ENTRIES,
     NOTICE_TEXT,
@@ -37,6 +38,7 @@ from anki_decks.enrichment.model import (
     EnrichBuildResult,
     ExampleRow,
     FetchError,
+    FormRow,
     GlossRow,
     MissingSourceError,
     Pin,
@@ -124,10 +126,8 @@ def ensure_cached(pin: Pin, cache_dir: Path, *, offline: bool) -> Path:
     cache_dir.mkdir(parents=True, exist_ok=True)
     target = _cache_target(pin, cache_dir)
 
-    if target.exists():
-        actual = _sha256_file(target)
-        if actual == pin.sha256:
-            return target
+    if target.exists() and _sha256_file(target) == pin.sha256:
+        return target
 
     if target.exists() and offline:
         actual = _sha256_file(target)
@@ -136,14 +136,30 @@ def ensure_cached(pin: Pin, cache_dir: Path, *, offline: bool) -> Path:
             f"expected {pin.sha256}, got {actual}"
         )
 
+    if not pin.url:
+        bundled = resources.files("anki_decks.enrichment").joinpath(pin.filename)
+        if not bundled.is_file():
+            raise SchemaError(f"bundled pin missing: {pin.filename}")
+        data = bundled.read_bytes()
+        actual = _sha256_bytes(data)
+        if actual != pin.sha256:
+            raise ChecksumError(
+                f"checksum mismatch for pin {pin.id} ({pin.filename}): "
+                f"expected {pin.sha256}, got {actual}"
+            )
+        tmp = cache_dir / f"{target.name}.tmp"
+        try:
+            tmp.write_bytes(data)
+            os.replace(tmp, target)
+        except Exception:
+            if tmp.exists():
+                tmp.unlink()
+            raise
+        return target
+
     if not target.exists() and offline:
         raise MissingSourceError(
             f"missing cached source for pin {pin.id}: {target} (offline or unavailable)"
-        )
-
-    if not pin.url:
-        raise FetchError(
-            f"failed to download pin {pin.id} from {pin.url}: empty download url"
         )
 
     data = _download(pin)
@@ -421,10 +437,60 @@ def join_enrichment(
     return gloss_rows, example_rows, gloss_match_pos, gloss_match_lemma_fallback
 
 
+def load_morph_index(
+    path: Path,
+) -> tuple[dict[tuple[str, str], str], dict[str, list[tuple[str, str]]]]:
+    with path.open(encoding="utf-8", newline="") as f:
+        reader = csv.DictReader(f)
+        missing = [
+            c for c in FORMS_REQUIRED_COLUMNS if c not in (reader.fieldnames or [])
+        ]
+        if missing:
+            raise SchemaError(f"morph missing required column(s): {', '.join(missing)}")
+        by_pos: dict[tuple[str, str], str] = {}
+        by_lemma_rows: dict[str, list[tuple[str, str]]] = {}
+        seen_pos_for_lemma: dict[str, set[str]] = {}
+        for row in reader:
+            lemma = (row.get("lemma") or "").strip().lower()
+            pos = (row.get("pos") or "").strip()
+            forms = (row.get("forms") or "").strip()
+            if not lemma or not pos or not forms:
+                continue
+            by_pos.setdefault((lemma, pos), forms)
+            seen = seen_pos_for_lemma.setdefault(lemma, set())
+            if pos not in seen:
+                seen.add(pos)
+                by_lemma_rows.setdefault(lemma, []).append((pos, forms))
+        return by_pos, by_lemma_rows
+
+
+def attach_forms(
+    gloss_rows: list[GlossRow],
+    by_pos: dict[tuple[str, str], str],
+    by_lemma_rows: dict[str, list[tuple[str, str]]],
+) -> tuple[list[FormRow], int, int]:
+    form_rows: list[FormRow] = []
+    match_pos = match_fb = 0
+    for g in gloss_rows:
+        key = (g.lemma, g.pos)
+        if key in by_pos:
+            form_rows.append(FormRow(g.lemma, g.pos, by_pos[key], "pos"))
+            match_pos += 1
+        else:
+            rows = by_lemma_rows.get(g.lemma, [])
+            if len(rows) == 1:
+                form_rows.append(FormRow(g.lemma, g.pos, rows[0][1], "lemma_fallback"))
+                match_fb += 1
+    return form_rows, match_pos, match_fb
+
+
 def write_artifacts(
     *,
     gloss_rows: list[GlossRow],
     example_rows: list[ExampleRow],
+    form_rows: list[FormRow],
+    forms_match_pos: int,
+    forms_match_lemma_fallback: int,
     pins: Sequence[Pin],
     output_dir: Path,
     spine_path: Path,
@@ -434,6 +500,7 @@ def write_artifacts(
 ) -> None:
     gloss_tmp = output_dir / "gloss.csv.tmp"
     examples_tmp = output_dir / "examples.csv.tmp"
+    forms_tmp = output_dir / "forms.csv.tmp"
     manifest_tmp = output_dir / "manifest.json.tmp"
     notice_tmp = output_dir / "NOTICE.tmp"
 
@@ -471,6 +538,12 @@ def write_artifacts(
                 ]
             )
 
+    with forms_tmp.open("w", encoding="utf-8", newline="") as f:
+        writer = csv.writer(f, lineterminator="\n")
+        writer.writerow(["lemma", "pos", "forms"])
+        for row in form_rows:
+            writer.writerow([row.lemma, row.pos, row.forms])
+
     manifest = {
         "columns_examples": [
             "lemma",
@@ -482,8 +555,12 @@ def write_artifacts(
             "en_username",
             "ru_username",
         ],
+        "columns_forms": ["lemma", "pos", "forms"],
         "columns_gloss": ["lemma", "pos", "gloss_ru", "match_kind"],
         "example_row_count": len(example_rows),
+        "forms_match_lemma_fallback": forms_match_lemma_fallback,
+        "forms_match_pos": forms_match_pos,
+        "forms_row_count": len(form_rows),
         "gloss_match_lemma_fallback": gloss_match_lemma_fallback,
         "gloss_match_pos": gloss_match_pos,
         "gloss_row_count": len(gloss_rows),
@@ -511,6 +588,7 @@ def write_artifacts(
 
     os.replace(gloss_tmp, output_dir / "gloss.csv")
     os.replace(examples_tmp, output_dir / "examples.csv")
+    os.replace(forms_tmp, output_dir / "forms.csv")
     os.replace(manifest_tmp, output_dir / "manifest.json")
     os.replace(notice_tmp, output_dir / "NOTICE")
 
@@ -524,10 +602,16 @@ def build_enrichment(
     pins: Sequence[Pin] | None = None,
 ) -> EnrichBuildResult:
     pin_list = list(pins) if pins is not None else load_pins()
-    required = {"freedict", "tatoeba_sentences_detailed", "tatoeba_links"}
-    if len(pin_list) != 3 or {p.id for p in pin_list} != required:
+    required = {
+        "freedict",
+        "tatoeba_sentences_detailed",
+        "tatoeba_links",
+        "morph_forms",
+    }
+    if len(pin_list) != 4 or {p.id for p in pin_list} != required:
         raise SchemaError(
-            "pins must include freedict, tatoeba_sentences_detailed, and tatoeba_links"
+            "pins must include freedict, tatoeba_sentences_detailed, "
+            "tatoeba_links, and morph_forms"
         )
 
     by_id = {p.id: p for p in pin_list}
@@ -536,6 +620,7 @@ def build_enrichment(
         by_id["tatoeba_sentences_detailed"], cache_dir, offline=offline
     )
     links_path = ensure_cached(by_id["tatoeba_links"], cache_dir, offline=offline)
+    morph_path = ensure_cached(by_id["morph_forms"], cache_dir, offline=offline)
     spine_rows = load_spine(spine_path)
     gloss_index = load_freedict_gloss_index(freedict_path)
     pairs = derive_en_ru_pairs(
@@ -545,10 +630,15 @@ def build_enrichment(
     gloss_rows, example_rows, g_pos, g_fb = join_enrichment(
         spine_rows, gloss_index, pairs
     )
+    by_pos, by_lemma_rows = load_morph_index(morph_path)
+    form_rows, f_pos, f_fb = attach_forms(gloss_rows, by_pos, by_lemma_rows)
     output_dir.mkdir(parents=True, exist_ok=True)
     write_artifacts(
         gloss_rows=gloss_rows,
         example_rows=example_rows,
+        form_rows=form_rows,
+        forms_match_pos=f_pos,
+        forms_match_lemma_fallback=f_fb,
         pins=pin_list,
         output_dir=output_dir,
         spine_path=spine_path,
@@ -562,5 +652,8 @@ def build_enrichment(
         gloss_match_pos=g_pos,
         gloss_match_lemma_fallback=g_fb,
         example_row_count=len(example_rows),
+        forms_row_count=len(form_rows),
+        forms_match_pos=f_pos,
+        forms_match_lemma_fallback=f_fb,
         output_dir=output_dir,
     )

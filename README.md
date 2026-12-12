@@ -30,13 +30,14 @@ uv run anki-decks build --notice NOTICE
 
 `spine build` writes `spine.csv` and `manifest.json` under `data/spine/` by default (cwd-relative), caching pinned CEFR-J / Octanove CSVs under `data/cache/spine/`. Override with `--cache-dir` / `--output-dir`. Use `--offline` to forbid network fetches (requires a valid cache).
 
-- `uv run anki-decks enrich build` — join FreeDict glosses + EN–RU examples derived from pinned Tatoeba dumps onto `data/spine/spine.csv` → `data/enrich/`
+- `uv run anki-decks enrich build` — join FreeDict glosses + EN–RU examples derived from pinned Tatoeba dumps + package-bundled morph forms onto `data/spine/spine.csv` → `data/enrich/` (includes `forms.csv`)
 - Flags: `--spine`, `--cache-dir` (default `data/cache/enrichment`), `--output-dir` (default `data/enrich`), `--offline`
-- FreeDict may download into the cache when not `--offline`; example pairs are derived from dumps downloaded/cached from `downloads.tatoeba.org` (`pairs_source=tatoeba_exports`); offline needs both dump archives in the enrichment cache
+- FreeDict may download into the cache when not `--offline`; example pairs are derived from dumps downloaded/cached from `downloads.tatoeba.org` (`pairs_source=tatoeba_exports`); offline needs both dump archives in the enrichment cache; morph `morph-en-forms.csv` is package-bundled (empty pin URL) and copies into cache on miss even under `--offline`
+- Breaking: re-run `enrich build` once so existing enrich dirs gain `forms.csv` before `notes build`
 
 - `uv run anki-decks notes build` — collapse spine + enrichment layers into lemma-only notes → `data/notes/`
 - Flags: `--spine`, `--enrich-dir` (default `data/enrich`), `--output-dir` (default `data/notes`)
-- One note per lemma; CEFR is min band among glossed POS rows; no network; forms/gender empty until later phases
+- One note per lemma; CEFR is min band among glossed POS rows; no network; `forms` from enrichment morph layer when present; `gender` still empty
 
 - `uv run anki-decks pack build` — pack notes artifacts into hierarchical `.apkg` → `data/pack/`
 - Flags: `--notes-dir` (default `data/notes`), `--output-dir` (default `data/pack`), `--notice` (default `NOTICE`)
@@ -49,8 +50,9 @@ uv run anki-decks build --notice NOTICE
 
 ## Known limitations
 
-- Examples are Tatoeba CC BY 2.0 FR with per-sentence author usernames on example rows; forms/gender still empty.
-- Note fields `forms` and `gender` are empty in v1.
+- Examples are Tatoeba CC BY 2.0 FR with per-sentence author usernames on example rows.
+- Inflectional `forms` come from a filtered Wiktionary/kaikki extract bundled as `morph-en-forms.csv` (CC BY-SA); regenerate offline via `python -m anki_decks.enrichment.morph_extract`.
+- Note field `gender` remains empty for English cards; `forms` may still be empty when morph misses a lemma (`notes_empty_forms` in QA).
 - After a full offline build, run `uv run anki-decks qa report` to publish gap counts (`lemmas_missing_notes`, `notes_missing_examples`, empty forms/gender, `notes_by_cefr`).
 
 ## Checks

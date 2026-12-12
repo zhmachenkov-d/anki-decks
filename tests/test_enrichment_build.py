@@ -34,6 +34,8 @@ def _make_freedict_archive(tei_bytes: bytes, dest: Path) -> bytes:
 
 def _fixture_pins(cache_dir: Path, freedict_bytes: bytes) -> list[Pin]:
     s_path, l_path = make_tatoeba_archives(cache_dir)
+    morph_bytes = (FIXTURES / "morph" / "morph-en-forms.csv").read_bytes()
+    (cache_dir / "morph-en-forms.csv").write_bytes(morph_bytes)
     return [
         Pin(
             id="freedict",
@@ -56,6 +58,14 @@ def _fixture_pins(cache_dir: Path, freedict_bytes: bytes) -> list[Pin]:
             filename="links.tar.bz2",
             url="",
             sha256=hashlib.sha256(l_path.read_bytes()).hexdigest(),
+            license="test",
+            attribution="test",
+        ),
+        Pin(
+            id="morph_forms",
+            filename="morph-en-forms.csv",
+            url="",
+            sha256=hashlib.sha256(morph_bytes).hexdigest(),
             license="test",
             attribution="test",
         ),
@@ -94,12 +104,16 @@ def test_build_enrichment_offline_goldens(
     assert result.gloss_match_pos == 3
     assert result.gloss_match_lemma_fallback == 1
     assert result.example_row_count == 4
+    assert result.forms_row_count == 0
+    assert result.forms_match_pos == 0
+    assert result.forms_match_lemma_fallback == 0
     assert (output_dir / "gloss.csv").read_text(encoding="utf-8") == (
         FIXTURES / "expected_gloss.csv"
     ).read_text(encoding="utf-8")
     assert (output_dir / "examples.csv").read_text(encoding="utf-8") == (
         FIXTURES / "expected_examples.csv"
     ).read_text(encoding="utf-8")
+    assert (output_dir / "forms.csv").read_text(encoding="utf-8") == "lemma,pos,forms\n"
     assert (output_dir / "NOTICE").read_text(encoding="utf-8") == NOTICE_TEXT
     manifest = json.loads((output_dir / "manifest.json").read_text(encoding="utf-8"))
     assert manifest["pairs_source"] == "tatoeba_exports"
@@ -107,8 +121,12 @@ def test_build_enrichment_offline_goldens(
     assert manifest["gloss_match_pos"] == 3
     assert manifest["gloss_match_lemma_fallback"] == 1
     assert manifest["example_row_count"] == 4
+    assert manifest["forms_row_count"] == 0
+    assert manifest["forms_match_pos"] == 0
+    assert manifest["forms_match_lemma_fallback"] == 0
     assert manifest["spine_row_count"] == 5
     assert manifest["columns_gloss"] == ["lemma", "pos", "gloss_ru", "match_kind"]
+    assert manifest["columns_forms"] == ["lemma", "pos", "forms"]
     assert manifest["schema_version"] == "enrichment.v1"
 
 
@@ -198,4 +216,30 @@ def test_load_pins_production_set() -> None:
         "freedict",
         "tatoeba_sentences_detailed",
         "tatoeba_links",
+        "morph_forms",
     }
+    by_id = {p.id: p for p in pins}
+    assert by_id["morph_forms"].url == ""
+    assert by_id["morph_forms"].filename == "morph-en-forms.csv"
+
+
+def test_pin_guard_requires_morph_forms(
+    tmp_path: Path,
+    seeded_cache: tuple[Path, Path, list[Pin]],
+) -> None:
+    cache_dir, _, pins = seeded_cache
+    three = [p for p in pins if p.id != "morph_forms"]
+    with pytest.raises(
+        SchemaError,
+        match=(
+            "pins must include freedict, tatoeba_sentences_detailed, "
+            "tatoeba_links, and morph_forms"
+        ),
+    ):
+        build_enrichment(
+            spine_path=FIXTURES / "spine_sample.csv",
+            cache_dir=cache_dir,
+            output_dir=tmp_path / "out",
+            offline=True,
+            pins=three,
+        )
