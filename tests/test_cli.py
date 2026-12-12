@@ -201,3 +201,42 @@ def test_bare_invocation_skips_pipeline(
     assert main([]) == 0
     assert not (tmp_path / "data" / "spine" / "spine.csv").exists()
     assert not (tmp_path / "data" / "pack" / "deck.apkg").exists()
+
+
+def test_help_mentions_qa(capsys: pytest.CaptureFixture[str]) -> None:
+    with pytest.raises(SystemExit) as exc_info:
+        main(["--help"])
+    assert exc_info.value.code == 0
+    assert "qa" in capsys.readouterr().out
+
+
+def test_qa_help_mentions_report(capsys: pytest.CaptureFixture[str]) -> None:
+    with pytest.raises(SystemExit) as exc_info:
+        main(["qa", "--help"])
+    assert exc_info.value.code == 0
+    assert "report" in capsys.readouterr().out
+
+
+def test_qa_report_help_mentions_flags(capsys: pytest.CaptureFixture[str]) -> None:
+    with pytest.raises(SystemExit) as exc_info:
+        main(["qa", "report", "--help"])
+    assert exc_info.value.code == 0
+    out = capsys.readouterr().out
+    assert "--spine" in out
+    assert "--notes-dir" in out
+    assert "--output-dir" in out
+
+
+def test_qa_without_subcommand_is_nonzero() -> None:
+    with pytest.raises(SystemExit) as exc_info:
+        main(["qa"])
+    assert exc_info.value.code != 0
+
+
+def test_bare_invocation_skips_qa_report(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    assert main([]) == 0
+    assert not (tmp_path / "data" / "qa" / "coverage.json").exists()

@@ -43,6 +43,16 @@ uv run anki-decks build --notice NOTICE
 - Output: `deck.apkg` + `NOTICE` sidecar + `manifest.json`; root deck `English CEFR` with subdecks A1…C2; no network
 - Optional manual check: import `data/pack/deck.apkg` into Anki (empty CEFR bands may be omitted by Anki on import); redistribute the whole output directory, not the `.apkg` alone
 
+- `uv run anki-decks qa report` — coverage stats over `data/spine/spine.csv` + `data/notes/` → `data/qa/coverage.json`
+- Flags: `--spine` (default `data/spine/spine.csv`), `--notes-dir` (default `data/notes`), `--output-dir` (default `data/qa`)
+- Read-only and offline; not invoked by `anki-decks build`
+
+## Known limitations
+
+- Example pairs remain the pilot schema seed (`pairs_source=pilot_schema_seed`), not a full Tatoeba dump — do not redistribute example text as Tatoeba.
+- Note fields `forms` and `gender` are empty in v1.
+- After a full offline build, run `uv run anki-decks qa report` to publish gap counts (`lemmas_missing_notes`, `notes_missing_examples`, empty forms/gender, `notes_by_cefr`).
+
 ## Checks
 
 ```bash
