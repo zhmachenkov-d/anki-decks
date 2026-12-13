@@ -1,4 +1,4 @@
-"""Build qa.v2 coverage.json from spine + notes artifacts."""
+"""Build qa.v3 coverage.json from spine + notes artifacts."""
 
 from __future__ import annotations
 
@@ -49,9 +49,12 @@ def _load_notes(path: Path) -> list[dict[str, str]]:
         raise QaError(f"notes file not found: {path}")
     with path.open(encoding="utf-8", newline="") as fh:
         reader = csv.DictReader(fh)
-        missing = [c for c in NOTE_FIELDS if c not in (reader.fieldnames or [])]
-        if missing:
-            raise QaError(f"notes missing required column(s): {', '.join(missing)}")
+        names = list(reader.fieldnames or [])
+        if names != list(NOTE_FIELDS):
+            raise QaError(
+                "notes columns must equal exactly "
+                f"{','.join(NOTE_FIELDS)}; got {','.join(names) or '(none)'}"
+            )
         notes: list[dict[str, str]] = []
         for row in reader:
             lemma = (row.get("lemma") or "").strip()
@@ -66,7 +69,6 @@ def _load_notes(path: Path) -> list[dict[str, str]]:
                     "example_en": (row.get("example_en") or "").strip(),
                     "example_ru": (row.get("example_ru") or "").strip(),
                     "forms": (row.get("forms") or "").strip(),
-                    "gender": (row.get("gender") or "").strip(),
                     "cefr": cefr,
                 }
             )
@@ -83,15 +85,12 @@ def build_report(*, spine_path: Path, notes_dir: Path, output_dir: Path) -> None
     notes_by_cefr = {b: 0 for b in CEFR_BANDS}
     missing_examples = 0
     empty_forms = 0
-    empty_gender = 0
     for n in notes:
         notes_by_cefr[n["cefr"]] += 1
         if not n["example_en"] and not n["example_ru"]:
             missing_examples += 1
         if not n["forms"]:
             empty_forms += 1
-        if not n["gender"]:
-            empty_gender += 1
     payload = {
         "schema_version": SCHEMA_VERSION,
         "spine_row_count": len(spine_rows),
@@ -102,7 +101,6 @@ def build_report(*, spine_path: Path, notes_dir: Path, output_dir: Path) -> None
         "lemmas_missing_notes": len(spine_lemmas - note_lemmas),
         "notes_missing_examples": missing_examples,
         "notes_empty_forms": empty_forms,
-        "notes_empty_gender": empty_gender,
         "notes_by_cefr": notes_by_cefr,
     }
     output_dir.mkdir(parents=True, exist_ok=True)

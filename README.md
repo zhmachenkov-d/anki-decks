@@ -37,7 +37,7 @@ uv run anki-decks build --notice NOTICE
 
 - `uv run anki-decks notes build` — collapse spine + enrichment layers into lemma-only notes → `data/notes/`
 - Flags: `--spine`, `--enrich-dir` (default `data/enrich`), `--output-dir` (default `data/notes`)
-- One note per lemma; CEFR is min band among glossed POS rows; no network; `forms` from enrichment morph layer when present; `gender` still empty
+- One note per lemma; CEFR is min band among glossed POS rows; no network; `forms` from enrichment morph layer when present; note type `anki_decks_en_ru_v2` (`notes.v2`, seven fields, no `gender`); rebuild notes after upgrade
 
 - `uv run anki-decks pack build` — pack notes artifacts into hierarchical `.apkg` → `data/pack/`
 - Flags: `--notes-dir` (default `data/notes`), `--output-dir` (default `data/pack`), `--notice` (default `NOTICE`)
@@ -52,8 +52,8 @@ uv run anki-decks build --notice NOTICE
 
 - Examples are Tatoeba CC BY 2.0 FR with per-sentence author usernames on example rows.
 - Inflectional `forms` come from a filtered Wiktionary/kaikki extract bundled as `morph-en-forms.csv` (CC BY-SA); regenerate offline via `python -m anki_decks.enrichment.morph_extract`.
-- Note field `gender` remains empty for English cards; `forms` may still be empty when morph misses a lemma (`notes_empty_forms` in QA).
-- After a full offline build, run `uv run anki-decks qa report` to publish gap counts (`lemmas_missing_notes`, `notes_missing_examples`, empty forms/gender, `notes_by_cefr`).
+- `forms` may still be empty when morph misses a lemma (`notes_empty_forms` in QA).
+- After a full offline build, run `uv run anki-decks qa report` to publish gap counts (`lemmas_missing_notes`, `notes_missing_examples`, empty forms, `notes_by_cefr`).
 - `spine.csv` is `spine.v2` with `lexicore_rank` and `lexicore_total_count` (empty when the lemma is absent from LexiCore, including many C2 rows). Overlay columns are operator/analytics fields — not note/card fields.
 - Manifest `lexicore_*_row_count` is per spine row; `qa report` `spine_lexicore_*_lemmas` is per distinct lemma. Rebuild spine after upgrading before relying on QA LexiCore counters.
 

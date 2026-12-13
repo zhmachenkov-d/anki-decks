@@ -9,6 +9,7 @@ import pytest
 
 from anki_decks.cli import main
 from anki_decks.qa import build_report
+from anki_decks.qa.model import QaError
 
 FIX = Path(__file__).parent / "fixtures" / "qa"
 
@@ -84,8 +85,7 @@ def test_cli_qa_report_invalid_note_cefr(
     spine, notes_dir, out = _seed(tmp_path)
     bad = notes_dir / "notes.csv"
     bad.write_text(
-        "lemma,pos,gloss_ru,example_en,example_ru,forms,cefr,gender\n"
-        "alpha,noun,x,,, ,Z9,\n",
+        "lemma,pos,gloss_ru,example_en,example_ru,forms,cefr\nalpha,noun,x,,,,Z9\n",
         encoding="utf-8",
     )
     code = main(
@@ -184,6 +184,27 @@ def test_cli_qa_report_missing_columns_stderr(
     err = capsys.readouterr().err
     assert err.startswith("error:")
     assert len(err.strip().splitlines()) == 1
+
+
+def test_extra_gender_column_fails(tmp_path: Path) -> None:
+    spine, notes_dir, out = _seed(tmp_path)
+    (notes_dir / "notes.csv").write_text(
+        "lemma,pos,gloss_ru,example_en,example_ru,forms,cefr,gender\n"
+        "alpha,noun,x,,,,A1,\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(QaError, match="notes columns must equal exactly"):
+        build_report(spine_path=spine, notes_dir=notes_dir, output_dir=out)
+
+
+def test_wrong_notes_column_order_fails(tmp_path: Path) -> None:
+    spine, notes_dir, out = _seed(tmp_path)
+    (notes_dir / "notes.csv").write_text(
+        "cefr,pos,gloss_ru,example_en,example_ru,forms,lemma\nA1,noun,x,,,,alpha\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(QaError, match="notes columns must equal exactly"):
+        build_report(spine_path=spine, notes_dir=notes_dir, output_dir=out)
 
 
 def test_cli_qa_report_path_flags_override(tmp_path: Path) -> None:

@@ -163,8 +163,8 @@ def test_missing_note_type(tmp_path: Path) -> None:
 def test_invalid_cefr(tmp_path: Path) -> None:
     notes_dir = _write_notes_dir(tmp_path)
     (notes_dir / "notes.csv").write_text(
-        "lemma,pos,gloss_ru,example_en,example_ru,forms,cefr,gender\n"
-        "hello,noun,привет,,,,Z9,\n",
+        "lemma,pos,gloss_ru,example_en,example_ru,forms,cefr\n"
+        "hello,noun,привет,,,,Z9\n",
         encoding="utf-8",
     )
     with pytest.raises(SchemaError, match="invalid cefr band: Z9"):
@@ -178,9 +178,9 @@ def test_invalid_cefr(tmp_path: Path) -> None:
 def test_duplicate_lemma(tmp_path: Path) -> None:
     notes_dir = _write_notes_dir(tmp_path)
     (notes_dir / "notes.csv").write_text(
-        "lemma,pos,gloss_ru,example_en,example_ru,forms,cefr,gender\n"
-        "Hello,noun,привет,,,,A1,\n"
-        "hello,noun,привет,,,,A2,\n",
+        "lemma,pos,gloss_ru,example_en,example_ru,forms,cefr\n"
+        "Hello,noun,привет,,,,A1\n"
+        "hello,noun,привет,,,,A2\n",
         encoding="utf-8",
     )
     with pytest.raises(SchemaError, match="duplicate lemma: hello"):
@@ -222,7 +222,7 @@ def test_wrong_note_type_name(tmp_path: Path) -> None:
     with (notes_dir / "note_type.json").open("w", encoding="utf-8") as fh:
         json.dump(bad, fh)
     with pytest.raises(
-        SchemaError, match="invalid note_type.json: name must be anki_decks_en_ru_v1"
+        SchemaError, match=f"invalid note_type.json: name must be {NOTE_TYPE_NAME}"
     ):
         build_pack(
             notes_dir=notes_dir,

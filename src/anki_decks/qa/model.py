@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-SCHEMA_VERSION = "qa.v2"
+SCHEMA_VERSION = "qa.v3"
 DEFAULT_OUTPUT_DIR = Path("data/qa")
 
 

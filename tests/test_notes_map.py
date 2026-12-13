@@ -35,7 +35,6 @@ def _notes_csv_bytes(notes: list) -> bytes:
                 note.example_ru,
                 note.forms,
                 note.cefr,
-                note.gender,
             ]
         )
     return buf.getvalue().encode("utf-8")
@@ -73,7 +72,6 @@ def test_partial_gloss_book() -> None:
     assert book.cefr == "A2"
     assert book.gloss_ru == "noun: книга"
     assert book.forms == ""
-    assert book.gender == ""
     assert "zeitgeist" not in {n.lemma for n in notes}
 
 

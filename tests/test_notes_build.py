@@ -59,7 +59,7 @@ def test_build_notes_e2e(tmp_path: Path) -> None:
     assert note_type["back"] == BACK_TEMPLATE
 
     manifest = json.loads((output_dir / "manifest.json").read_text(encoding="utf-8"))
-    assert manifest["schema_version"] == "notes.v1"
+    assert manifest["schema_version"] == "notes.v2"
     assert manifest["columns_notes"] == list(NOTE_FIELDS)
     assert manifest["spine_basename"] == "spine_sample.csv"
     assert manifest["enrich_basename"] == enrich_dir.name

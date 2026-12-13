@@ -161,7 +161,6 @@ def collapse_notes(
                 example_ru=example_ru,
                 forms=forms_field,
                 cefr=cefr,
-                gender="",
             )
         )
     return notes, dropped, multi
@@ -197,7 +196,6 @@ def write_artifacts(
                     note.example_ru,
                     note.forms,
                     note.cefr,
-                    note.gender,
                 ]
             )
 
