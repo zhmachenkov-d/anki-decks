@@ -10,9 +10,8 @@
     "C2": 0
   },
   "notes_empty_forms": 2,
-  "notes_empty_gender": 2,
   "notes_missing_examples": 1,
-  "schema_version": "qa.v2",
+  "schema_version": "qa.v3",
   "spine_lemma_count": 3,
   "spine_lexicore_hit_lemmas": 2,
   "spine_lexicore_miss_lemmas": 1,

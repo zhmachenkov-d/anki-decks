@@ -11,7 +11,7 @@ SCHEMA_VERSION = "pack.v1"
 APKG_BASENAME = "deck.apkg"
 ROOT_DECK_NAME = "English CEFR"
 CEFR_BANDS: tuple[str, ...] = tuple(CEFR_RANK)
-NOTE_TYPE_ID = 1_765_324_800_001
+NOTE_TYPE_ID = 1_765_324_800_002
 FIELD_IDS: dict[str, int] = {
     "lemma": 1,
     "pos": 2,
@@ -20,7 +20,6 @@ FIELD_IDS: dict[str, int] = {
     "example_ru": 5,
     "forms": 6,
     "cefr": 7,
-    "gender": 8,
 }
 TEMPLATE_ID = 1
 TEMPLATE_NAME = "Card"

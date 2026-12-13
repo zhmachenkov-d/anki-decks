@@ -7,8 +7,9 @@ schema: egm
 context: |
   Product: export dictionaries into Anki decks (.apkg or equivalent importable decks).
   Default L2 is English; learner-facing glosses and explanations on cards are Russian.
-  Card content from day one: L2 lemma with gender/POS where applicable, inflectional
+  Card content from day one: L2 lemma with POS where applicable, inflectional
   forms, example sentence(s), and RU translation — not bare lemma↔gloss only.
+  English notes omit grammatical gender; a future non-English L2 may add gender via a superseding change.
   Primary CEFR spine: CEFR-J (A1–B2) + Octanove (C1–C2), or a pin provenance-traceable
   only to those two named sources. LexiCore-5000 is an optional A1–C1 left-join overlay
   for rank / Oxford-likeness / frequency evidence / coverage stats — not the sole spine

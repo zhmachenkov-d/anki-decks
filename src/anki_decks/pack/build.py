@@ -60,7 +60,7 @@ def load_note_type(path: Path) -> dict:
             f"invalid note_type.json: missing key(s): {', '.join(missing)}"
         )
     if obj["name"] != NOTE_TYPE_NAME:
-        raise SchemaError("invalid note_type.json: name must be anki_decks_en_ru_v1")
+        raise SchemaError(f"invalid note_type.json: name must be {NOTE_TYPE_NAME}")
     if obj["fields"] != list(NOTE_FIELDS):
         raise SchemaError("invalid note_type.json: fields must match NOTE_FIELDS")
     if obj["front"] != FRONT_TEMPLATE or obj["back"] != BACK_TEMPLATE:

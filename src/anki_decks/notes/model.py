@@ -5,8 +5,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
-SCHEMA_VERSION = "notes.v1"
-NOTE_TYPE_NAME = "anki_decks_en_ru_v1"
+SCHEMA_VERSION = "notes.v2"
+NOTE_TYPE_NAME = "anki_decks_en_ru_v2"
 NOTE_FIELDS: tuple[str, ...] = (
     "lemma",
     "pos",
@@ -15,7 +15,6 @@ NOTE_FIELDS: tuple[str, ...] = (
     "example_ru",
     "forms",
     "cefr",
-    "gender",
 )
 SPINE_REQUIRED_COLUMNS = ("lemma", "pos", "cefr", "provenance")
 GLOSS_REQUIRED_COLUMNS = ("lemma", "pos", "gloss_ru", "match_kind")
@@ -81,7 +80,6 @@ class NoteRow:
     example_ru: str
     forms: str
     cefr: str
-    gender: str
 
 
 @dataclass(frozen=True, slots=True)
