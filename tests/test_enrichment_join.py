@@ -58,12 +58,13 @@ def test_golden_join(
 ) -> None:
     spine_rows = load_spine(FIXTURES / "spine_sample.csv")
     gloss_index = load_freedict_gloss_index(freedict_archive)
-    gloss_rows, example_rows, g_pos, g_fb = join_enrichment(
+    gloss_rows, example_rows, g_pos, g_fb, g_slash = join_enrichment(
         spine_rows, gloss_index, derived_pairs
     )
 
     assert g_pos == 3
     assert g_fb == 1
+    assert g_slash == 0
     assert len(example_rows) == 4
     assert "zeitgeist" not in {r.lemma for r in gloss_rows}
 
@@ -106,6 +107,84 @@ def test_golden_join(
     assert examples_buf.getvalue() == (FIXTURES / "expected_examples.csv").read_text(
         encoding="utf-8"
     )
+
+
+def test_slash_variant_first_part() -> None:
+    result = select_gloss(
+        {"airplane": [("n", "самолёт")]},
+        "airplane/aeroplane",
+        "noun",
+    )
+    assert result == ("самолёт", "slash_variant")
+
+
+def test_slash_left_to_right() -> None:
+    result = select_gloss(
+        {
+            "center": [("n", "центр")],
+            "centre": [("n", "Центр")],
+        },
+        "center/centre",
+        "noun",
+    )
+    assert result == ("центр", "slash_variant")
+
+
+def test_exact_lemma_precedes_slash() -> None:
+    result = select_gloss(
+        {
+            "a/b": [("n", "exact")],
+            "a": [("n", "part")],
+        },
+        "a/b",
+        "noun",
+    )
+    assert result == ("exact", "pos")
+
+
+def test_slash_miss_returns_none() -> None:
+    result = select_gloss(
+        {"airplane": [("n", "самолёт")]},
+        "nope/nada",
+        "noun",
+    )
+    assert result is None
+
+
+def test_slash_skips_empty_and_earlier_misses() -> None:
+    index = {
+        "airplane": [("n", "самолёт")],
+        "check-in": [("n", "регистрация")],
+    }
+    assert select_gloss(index, "airplane/", "noun") == ("самолёт", "slash_variant")
+    assert select_gloss(index, "check-in counter/check-in", "noun") == (
+        "регистрация",
+        "slash_variant",
+    )
+
+
+def test_join_counts_slash_not_as_fallback() -> None:
+    gloss_rows, example_rows, g_pos, g_fb, g_slash = join_enrichment(
+        [
+            ("airplane/aeroplane", "noun", "A2", "cefrj"),
+            ("center/centre", "noun", "B1", "cefrj"),
+            ("nope/nada", "noun", "A1", "cefrj"),
+        ],
+        {
+            "airplane": [("n", "самолёт")],
+            "center": [("n", "центр")],
+            "centre": [("n", "Центр")],
+        },
+        [],
+    )
+    assert (g_pos, g_fb, g_slash) == (0, 0, 2)
+    assert g_pos + g_fb + g_slash == len(gloss_rows)
+    assert [row.lemma for row in gloss_rows] == [
+        "airplane/aeroplane",
+        "center/centre",
+    ]
+    assert all(row.match_kind == "slash_variant" for row in gloss_rows)
+    assert example_rows == []
 
 
 def test_unknown_pos_lemma_fallback(freedict_archive: Path) -> None:

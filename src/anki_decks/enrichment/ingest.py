@@ -358,20 +358,32 @@ def map_spine_pos(pos: str) -> str | None:
     return POS_ALIASES.get(pos.lower())
 
 
-def select_gloss(
-    index: dict[str, list[tuple[str, str]]],
-    lemma: str,
-    spine_pos: str,
-) -> tuple[str, str] | None:
-    entries = index.get(lemma, [])
-    if not entries:
-        return None
+def _select_indexed(entries: list[tuple[str, str]], spine_pos: str) -> tuple[str, str]:
     aliased = map_spine_pos(spine_pos)
     if aliased is not None:
         for fd_pos, gloss in entries:
             if fd_pos == aliased:
                 return gloss, "pos"
     return entries[0][1], "lemma_fallback"
+
+
+def select_gloss(
+    index: dict[str, list[tuple[str, str]]],
+    lemma: str,
+    spine_pos: str,
+) -> tuple[str, str] | None:
+    entries = index.get(lemma, [])
+    if entries:
+        return _select_indexed(entries, spine_pos)
+    if "/" not in lemma:
+        return None
+    for raw in lemma.split("/"):
+        part = raw.strip().lower()
+        if not part or part not in index:
+            continue
+        gloss, _kind = _select_indexed(index[part], spine_pos)
+        return gloss, "slash_variant"
+    return None
 
 
 def _lemma_token_in_en(lemma: str, en_text: str) -> bool:
@@ -403,11 +415,12 @@ def join_enrichment(
     spine_rows: list[tuple[str, str, str, str]],
     gloss_index: dict[str, list[tuple[str, str]]],
     pairs: list[dict[str, str]],
-) -> tuple[list[GlossRow], list[ExampleRow], int, int]:
+) -> tuple[list[GlossRow], list[ExampleRow], int, int, int]:
     gloss_rows: list[GlossRow] = []
     example_rows: list[ExampleRow] = []
     gloss_match_pos = 0
     gloss_match_lemma_fallback = 0
+    gloss_match_slash_variant = 0
     for lemma, pos, _, _ in spine_rows:
         hit = select_gloss(gloss_index, lemma, pos)
         if hit is None:
@@ -418,8 +431,12 @@ def join_enrichment(
         )
         if kind == "pos":
             gloss_match_pos += 1
-        else:
+        elif kind == "lemma_fallback":
             gloss_match_lemma_fallback += 1
+        elif kind == "slash_variant":
+            gloss_match_slash_variant += 1
+        else:
+            raise SchemaError(f"invalid gloss match kind: {kind}")
         ex = select_example(pairs, lemma)
         if ex:
             example_rows.append(
@@ -434,7 +451,13 @@ def join_enrichment(
                     ru_username=ex["ru_username"],
                 )
             )
-    return gloss_rows, example_rows, gloss_match_pos, gloss_match_lemma_fallback
+    return (
+        gloss_rows,
+        example_rows,
+        gloss_match_pos,
+        gloss_match_lemma_fallback,
+        gloss_match_slash_variant,
+    )
 
 
 def load_morph_index(
@@ -497,6 +520,7 @@ def write_artifacts(
     spine_row_count: int,
     gloss_match_pos: int,
     gloss_match_lemma_fallback: int,
+    gloss_match_slash_variant: int,
 ) -> None:
     gloss_tmp = output_dir / "gloss.csv.tmp"
     examples_tmp = output_dir / "examples.csv.tmp"
@@ -563,6 +587,7 @@ def write_artifacts(
         "forms_row_count": len(form_rows),
         "gloss_match_lemma_fallback": gloss_match_lemma_fallback,
         "gloss_match_pos": gloss_match_pos,
+        "gloss_match_slash_variant": gloss_match_slash_variant,
         "gloss_row_count": len(gloss_rows),
         "pairs_source": PAIRS_SOURCE,
         "pins": [
@@ -627,7 +652,7 @@ def build_enrichment(
         load_tatoeba_sentences(sentences_path),
         load_tatoeba_links(links_path),
     )
-    gloss_rows, example_rows, g_pos, g_fb = join_enrichment(
+    gloss_rows, example_rows, g_pos, g_fb, g_slash = join_enrichment(
         spine_rows, gloss_index, pairs
     )
     by_pos, by_lemma_rows = load_morph_index(morph_path)
@@ -645,12 +670,14 @@ def build_enrichment(
         spine_row_count=len(spine_rows),
         gloss_match_pos=g_pos,
         gloss_match_lemma_fallback=g_fb,
+        gloss_match_slash_variant=g_slash,
     )
     return EnrichBuildResult(
         spine_row_count=len(spine_rows),
         gloss_row_count=len(gloss_rows),
         gloss_match_pos=g_pos,
         gloss_match_lemma_fallback=g_fb,
+        gloss_match_slash_variant=g_slash,
         example_row_count=len(example_rows),
         forms_row_count=len(form_rows),
         forms_match_pos=f_pos,

@@ -17,8 +17,9 @@ from anki_decks.enrichment import ingest
 from anki_decks.enrichment.ingest import (
     build_enrichment,
     load_pins,
+    write_artifacts,
 )
-from anki_decks.enrichment.model import NOTICE_TEXT, Pin, SchemaError
+from anki_decks.enrichment.model import NOTICE_TEXT, GlossRow, Pin, SchemaError
 from enrichment_tatoeba_fixtures import make_tatoeba_archives  # noqa: E402
 
 FIXTURES = Path(__file__).parent / "fixtures" / "enrichment"
@@ -103,6 +104,7 @@ def test_build_enrichment_offline_goldens(
     assert result.gloss_row_count == 4
     assert result.gloss_match_pos == 3
     assert result.gloss_match_lemma_fallback == 1
+    assert result.gloss_match_slash_variant == 0
     assert result.example_row_count == 4
     assert result.forms_row_count == 0
     assert result.forms_match_pos == 0
@@ -120,6 +122,7 @@ def test_build_enrichment_offline_goldens(
     assert manifest["spine_basename"] == "spine_sample.csv"
     assert manifest["gloss_match_pos"] == 3
     assert manifest["gloss_match_lemma_fallback"] == 1
+    assert manifest["gloss_match_slash_variant"] == 0
     assert manifest["example_row_count"] == 4
     assert manifest["forms_row_count"] == 0
     assert manifest["forms_match_pos"] == 0
@@ -127,7 +130,36 @@ def test_build_enrichment_offline_goldens(
     assert manifest["spine_row_count"] == 5
     assert manifest["columns_gloss"] == ["lemma", "pos", "gloss_ru", "match_kind"]
     assert manifest["columns_forms"] == ["lemma", "pos", "forms"]
-    assert manifest["schema_version"] == "enrichment.v1"
+    assert manifest["schema_version"] == "enrichment.v2"
+
+
+def test_manifest_records_slash_variant(tmp_path: Path) -> None:
+    output_dir = tmp_path / "enrich"
+    output_dir.mkdir()
+    write_artifacts(
+        gloss_rows=[GlossRow("airplane/aeroplane", "noun", "самолёт", "slash_variant")],
+        example_rows=[],
+        form_rows=[],
+        forms_match_pos=0,
+        forms_match_lemma_fallback=0,
+        pins=load_pins(),
+        output_dir=output_dir,
+        spine_path=tmp_path / "spine.csv",
+        spine_row_count=1,
+        gloss_match_pos=0,
+        gloss_match_lemma_fallback=0,
+        gloss_match_slash_variant=1,
+    )
+    manifest = json.loads((output_dir / "manifest.json").read_text(encoding="utf-8"))
+    assert manifest["schema_version"] == "enrichment.v2"
+    assert manifest["gloss_match_slash_variant"] == 1
+    assert manifest["gloss_row_count"] == 1
+    assert (
+        manifest["gloss_match_pos"]
+        + manifest["gloss_match_lemma_fallback"]
+        + manifest["gloss_match_slash_variant"]
+        == manifest["gloss_row_count"]
+    )
 
 
 def test_prior_artifacts_left_on_pre_replace_failure(
