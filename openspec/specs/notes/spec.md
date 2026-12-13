@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Defines deterministic collapse of spine and enrichment layers into lemma-only Anki note records with a fixed field set, derived CEFR, pedagogy-ordered POS, concatenated RU glosses, optional examples, empty forms/gender placeholders, and versioned notes artifacts—without packing `.apkg`.
+Defines deterministic collapse of spine and enrichment layers into lemma-only Anki note records with a fixed seven-field set (no grammatical gender), derived CEFR, pedagogy-ordered POS, concatenated RU glosses, optional examples, optional forms, and versioned notes artifacts—without packing `.apkg`.
 
 ## Requirements
 
@@ -22,22 +22,23 @@ The system SHALL emit at most one note per distinct spine lemma (lowercased iden
 
 ### Requirement: Note fields and empty placeholders
 
-Each note MUST expose exactly these fields in this order: `lemma`, `pos`, `gloss_ru`, `example_en`, `example_ru`, `forms`, `cefr`, `gender`. The `gender` field MUST be the empty string in this capability. The `forms` field MUST be populated from the enrichment forms layer when present (see forms collapse requirement) and MUST be the empty string when no forms exist for the lemma. The system MUST NOT place `match_kind`, `provenance`, or example attribution ids/usernames into note fields.
+Each note MUST expose exactly these fields in this order: `lemma`, `pos`, `gloss_ru`, `example_en`, `example_ru`, `forms`, `cefr`. The note field set MUST NOT include `gender`. The `forms` field MUST be populated from the enrichment forms layer when present (see forms collapse requirement) and MUST be the empty string when no forms exist for the lemma. The system MUST NOT place `match_kind`, `provenance`, or example attribution ids/usernames into note fields.
 
 #### Scenario: Field order on successful notes.csv
 
 - **WHEN** a successful notes build writes `notes.csv`
-- **THEN** the header row is exactly `lemma,pos,gloss_ru,example_en,example_ru,forms,cefr,gender`
+- **THEN** the header row is exactly `lemma,pos,gloss_ru,example_en,example_ru,forms,cefr`
 
 #### Scenario: Forms and gender empty
 
-- **WHEN** a retained lemma has no forms in the forms layer for any of its POS rows
-- **THEN** its `forms` and `gender` values are empty strings
+- **WHEN** a successful notes build writes `notes.csv` and a retained lemma has no forms in the forms layer for any of its POS rows
+- **THEN** that note’s `forms` value is an empty string
+
 
 #### Scenario: Gender empty
 
-- **WHEN** any note is written
-- **THEN** its `gender` value is an empty string
+- **WHEN** a successful notes build writes `notes.csv`
+- **THEN** the header does not include `gender` and every data row has exactly the seven note fields with no `gender` cell
 
 #### Scenario: Forms empty when morph missing
 
@@ -111,21 +112,21 @@ Among spine rows for a retained lemma, in spine file order, the system MUST atta
 
 ### Requirement: Note type templates are defined without packing
 
-The notes capability MUST define note type name `anki_decks_en_ru_v1` and HTML front/back templates as package constants suitable for a later packer. Front MUST be exactly `{{lemma}}`. Back MUST be exactly `{{pos}}<br>\n{{gloss_ru}}<br>\n{{forms}}<br>\n{{example_en}}<br>\n{{example_ru}}` (empty field values MAY render as blank). Template definition MUST NOT create an `.apkg` file. A successful build MUST write `note_type.json` whose JSON object has exactly keys `name`, `fields`, `front`, `back` with `name` equal to `anki_decks_en_ru_v1`, `fields` equal to the eight note field names in order, and `front`/`back` equal to those template strings.
+The notes capability MUST define note type name `anki_decks_en_ru_v2` and HTML front/back templates as package constants suitable for a later packer. Front MUST be exactly `{{lemma}}`. Back MUST be exactly `{{pos}}<br>\n{{gloss_ru}}<br>\n{{forms}}<br>\n{{example_en}}<br>\n{{example_ru}}` (empty field values MAY render as blank). Template definition MUST NOT create an `.apkg` file. A successful build MUST write `note_type.json` whose JSON object has exactly keys `name`, `fields`, `front`, `back` with `name` equal to `anki_decks_en_ru_v2`, `fields` equal to the seven note field names in order, and `front`/`back` equal to those template strings.
 
 #### Scenario: Templates exist as constants after package import
 
 - **WHEN** the notes package is imported successfully
-- **THEN** it exposes note type name `anki_decks_en_ru_v1` and front/back HTML template strings equal to the template strings above
+- **THEN** it exposes note type name `anki_decks_en_ru_v2` and front/back HTML template strings equal to the template strings above
 
 ### Requirement: Layered inputs stay read-only and notes artifacts are written
 
-`notes build` MUST read an existing spine CSV with headers `lemma,pos,cefr,provenance` and an enrichment directory containing `gloss.csv` (headers `lemma,pos,gloss_ru,match_kind`), `examples.csv` (headers `lemma,pos,en_text,ru_text,en_id,ru_id,en_username,ru_username`), and `forms.csv` (headers `lemma,pos,forms`), and MUST NOT modify those inputs. A successful build MUST write UTF-8 `notes.csv`, `note_type.json`, and `manifest.json` via temp files then replace in that order (`notes.csv` → `note_type.json` → `manifest.json`). A crash between replaces MAY leave a mismatched set until the next success. Missing required inputs or columns MUST fail the build. The output directory MUST NOT resolve to the same path as the enrichment directory or the spine file’s parent directory. A successful build with zero retained notes MUST still write the three artifacts (possibly empty of note rows aside from the CSV header). The `manifest.json` MUST use `schema_version` `notes.v1` and MUST include exactly these keys: `schema_version`, `columns_notes` (the eight note field names in order), `spine_basename`, `enrich_basename`, `spine_row_count`, `gloss_row_count`, `example_row_count`, `forms_row_count` (equal to `len` of the forms map after load: non-empty lemma/pos/forms, first-wins dedupe), `note_count`, `multi_pos_note_count`, `dropped_no_gloss_count`, `note_type_name` (equal to `anki_decks_en_ru_v1`). After enrich→notes on the same enrich dir, notes `forms_row_count` MUST equal enrichment manifest `forms_row_count`.
+`notes build` MUST read an existing spine CSV with headers `lemma,pos,cefr,provenance` and an enrichment directory containing `gloss.csv` (headers `lemma,pos,gloss_ru,match_kind`), `examples.csv` (headers `lemma,pos,en_text,ru_text,en_id,ru_id,en_username,ru_username`), and `forms.csv` (headers `lemma,pos,forms`), and MUST NOT modify those inputs. A successful build MUST write UTF-8 `notes.csv`, `note_type.json`, and `manifest.json` via temp files then replace in that order (`notes.csv` → `note_type.json` → `manifest.json`). A crash between replaces MAY leave a mismatched set until the next success. Missing required inputs or columns MUST fail the build. The output directory MUST NOT resolve to the same path as the enrichment directory or the spine file’s parent directory. A successful build with zero retained notes MUST still write the three artifacts (possibly empty of note rows aside from the CSV header). The `manifest.json` MUST use `schema_version` `notes.v2` and MUST include exactly these keys: `schema_version`, `columns_notes` (the seven note field names in order), `spine_basename`, `enrich_basename`, `spine_row_count`, `gloss_row_count`, `example_row_count`, `forms_row_count` (equal to `len` of the forms map after load: non-empty lemma/pos/forms, first-wins dedupe), `note_count`, `multi_pos_note_count`, `dropped_no_gloss_count`, `note_type_name` (equal to `anki_decks_en_ru_v2`). After enrich→notes on the same enrich dir, notes `forms_row_count` MUST equal enrichment manifest `forms_row_count`.
 
 #### Scenario: Successful build writes notes artifacts
 
 - **WHEN** `notes build` completes successfully
-- **THEN** the output directory contains `notes.csv`, `manifest.json` with `notes.v1` and the required counters/keys including `forms_row_count`, and `note_type.json` with name `anki_decks_en_ru_v1`
+- **THEN** the output directory contains `notes.csv`, `manifest.json` with `notes.v2` and the required counters/keys including `forms_row_count`, and `note_type.json` with name `anki_decks_en_ru_v2`
 
 #### Scenario: Missing gloss.csv fails
 
