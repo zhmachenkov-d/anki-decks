@@ -105,10 +105,18 @@ def test_build_enrichment_offline_goldens(
     assert result.gloss_match_pos == 3
     assert result.gloss_match_lemma_fallback == 1
     assert result.gloss_match_slash_variant == 0
+    assert result.gloss_match_override == 0
     assert result.example_row_count == 4
     assert result.forms_row_count == 0
     assert result.forms_match_pos == 0
     assert result.forms_match_lemma_fallback == 0
+    assert (
+        result.gloss_match_pos
+        + result.gloss_match_lemma_fallback
+        + result.gloss_match_slash_variant
+        + result.gloss_match_override
+        == result.gloss_row_count
+    )
     assert (output_dir / "gloss.csv").read_text(encoding="utf-8") == (
         FIXTURES / "expected_gloss.csv"
     ).read_text(encoding="utf-8")
@@ -123,6 +131,7 @@ def test_build_enrichment_offline_goldens(
     assert manifest["gloss_match_pos"] == 3
     assert manifest["gloss_match_lemma_fallback"] == 1
     assert manifest["gloss_match_slash_variant"] == 0
+    assert manifest["gloss_match_override"] == 0
     assert manifest["example_row_count"] == 4
     assert manifest["forms_row_count"] == 0
     assert manifest["forms_match_pos"] == 0
@@ -130,7 +139,14 @@ def test_build_enrichment_offline_goldens(
     assert manifest["spine_row_count"] == 5
     assert manifest["columns_gloss"] == ["lemma", "pos", "gloss_ru", "match_kind"]
     assert manifest["columns_forms"] == ["lemma", "pos", "forms"]
-    assert manifest["schema_version"] == "enrichment.v2"
+    assert manifest["schema_version"] == "enrichment.v3"
+    assert (
+        manifest["gloss_match_pos"]
+        + manifest["gloss_match_lemma_fallback"]
+        + manifest["gloss_match_slash_variant"]
+        + manifest["gloss_match_override"]
+        == manifest["gloss_row_count"]
+    )
 
 
 def test_manifest_records_slash_variant(tmp_path: Path) -> None:
@@ -149,15 +165,18 @@ def test_manifest_records_slash_variant(tmp_path: Path) -> None:
         gloss_match_pos=0,
         gloss_match_lemma_fallback=0,
         gloss_match_slash_variant=1,
+        gloss_match_override=0,
     )
     manifest = json.loads((output_dir / "manifest.json").read_text(encoding="utf-8"))
-    assert manifest["schema_version"] == "enrichment.v2"
+    assert manifest["schema_version"] == "enrichment.v3"
     assert manifest["gloss_match_slash_variant"] == 1
+    assert manifest["gloss_match_override"] == 0
     assert manifest["gloss_row_count"] == 1
     assert (
         manifest["gloss_match_pos"]
         + manifest["gloss_match_lemma_fallback"]
         + manifest["gloss_match_slash_variant"]
+        + manifest["gloss_match_override"]
         == manifest["gloss_row_count"]
     )
 

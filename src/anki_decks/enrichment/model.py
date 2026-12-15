@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
-SCHEMA_VERSION = "enrichment.v2"
+SCHEMA_VERSION = "enrichment.v3"
 ALLOWED_HOSTS = frozenset({"download.freedict.org", "downloads.tatoeba.org"})
 MAX_DOWNLOAD_BYTES = 512 * 1024 * 1024
 MAX_TEI_ENTRIES = 200_000
@@ -45,6 +45,7 @@ POS_ALIASES: dict[str, str] = {
     "particle": "particle",
     "prefix": "prefix",
     "suffix": "suffix",
+    "modal auxiliary": "v",
 }
 
 NOTICE_TEXT = """\
@@ -97,7 +98,7 @@ class GlossRow:
     lemma: str
     pos: str
     gloss_ru: str
-    match_kind: str  # "pos" | "lemma_fallback" | "slash_variant"
+    match_kind: str  # "pos" | "lemma_fallback" | "slash_variant" | "override"
 
 
 @dataclass(frozen=True, slots=True)
@@ -127,6 +128,7 @@ class EnrichBuildResult:
     gloss_match_pos: int
     gloss_match_lemma_fallback: int
     gloss_match_slash_variant: int
+    gloss_match_override: int
     example_row_count: int
     forms_row_count: int
     forms_match_pos: int
