@@ -10,15 +10,47 @@ import pytest
 
 from anki_decks.cli import main
 from anki_decks.notes import (
-    BACK_TEMPLATE,
-    FRONT_TEMPLATE,
+    CARD_TEMPLATES,
     NOTE_FIELDS,
     NOTE_TYPE_NAME,
+    PRODUCTION_BACK_TEMPLATE,
+    PRODUCTION_FRONT_TEMPLATE,
+    PRODUCTION_TEMPLATE_NAME,
+    RECOGNITION_BACK_TEMPLATE,
+    RECOGNITION_FRONT_TEMPLATE,
+    RECOGNITION_TEMPLATE_NAME,
     build_notes,
 )
 from anki_decks.notes.model import SchemaError
 
 FIXTURES = Path(__file__).parent / "fixtures" / "notes"
+
+
+def test_notes_package_exposes_v3_templates() -> None:
+    assert NOTE_TYPE_NAME == "anki_decks_en_ru_v3"
+    assert RECOGNITION_TEMPLATE_NAME == "Recognition"
+    assert RECOGNITION_FRONT_TEMPLATE == "{{lemma}}"
+    assert RECOGNITION_BACK_TEMPLATE == (
+        "{{pos}}<br>\n{{gloss_ru}}<br>\n{{forms}}<br>\n{{example_en}}<br>\n{{example_ru}}"
+    )
+    assert PRODUCTION_TEMPLATE_NAME == "Production"
+    assert PRODUCTION_FRONT_TEMPLATE == "{{pos}}<br>\n{{gloss_ru}}<br>\n{{type:lemma}}"
+    assert PRODUCTION_BACK_TEMPLATE == (
+        "{{FrontSide}}\n<hr id=answer>\n{{lemma}}<br>\n{{forms}}<br>\n"
+        "{{example_en}}<br>\n{{example_ru}}"
+    )
+    assert CARD_TEMPLATES == (
+        {
+            "name": RECOGNITION_TEMPLATE_NAME,
+            "front": RECOGNITION_FRONT_TEMPLATE,
+            "back": RECOGNITION_BACK_TEMPLATE,
+        },
+        {
+            "name": PRODUCTION_TEMPLATE_NAME,
+            "front": PRODUCTION_FRONT_TEMPLATE,
+            "back": PRODUCTION_BACK_TEMPLATE,
+        },
+    )
 
 
 def _seed_enrich_dir(tmp_path: Path) -> Path:
@@ -53,10 +85,16 @@ def test_build_notes_e2e(tmp_path: Path) -> None:
     ).read_bytes()
 
     note_type = json.loads((output_dir / "note_type.json").read_text(encoding="utf-8"))
+    assert set(note_type) == {"name", "fields", "templates"}
     assert note_type["name"] == NOTE_TYPE_NAME
     assert note_type["fields"] == list(NOTE_FIELDS)
-    assert note_type["front"] == FRONT_TEMPLATE
-    assert note_type["back"] == BACK_TEMPLATE
+    assert note_type["templates"] == [dict(t) for t in CARD_TEMPLATES]
+    assert note_type["templates"][0]["name"] == "Recognition"
+    assert note_type["templates"][0]["front"] == RECOGNITION_FRONT_TEMPLATE
+    assert note_type["templates"][0]["back"] == RECOGNITION_BACK_TEMPLATE
+    assert note_type["templates"][1]["name"] == "Production"
+    assert note_type["templates"][1]["front"] == PRODUCTION_FRONT_TEMPLATE
+    assert note_type["templates"][1]["back"] == PRODUCTION_BACK_TEMPLATE
 
     manifest = json.loads((output_dir / "manifest.json").read_text(encoding="utf-8"))
     assert manifest["schema_version"] == "notes.v2"

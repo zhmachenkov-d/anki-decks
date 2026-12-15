@@ -10,13 +10,12 @@ import pytest
 from genanki2 import Genanki2Warning, Package
 
 from anki_decks.notes import (
-    BACK_TEMPLATE,
-    FRONT_TEMPLATE,
+    CARD_TEMPLATES,
     NOTE_FIELDS,
     NOTE_TYPE_NAME,
 )
 from anki_decks.pack import APKG_BASENAME, ROOT_DECK_NAME, SCHEMA_VERSION, build_pack
-from anki_decks.pack.model import CEFR_BANDS, SchemaError
+from anki_decks.pack.model import CEFR_BANDS, NOTE_TYPE_ID, SchemaError
 
 FIXTURES = Path(__file__).parent / "fixtures"
 NOTES_CSV = FIXTURES / "notes" / "expected_notes.csv"
@@ -30,8 +29,7 @@ def _write_notes_dir(tmp: Path, *, notes_csv: Path | None = None) -> Path:
     note_type = {
         "name": NOTE_TYPE_NAME,
         "fields": list(NOTE_FIELDS),
-        "front": FRONT_TEMPLATE,
-        "back": BACK_TEMPLATE,
+        "templates": [dict(t) for t in CARD_TEMPLATES],
     }
     with (notes_dir / "note_type.json").open("w", encoding="utf-8", newline="") as fh:
         json.dump(note_type, fh, indent=2, sort_keys=True)
@@ -90,16 +88,22 @@ def test_successful_pack_round_trip(tmp_path: Path) -> None:
     assert {d.name for d in coll.decks} == expected_decks
 
     nt = next(n for n in coll.notetypes if n.name == NOTE_TYPE_NAME)
+    assert nt.id == NOTE_TYPE_ID
     assert [f.name for f in nt.fields] == list(NOTE_FIELDS)
-    assert nt.templates[0].config.q_format == FRONT_TEMPLATE
-    assert nt.templates[0].config.a_format == BACK_TEMPLATE
+    assert len(nt.templates) == 2
+    assert [t.name for t in nt.templates] == ["Recognition", "Production"]
+    assert nt.templates[0].config.q_format == CARD_TEMPLATES[0]["front"]
+    assert nt.templates[0].config.a_format == CARD_TEMPLATES[0]["back"]
+    assert nt.templates[1].config.q_format == CARD_TEMPLATES[1]["front"]
+    assert nt.templates[1].config.a_format == CARD_TEMPLATES[1]["back"]
 
+    assert len(coll.cards) == 2 * result.note_count
     for card in coll.cards:
         assert card.deck.name == f"{ROOT_DECK_NAME}::{card.note['cefr']}"
 
     hello_cards = [c for c in coll.cards if c.note["lemma"] == "hello"]
-    assert len(hello_cards) == 1
-    assert hello_cards[0].deck.name == "English CEFR::A1"
+    assert len(hello_cards) == 2
+    assert {c.deck.name for c in hello_cards} == {"English CEFR::A1"}
     hello_guid = hello_cards[0].note.guid
 
     output_dir2 = tmp_path / "pack2"
@@ -135,7 +139,31 @@ def test_zero_notes_pack_includes_notetype(tmp_path: Path) -> None:
     coll.collect_references()
     expected_decks = {ROOT_DECK_NAME} | {f"{ROOT_DECK_NAME}::{b}" for b in CEFR_BANDS}
     assert {d.name for d in coll.decks} == expected_decks
-    assert any(n.name == NOTE_TYPE_NAME for n in coll.notetypes)
+    nt = next(n for n in coll.notetypes if n.name == NOTE_TYPE_NAME)
+    assert len(nt.templates) == 2
+    assert [t.name for t in nt.templates] == ["Recognition", "Production"]
+    assert nt.templates[0].config.q_format == CARD_TEMPLATES[0]["front"]
+    assert nt.templates[0].config.a_format == CARD_TEMPLATES[0]["back"]
+    assert nt.templates[1].config.q_format == CARD_TEMPLATES[1]["front"]
+    assert nt.templates[1].config.a_format == CARD_TEMPLATES[1]["back"]
+
+
+def test_legacy_single_template_note_type_fails(tmp_path: Path) -> None:
+    notes_dir = _write_notes_dir(tmp_path)
+    legacy = {
+        "name": NOTE_TYPE_NAME,
+        "fields": list(NOTE_FIELDS),
+        "front": CARD_TEMPLATES[0]["front"],
+        "back": CARD_TEMPLATES[0]["back"],
+    }
+    with (notes_dir / "note_type.json").open("w", encoding="utf-8") as fh:
+        json.dump(legacy, fh)
+    with pytest.raises(SchemaError):
+        build_pack(
+            notes_dir=notes_dir,
+            output_dir=tmp_path / "pack",
+            notice_path=NOTICE_FIXTURE,
+        )
 
 
 def test_missing_notes_csv(tmp_path: Path) -> None:
@@ -216,8 +244,7 @@ def test_wrong_note_type_name(tmp_path: Path) -> None:
     bad = {
         "name": "wrong",
         "fields": list(NOTE_FIELDS),
-        "front": FRONT_TEMPLATE,
-        "back": BACK_TEMPLATE,
+        "templates": [dict(t) for t in CARD_TEMPLATES],
     }
     with (notes_dir / "note_type.json").open("w", encoding="utf-8") as fh:
         json.dump(bad, fh)

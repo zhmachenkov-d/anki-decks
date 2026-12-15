@@ -20,8 +20,7 @@ from genanki2 import (
 )
 
 from anki_decks.notes import (
-    BACK_TEMPLATE,
-    FRONT_TEMPLATE,
+    CARD_TEMPLATES,
     NOTE_FIELDS,
     NOTE_TYPE_NAME,
 )
@@ -32,8 +31,7 @@ from anki_decks.pack.model import (
     NOTE_TYPE_ID,
     ROOT_DECK_NAME,
     SCHEMA_VERSION,
-    TEMPLATE_ID,
-    TEMPLATE_NAME,
+    TEMPLATE_IDS,
     PackBuildResult,
     PackError,
     SchemaError,
@@ -50,7 +48,7 @@ def load_note_type(path: Path) -> dict:
         raise SchemaError("invalid note_type.json: not valid JSON") from exc
     if not isinstance(obj, dict):
         raise SchemaError("invalid note_type.json: must be a JSON object")
-    required = ("name", "fields", "front", "back")
+    required = ("name", "fields", "templates")
     extras = sorted(k for k in obj if k not in required)
     if extras:
         raise SchemaError(f"invalid note_type.json: extra key(s): {', '.join(extras)}")
@@ -63,10 +61,17 @@ def load_note_type(path: Path) -> dict:
         raise SchemaError(f"invalid note_type.json: name must be {NOTE_TYPE_NAME}")
     if obj["fields"] != list(NOTE_FIELDS):
         raise SchemaError("invalid note_type.json: fields must match NOTE_FIELDS")
-    if obj["front"] != FRONT_TEMPLATE or obj["back"] != BACK_TEMPLATE:
+    templates = obj["templates"]
+    if not isinstance(templates, list) or len(templates) != 2:
         raise SchemaError(
-            "invalid note_type.json: front/back must be strings matching note templates"
+            "invalid note_type.json: templates must be a list of length 2"
         )
+    for i, expected in enumerate(CARD_TEMPLATES):
+        item = templates[i]
+        if not isinstance(item, dict) or item != expected:
+            raise SchemaError(
+                "invalid note_type.json: templates must match CARD_TEMPLATES"
+            )
     return obj
 
 
@@ -99,16 +104,19 @@ def load_notes(path: Path) -> list[dict[str, str]]:
 
 def build_notetype(note_type: dict):
     fields = [field(name, id=FIELD_IDS[name]) for name in NOTE_FIELDS]
-    tmpl = template(
-        TEMPLATE_NAME,
-        note_type["front"],
-        note_type["back"],
-        id=TEMPLATE_ID,
-    )
+    tmpls = [
+        template(
+            t["name"],
+            t["front"],
+            t["back"],
+            id=TEMPLATE_IDS[t["name"]],
+        )
+        for t in note_type["templates"]
+    ]
     return notetype(
         note_type["name"],
         fields,
-        [tmpl],
+        tmpls,
         id=NOTE_TYPE_ID,
         sort_field="lemma",
     )

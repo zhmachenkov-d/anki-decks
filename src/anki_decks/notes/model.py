@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 SCHEMA_VERSION = "notes.v2"
-NOTE_TYPE_NAME = "anki_decks_en_ru_v2"
+NOTE_TYPE_NAME = "anki_decks_en_ru_v3"
 NOTE_FIELDS: tuple[str, ...] = (
     "lemma",
     "pos",
@@ -54,9 +54,30 @@ POS_PEDAGOGY_ORDER: tuple[str, ...] = (
 )
 _POS_RANK = {p: i for i, p in enumerate(POS_PEDAGOGY_ORDER)}
 
-FRONT_TEMPLATE = "{{lemma}}"
-BACK_TEMPLATE = (
+RECOGNITION_TEMPLATE_NAME = "Recognition"
+RECOGNITION_FRONT_TEMPLATE = "{{lemma}}"
+RECOGNITION_BACK_TEMPLATE = (
     "{{pos}}<br>\n{{gloss_ru}}<br>\n{{forms}}<br>\n{{example_en}}<br>\n{{example_ru}}"
+)
+
+PRODUCTION_TEMPLATE_NAME = "Production"
+PRODUCTION_FRONT_TEMPLATE = "{{pos}}<br>\n{{gloss_ru}}<br>\n{{type:lemma}}"
+PRODUCTION_BACK_TEMPLATE = (
+    "{{FrontSide}}\n<hr id=answer>\n{{lemma}}<br>\n{{forms}}<br>\n"
+    "{{example_en}}<br>\n{{example_ru}}"
+)
+
+CARD_TEMPLATES: tuple[dict[str, str], ...] = (
+    {
+        "name": RECOGNITION_TEMPLATE_NAME,
+        "front": RECOGNITION_FRONT_TEMPLATE,
+        "back": RECOGNITION_BACK_TEMPLATE,
+    },
+    {
+        "name": PRODUCTION_TEMPLATE_NAME,
+        "front": PRODUCTION_FRONT_TEMPLATE,
+        "back": PRODUCTION_BACK_TEMPLATE,
+    },
 )
 
 
