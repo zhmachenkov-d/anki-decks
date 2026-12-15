@@ -126,7 +126,8 @@ Add helpers (module-private):
 
 ```python
 def _strip_stress(text: str) -> str:
-    # unicodedata.normalize("NFD", text), drop category "Mn", return NFC of remainder
+    # Remove FreeDict stress mark U+0301 only. Do NOT drop all Mn (that turns й→и, ё→е).
+    return text.replace("\u0301", "")
 ```
 
 ```python

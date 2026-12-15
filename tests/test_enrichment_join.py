@@ -21,6 +21,7 @@ from anki_decks.enrichment.ingest import (
     load_spine,
     load_tatoeba_links,
     load_tatoeba_sentences,
+    rank_quotes,
     select_example,
     select_gloss,
 )
@@ -58,13 +59,14 @@ def test_golden_join(
 ) -> None:
     spine_rows = load_spine(FIXTURES / "spine_sample.csv")
     gloss_index = load_freedict_gloss_index(freedict_archive)
-    gloss_rows, example_rows, g_pos, g_fb, g_slash = join_enrichment(
-        spine_rows, gloss_index, derived_pairs
+    gloss_rows, example_rows, g_pos, g_fb, g_slash, g_override = join_enrichment(
+        spine_rows, gloss_index, derived_pairs, {}
     )
 
     assert g_pos == 3
     assert g_fb == 1
     assert g_slash == 0
+    assert g_override == 0
     assert len(example_rows) == 4
     assert "zeitgeist" not in {r.lemma for r in gloss_rows}
 
@@ -109,11 +111,24 @@ def test_golden_join(
     )
 
 
+def test_rank_quotes_prefers_nravitsya_over_like_slang() -> None:
+    assert rank_quotes(["лайкать", "нравиться"]) == "нравиться"
+
+
+def test_rank_quotes_demotes_vezde() -> None:
+    assert rank_quotes(["везде", "за границей"]) == "за границей"
+
+
+def test_rank_quotes_demotes_stressed_like_slang() -> None:
+    assert rank_quotes(["ла́йкать", "нра́виться"]) == "нра́виться"
+
+
 def test_slash_variant_first_part() -> None:
     result = select_gloss(
-        {"airplane": [("n", "самолёт")]},
+        {"airplane": [("n", ["самолёт"])]},
         "airplane/aeroplane",
         "noun",
+        {},
     )
     assert result == ("самолёт", "slash_variant")
 
@@ -121,11 +136,12 @@ def test_slash_variant_first_part() -> None:
 def test_slash_left_to_right() -> None:
     result = select_gloss(
         {
-            "center": [("n", "центр")],
-            "centre": [("n", "Центр")],
+            "center": [("n", ["центр"])],
+            "centre": [("n", ["Центр"])],
         },
         "center/centre",
         "noun",
+        {},
     )
     assert result == ("центр", "slash_variant")
 
@@ -133,52 +149,58 @@ def test_slash_left_to_right() -> None:
 def test_exact_lemma_precedes_slash() -> None:
     result = select_gloss(
         {
-            "a/b": [("n", "exact")],
-            "a": [("n", "part")],
+            "a/b": [("n", ["exact"])],
+            "a": [("n", ["part"])],
         },
         "a/b",
         "noun",
+        {},
     )
     assert result == ("exact", "pos")
 
 
 def test_slash_miss_returns_none() -> None:
     result = select_gloss(
-        {"airplane": [("n", "самолёт")]},
+        {"airplane": [("n", ["самолёт"])]},
         "nope/nada",
         "noun",
+        {},
     )
     assert result is None
 
 
 def test_slash_skips_empty_and_earlier_misses() -> None:
     index = {
-        "airplane": [("n", "самолёт")],
-        "check-in": [("n", "регистрация")],
+        "airplane": [("n", ["самолёт"])],
+        "check-in": [("n", ["регистрация"])],
     }
-    assert select_gloss(index, "airplane/", "noun") == ("самолёт", "slash_variant")
-    assert select_gloss(index, "check-in counter/check-in", "noun") == (
+    assert select_gloss(index, "airplane/", "noun", {}) == (
+        "самолёт",
+        "slash_variant",
+    )
+    assert select_gloss(index, "check-in counter/check-in", "noun", {}) == (
         "регистрация",
         "slash_variant",
     )
 
 
 def test_join_counts_slash_not_as_fallback() -> None:
-    gloss_rows, example_rows, g_pos, g_fb, g_slash = join_enrichment(
+    gloss_rows, example_rows, g_pos, g_fb, g_slash, g_override = join_enrichment(
         [
             ("airplane/aeroplane", "noun", "A2", "cefrj"),
             ("center/centre", "noun", "B1", "cefrj"),
             ("nope/nada", "noun", "A1", "cefrj"),
         ],
         {
-            "airplane": [("n", "самолёт")],
-            "center": [("n", "центр")],
-            "centre": [("n", "Центр")],
+            "airplane": [("n", ["самолёт"])],
+            "center": [("n", ["центр"])],
+            "centre": [("n", ["Центр"])],
         },
         [],
+        {},
     )
-    assert (g_pos, g_fb, g_slash) == (0, 0, 2)
-    assert g_pos + g_fb + g_slash == len(gloss_rows)
+    assert (g_pos, g_fb, g_slash, g_override) == (0, 0, 2, 0)
+    assert g_pos + g_fb + g_slash + g_override == len(gloss_rows)
     assert [row.lemma for row in gloss_rows] == [
         "airplane/aeroplane",
         "center/centre",
@@ -187,9 +209,53 @@ def test_join_counts_slash_not_as_fallback() -> None:
     assert example_rows == []
 
 
+def test_modal_auxiliary_aliases_to_verb() -> None:
+    result = select_gloss(
+        {"can": [("n", ["бидон"]), ("v", ["мочь", "уметь"])]},
+        "can",
+        "modal auxiliary",
+        {},
+    )
+    assert result == ("мочь", "pos")
+
+
+def test_override_precedes_freedict() -> None:
+    result = select_gloss(
+        {"will": [("v", ["хотеть", "желать"])]},
+        "will",
+        "modal auxiliary",
+        {("will", "modal auxiliary"): "будет"},
+    )
+    assert result == ("будет", "override")
+
+
+def test_override_without_freedict() -> None:
+    result = select_gloss(
+        {},
+        "will",
+        "modal auxiliary",
+        {("will", "modal auxiliary"): "будет"},
+    )
+    assert result == ("будет", "override")
+
+
+def test_join_counts_override() -> None:
+    gloss_rows, example_rows, g_pos, g_fb, g_slash, g_override = join_enrichment(
+        [("will", "modal auxiliary", "A1", "cefrj")],
+        {},
+        [],
+        {("will", "modal auxiliary"): "будет"},
+    )
+    assert (g_pos, g_fb, g_slash, g_override) == (0, 0, 0, 1)
+    assert g_pos + g_fb + g_slash + g_override == len(gloss_rows)
+    assert gloss_rows[0].gloss_ru == "будет"
+    assert gloss_rows[0].match_kind == "override"
+    assert example_rows == []
+
+
 def test_unknown_pos_lemma_fallback(freedict_archive: Path) -> None:
     gloss_index = load_freedict_gloss_index(freedict_archive)
-    result = select_gloss(gloss_index, "abandon", "foobar")
+    result = select_gloss(gloss_index, "abandon", "foobar", {})
     assert result == ("бесшабашность", "lemma_fallback")
 
 
