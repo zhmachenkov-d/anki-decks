@@ -8,11 +8,10 @@ import os
 from pathlib import Path
 
 from anki_decks.notes.model import (
-    BACK_TEMPLATE,
+    CARD_TEMPLATES,
     CEFR_RANK,
     EXAMPLES_REQUIRED_COLUMNS,
     FORMS_REQUIRED_COLUMNS,
-    FRONT_TEMPLATE,
     GLOSS_REQUIRED_COLUMNS,
     NOTE_FIELDS,
     NOTE_TYPE_NAME,
@@ -202,8 +201,7 @@ def write_artifacts(
     note_type = {
         "name": NOTE_TYPE_NAME,
         "fields": list(NOTE_FIELDS),
-        "front": FRONT_TEMPLATE,
-        "back": BACK_TEMPLATE,
+        "templates": [dict(t) for t in CARD_TEMPLATES],
     }
     with note_type_tmp.open("w", encoding="utf-8", newline="") as fh:
         json.dump(note_type, fh, indent=2, sort_keys=True)

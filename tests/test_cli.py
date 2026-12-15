@@ -10,8 +10,7 @@ import pytest
 
 from anki_decks.cli import main
 from anki_decks.notes import (
-    BACK_TEMPLATE,
-    FRONT_TEMPLATE,
+    CARD_TEMPLATES,
     NOTE_FIELDS,
     NOTE_TYPE_NAME,
 )
@@ -125,8 +124,7 @@ def test_pack_build_cli_success(tmp_path: Path) -> None:
     note_type = {
         "name": NOTE_TYPE_NAME,
         "fields": list(NOTE_FIELDS),
-        "front": FRONT_TEMPLATE,
-        "back": BACK_TEMPLATE,
+        "templates": [dict(t) for t in CARD_TEMPLATES],
     }
     with (notes_dir / "note_type.json").open("w", encoding="utf-8", newline="") as fh:
         json.dump(note_type, fh, indent=2, sort_keys=True)
