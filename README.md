@@ -24,9 +24,13 @@ One-shot pipeline (cwd-relative `data/…` defaults):
 ```bash
 uv run anki-decks build --offline
 uv run anki-decks build --notice NOTICE
+./scripts/rebuild-apkg.sh
+./scripts/rebuild-apkg.sh --clean-cache
 ```
 
 `build` runs spine → enrich → notes → pack. Prefer `--offline` for deterministic rebuilds (no network). Without `--offline`, spine/enrich may download on cache miss like the stage commands. Offline requires warm spine pin files under `data/cache/spine` and FreeDict plus Tatoeba `sentences_detailed.tar.bz2` and `links.tar.bz2` under `data/cache/enrichment/` (no package bundle fallback). Custom path layouts use the stage commands below.
+
+`./scripts/rebuild-apkg.sh` always removes `data/{spine,enrich,notes,pack,qa}`, then runs offline `build` + `qa report`. With `--clean-cache` it also clears `data/cache/{spine,enrichment}` and runs `build` without `--offline` so pins can re-download.
 
 `spine build` writes `spine.csv` and `manifest.json` under `data/spine/` by default (cwd-relative), caching pinned CEFR-J / Octanove / LexiCore CSVs under `data/cache/spine/`. Override with `--cache-dir` / `--output-dir`. Use `--offline` to forbid network fetches (requires a valid cache). The LexiCore-5000 pin (`LexiCore_5000.csv`, CC BY 4.0) is required for a successful build (same hybrid fetch as the OLP pins).
 
