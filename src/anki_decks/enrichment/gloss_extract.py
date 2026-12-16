@@ -48,15 +48,21 @@ def extract_gloss(
             if mapped is None or mapped not in spine_pos_by_lemma[lemma]:
                 continue
             key = (lemma, mapped)
+            # Raw wiktextract/kaikki puts translations at object top-level;
+            # sense-nested lists are also accepted (fixtures / alternate dumps).
+            translation_lists: list[list[object]] = []
+            top = obj.get("translations")
+            if isinstance(top, list):
+                translation_lists.append(top)
             senses = obj.get("senses")
-            if not isinstance(senses, list):
-                senses = []
-            for sense in senses:
-                if not isinstance(sense, dict):
-                    continue
-                translations = sense.get("translations")
-                if not isinstance(translations, list):
-                    translations = []
+            if isinstance(senses, list):
+                for sense in senses:
+                    if not isinstance(sense, dict):
+                        continue
+                    nested = sense.get("translations")
+                    if isinstance(nested, list):
+                        translation_lists.append(nested)
+            for translations in translation_lists:
                 for el in translations:
                     if not isinstance(el, dict):
                         continue

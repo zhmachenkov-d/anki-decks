@@ -147,7 +147,7 @@ Add `gloss_extract.py` mirroring `morph_extract.py` structure:
   1. `spine_pos_by_lemma = load_spine_pos_by_lemma(spine_path)` from `morph_extract`.
   2. Accumulators: `candidates: dict[tuple[str, str], dict[str, int]]` mapping identity → `{gloss: sense_count}` preserving insertion order of first-seen glosses (use `dict`).
   3. Stream JSONL like morph (`lang_code == "en"`; lemma lower; POS via `KAIKKI_POS_TO_SPINE`; skip unmapped / non-spine POS).
-  4. For each matching object, walk `senses` (must be a `list`, else treat as empty). For each sense dict, walk `translations` (must be a `list`, else empty). For each translation element:
+  4. For each matching object, collect translation lists from (a) top-level `translations` when it is a `list` (raw wiktextract/kaikki shape) and (b) each `senses[]` dict’s `translations` when that field is a `list` (fixtures / alternate dumps). For each translation element in those lists:
      - Skip if not a `dict`.
      - Accept only `el.get("lang_code") == "ru"` (no `lang`/`code` fallbacks).
      - `gloss = str(el.get("word") or "").strip()`; skip if empty.

@@ -36,9 +36,9 @@
       "id": "kaikki_gloss",
       "filename": "kaikki-en-ru-gloss.csv",
       "url": "",
-      "sha256": "18771eb73c0bef32537a663068e8deca57d510175283961065cdbf567f95cb31",
+      "sha256": "d5c7f1c8b38fbf770a5b406e9852d704ec155ce652cbc3e870f062e36be48b40",
       "license": "CC BY-SA 4.0",
-      "attribution": "Filtered EN→RU gloss extract from Wiktionary via kaikki.org / wiktextract; attribute Wiktionary/kaikki"
+      "attribution": "Filtered EN\u2192RU gloss extract from Wiktionary via kaikki.org / wiktextract; attribute Wiktionary/kaikki"
     }
   ]
 }

@@ -293,6 +293,16 @@ def test_load_pins_production_set() -> None:
     assert by_id["kaikki_gloss"].url == ""
     assert by_id["kaikki_gloss"].filename == "kaikki-en-ru-gloss.csv"
     assert by_id["kaikki_gloss"].license == "CC BY-SA 4.0"
+    package_csv = (
+        Path(__file__).resolve().parents[1]
+        / "src"
+        / "anki_decks"
+        / "enrichment"
+        / "kaikki-en-ru-gloss.csv"
+    )
+    package_bytes = package_csv.read_bytes()
+    assert package_bytes.count(b"\n") > 1000
+    assert by_id["kaikki_gloss"].sha256 == hashlib.sha256(package_bytes).hexdigest()
 
 
 def test_pin_guard_requires_kaikki_gloss(
