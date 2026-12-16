@@ -20,6 +20,7 @@ build-backend = "hatchling.build"
 "src/anki_decks/enrichment/pins.json" = "anki_decks/enrichment/pins.json"
 "src/anki_decks/enrichment/morph-en-forms.csv" = "anki_decks/enrichment/morph-en-forms.csv"
 "src/anki_decks/enrichment/gloss_overrides.csv" = "anki_decks/enrichment/gloss_overrides.csv"
+"src/anki_decks/enrichment/kaikki-en-ru-gloss.csv" = "anki_decks/enrichment/kaikki-en-ru-gloss.csv"
 
 [dependency-groups]
 dev = [

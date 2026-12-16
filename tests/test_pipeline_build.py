@@ -92,6 +92,8 @@ def _enrich_pins(cache_dir: Path, freedict_bytes: bytes) -> list[EnrichPin]:
     s_path, l_path = make_tatoeba_archives(cache_dir)
     morph_bytes = (ENRICH_FIX / "morph" / "morph-en-forms.csv").read_bytes()
     (cache_dir / "morph-en-forms.csv").write_bytes(morph_bytes)
+    kaikki_bytes = (ENRICH_FIX / "kaikki-en-ru-gloss.csv").read_bytes()
+    (cache_dir / "kaikki-en-ru-gloss.csv").write_bytes(kaikki_bytes)
     return [
         EnrichPin(
             id="freedict",
@@ -122,6 +124,14 @@ def _enrich_pins(cache_dir: Path, freedict_bytes: bytes) -> list[EnrichPin]:
             filename="morph-en-forms.csv",
             url="",
             sha256=hashlib.sha256(morph_bytes).hexdigest(),
+            license="test",
+            attribution="test",
+        ),
+        EnrichPin(
+            id="kaikki_gloss",
+            filename="kaikki-en-ru-gloss.csv",
+            url="",
+            sha256=hashlib.sha256(kaikki_bytes).hexdigest(),
             license="test",
             attribution="test",
         ),

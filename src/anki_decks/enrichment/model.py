@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
-SCHEMA_VERSION = "enrichment.v3"
+SCHEMA_VERSION = "enrichment.v4"
 ALLOWED_HOSTS = frozenset({"download.freedict.org", "downloads.tatoeba.org"})
 MAX_DOWNLOAD_BYTES = 512 * 1024 * 1024
 MAX_TEI_ENTRIES = 200_000
@@ -67,7 +67,12 @@ comparison sets or LexiDeck paid content via this pin.
 Enrichment layer (separable)
 ----------------------------
 FreeDict eng-rus — CC BY-SA 3.0 (WikDict/Wiktionary-derived); attribution required;
-ShareAlike obligations may apply to adapted enrichment gloss data.
+ShareAlike obligations may apply to adapted enrichment gloss data. FreeDict is the
+fallback gloss source when the kaikki-derived gloss extract misses an identity.
+Primary learner RU glosses come from a filtered EN→RU extract of Wiktionary data via
+kaikki.org / wiktextract (CC BY-SA 4.0; GFDL also applies upstream). Attribute
+Wiktionary/kaikki when redistributing those gloss strings. The joined gloss.csv may
+mix kaikki-primary and FreeDict-fallback rows; match_kind records which source won.
 Example sentences come from pinned Tatoeba weekly exports
 (sentences_detailed + links) under CC BY 2.0 FR; attribute Tatoeba and the
 per-sentence author usernames carried on example rows. Do not omit attribution
@@ -98,7 +103,8 @@ class GlossRow:
     lemma: str
     pos: str
     gloss_ru: str
-    match_kind: str  # "pos" | "lemma_fallback" | "slash_variant" | "override"
+    # "pos" | "lemma_fallback" | "slash_variant" | "override" | "kaikki"
+    match_kind: str
 
 
 @dataclass(frozen=True, slots=True)
@@ -129,6 +135,7 @@ class EnrichBuildResult:
     gloss_match_lemma_fallback: int
     gloss_match_slash_variant: int
     gloss_match_override: int
+    gloss_match_kaikki: int
     example_row_count: int
     forms_row_count: int
     forms_match_pos: int

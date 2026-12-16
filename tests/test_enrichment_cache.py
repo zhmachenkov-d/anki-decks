@@ -159,6 +159,45 @@ def test_offline_morph_cache_miss_copies_bundle(
     assert hashlib.sha256(target.read_bytes()).hexdigest() == pin.sha256
 
 
+def test_offline_kaikki_gloss_cache_miss_copies_bundle(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    kaikki_path = (
+        Path(__file__).parent / "fixtures" / "enrichment" / "kaikki-en-ru-gloss.csv"
+    )
+    kaikki_bytes = kaikki_path.read_bytes()
+    pin = Pin(
+        id="kaikki_gloss",
+        filename="kaikki-en-ru-gloss.csv",
+        url="",
+        sha256=hashlib.sha256(kaikki_bytes).hexdigest(),
+        license="test",
+        attribution="test",
+    )
+
+    class _Bundled:
+        def is_file(self) -> bool:
+            return True
+
+        def read_bytes(self) -> bytes:
+            return kaikki_bytes
+
+    class _Traversible:
+        def joinpath(self, name: str) -> _Bundled:
+            assert name == pin.filename
+            return _Bundled()
+
+    monkeypatch.setattr(
+        ingest.resources,
+        "files",
+        lambda package: _Traversible() if package == "anki_decks.enrichment" else None,
+    )
+    target = ensure_cached(pin, tmp_path, offline=True)
+    assert target.read_bytes() == kaikki_bytes
+    assert hashlib.sha256(target.read_bytes()).hexdigest() == pin.sha256
+
+
 def test_redirect_rejection(monkeypatch: pytest.MonkeyPatch) -> None:
     pin = _freedict_pin()
 

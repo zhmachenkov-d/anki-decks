@@ -16,7 +16,12 @@ comparison sets or LexiDeck paid content via this pin.
 Enrichment layer (separable)
 ----------------------------
 FreeDict eng-rus — CC BY-SA 3.0 (WikDict/Wiktionary-derived); attribution required;
-ShareAlike obligations may apply to adapted enrichment gloss data.
+ShareAlike obligations may apply to adapted enrichment gloss data. FreeDict is the
+fallback gloss source when the kaikki-derived gloss extract misses an identity.
+Primary learner RU glosses come from a filtered EN→RU extract of Wiktionary data via
+kaikki.org / wiktextract (CC BY-SA 4.0; GFDL also applies upstream). Attribute
+Wiktionary/kaikki when redistributing those gloss strings. The joined gloss.csv may
+mix kaikki-primary and FreeDict-fallback rows; match_kind records which source won.
 Example sentences come from pinned Tatoeba weekly exports
 (sentences_detailed + links) under CC BY 2.0 FR; attribute Tatoeba and the
 per-sentence author usernames carried on example rows. Do not omit attribution
