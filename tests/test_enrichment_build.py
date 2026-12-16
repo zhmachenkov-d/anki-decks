@@ -37,6 +37,8 @@ def _fixture_pins(cache_dir: Path, freedict_bytes: bytes) -> list[Pin]:
     s_path, l_path = make_tatoeba_archives(cache_dir)
     morph_bytes = (FIXTURES / "morph" / "morph-en-forms.csv").read_bytes()
     (cache_dir / "morph-en-forms.csv").write_bytes(morph_bytes)
+    kaikki_bytes = (FIXTURES / "kaikki-en-ru-gloss.csv").read_bytes()
+    (cache_dir / "kaikki-en-ru-gloss.csv").write_bytes(kaikki_bytes)
     return [
         Pin(
             id="freedict",
@@ -67,6 +69,14 @@ def _fixture_pins(cache_dir: Path, freedict_bytes: bytes) -> list[Pin]:
             filename="morph-en-forms.csv",
             url="",
             sha256=hashlib.sha256(morph_bytes).hexdigest(),
+            license="test",
+            attribution="test",
+        ),
+        Pin(
+            id="kaikki_gloss",
+            filename="kaikki-en-ru-gloss.csv",
+            url="",
+            sha256=hashlib.sha256(kaikki_bytes).hexdigest(),
             license="test",
             attribution="test",
         ),
@@ -106,6 +116,7 @@ def test_build_enrichment_offline_goldens(
     assert result.gloss_match_lemma_fallback == 1
     assert result.gloss_match_slash_variant == 0
     assert result.gloss_match_override == 0
+    assert result.gloss_match_kaikki == 0
     assert result.example_row_count == 4
     assert result.forms_row_count == 0
     assert result.forms_match_pos == 0
@@ -115,6 +126,7 @@ def test_build_enrichment_offline_goldens(
         + result.gloss_match_lemma_fallback
         + result.gloss_match_slash_variant
         + result.gloss_match_override
+        + result.gloss_match_kaikki
         == result.gloss_row_count
     )
     assert (output_dir / "gloss.csv").read_text(encoding="utf-8") == (
@@ -132,6 +144,7 @@ def test_build_enrichment_offline_goldens(
     assert manifest["gloss_match_lemma_fallback"] == 1
     assert manifest["gloss_match_slash_variant"] == 0
     assert manifest["gloss_match_override"] == 0
+    assert manifest["gloss_match_kaikki"] == 0
     assert manifest["example_row_count"] == 4
     assert manifest["forms_row_count"] == 0
     assert manifest["forms_match_pos"] == 0
@@ -139,12 +152,13 @@ def test_build_enrichment_offline_goldens(
     assert manifest["spine_row_count"] == 5
     assert manifest["columns_gloss"] == ["lemma", "pos", "gloss_ru", "match_kind"]
     assert manifest["columns_forms"] == ["lemma", "pos", "forms"]
-    assert manifest["schema_version"] == "enrichment.v3"
+    assert manifest["schema_version"] == "enrichment.v4"
     assert (
         manifest["gloss_match_pos"]
         + manifest["gloss_match_lemma_fallback"]
         + manifest["gloss_match_slash_variant"]
         + manifest["gloss_match_override"]
+        + manifest["gloss_match_kaikki"]
         == manifest["gloss_row_count"]
     )
 
@@ -166,17 +180,20 @@ def test_manifest_records_slash_variant(tmp_path: Path) -> None:
         gloss_match_lemma_fallback=0,
         gloss_match_slash_variant=1,
         gloss_match_override=0,
+        gloss_match_kaikki=0,
     )
     manifest = json.loads((output_dir / "manifest.json").read_text(encoding="utf-8"))
-    assert manifest["schema_version"] == "enrichment.v3"
+    assert manifest["schema_version"] == "enrichment.v4"
     assert manifest["gloss_match_slash_variant"] == 1
     assert manifest["gloss_match_override"] == 0
+    assert manifest["gloss_match_kaikki"] == 0
     assert manifest["gloss_row_count"] == 1
     assert (
         manifest["gloss_match_pos"]
         + manifest["gloss_match_lemma_fallback"]
         + manifest["gloss_match_slash_variant"]
         + manifest["gloss_match_override"]
+        + manifest["gloss_match_kaikki"]
         == manifest["gloss_row_count"]
     )
 
@@ -268,23 +285,27 @@ def test_load_pins_production_set() -> None:
         "tatoeba_sentences_detailed",
         "tatoeba_links",
         "morph_forms",
+        "kaikki_gloss",
     }
     by_id = {p.id: p for p in pins}
     assert by_id["morph_forms"].url == ""
     assert by_id["morph_forms"].filename == "morph-en-forms.csv"
+    assert by_id["kaikki_gloss"].url == ""
+    assert by_id["kaikki_gloss"].filename == "kaikki-en-ru-gloss.csv"
+    assert by_id["kaikki_gloss"].license == "CC BY-SA 4.0"
 
 
-def test_pin_guard_requires_morph_forms(
+def test_pin_guard_requires_kaikki_gloss(
     tmp_path: Path,
     seeded_cache: tuple[Path, Path, list[Pin]],
 ) -> None:
     cache_dir, _, pins = seeded_cache
-    three = [p for p in pins if p.id != "morph_forms"]
+    four = [p for p in pins if p.id != "kaikki_gloss"]
     with pytest.raises(
         SchemaError,
         match=(
             "pins must include freedict, tatoeba_sentences_detailed, "
-            "tatoeba_links, and morph_forms"
+            "tatoeba_links, morph_forms, and kaikki_gloss"
         ),
     ):
         build_enrichment(
@@ -292,5 +313,5 @@ def test_pin_guard_requires_morph_forms(
             cache_dir=cache_dir,
             output_dir=tmp_path / "out",
             offline=True,
-            pins=three,
+            pins=four,
         )

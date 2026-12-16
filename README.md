@@ -34,8 +34,9 @@ uv run anki-decks build --notice NOTICE
 
 `spine build` writes `spine.csv` and `manifest.json` under `data/spine/` by default (cwd-relative), caching pinned CEFR-J / Octanove / LexiCore CSVs under `data/cache/spine/`. Override with `--cache-dir` / `--output-dir`. Use `--offline` to forbid network fetches (requires a valid cache). The LexiCore-5000 pin (`LexiCore_5000.csv`, CC BY 4.0) is required for a successful build (same hybrid fetch as the OLP pins).
 
-- `uv run anki-decks enrich build` — join FreeDict glosses + EN–RU examples derived from pinned Tatoeba dumps + package-bundled morph forms onto `data/spine/spine.csv` → `data/enrich/` (includes `forms.csv`)
+- `uv run anki-decks enrich build` — join primary kaikki RU glosses (FreeDict fallback) + EN–RU examples derived from pinned Tatoeba dumps + package-bundled morph forms onto `data/spine/spine.csv` → `data/enrich/` (includes `forms.csv`)
 - Flags: `--spine`, `--cache-dir` (default `data/cache/enrichment`), `--output-dir` (default `data/enrich`), `--offline`
+- Primary learner RU glosses come from package-bundled `kaikki-en-ru-gloss.csv` (empty pin URL; copies into cache on miss even under `--offline`); FreeDict is fallback when kaikki misses; regenerate the extract offline via `python -m anki_decks.enrichment.gloss_extract`; packaged `gloss_overrides.csv` may force pedagogical goldens
 - FreeDict may download into the cache when not `--offline`; example pairs are derived from dumps downloaded/cached from `downloads.tatoeba.org` (`pairs_source=tatoeba_exports`); offline needs both dump archives in the enrichment cache; morph `morph-en-forms.csv` is package-bundled (empty pin URL) and copies into cache on miss even under `--offline`
 - Breaking: re-run `enrich build` once so existing enrich dirs gain `forms.csv` before `notes build`
 
@@ -55,6 +56,7 @@ uv run anki-decks build --notice NOTICE
 ## Known limitations
 
 - Examples are Tatoeba CC BY 2.0 FR with per-sentence author usernames on example rows.
+- Primary RU glosses come from a filtered Wiktionary/kaikki extract bundled as `kaikki-en-ru-gloss.csv` (CC BY-SA 4.0); FreeDict eng-rus is the fallback; regenerate via `python -m anki_decks.enrichment.gloss_extract`; overrides may force goldens.
 - Inflectional `forms` come from a filtered Wiktionary/kaikki extract bundled as `morph-en-forms.csv` (CC BY-SA); regenerate offline via `python -m anki_decks.enrichment.morph_extract`.
 - `forms` may still be empty when morph misses a lemma (`notes_empty_forms` in QA).
 - Production prompts often concatenate multi-POS or slash-lemma gloss noise; typed answers must match the stored lowercased `lemma` field.

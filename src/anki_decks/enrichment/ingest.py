@@ -21,6 +21,7 @@ from urllib.request import (
     build_opener,
 )
 
+from anki_decks.enrichment.gloss_rank import rank_quotes
 from anki_decks.enrichment.model import (
     ALLOWED_HOSTS,
     EXAMPLE_EN_MAX_LEN,
@@ -44,20 +45,6 @@ from anki_decks.enrichment.model import (
     Pin,
     SchemaError,
 )
-
-_DEMOTE_EXACT: frozenset[str] = frozenset(
-    {
-        "везде",
-        "лайк",
-        "лайкать",
-        "лайкнуть",
-        "жопа",
-        "задница",
-        "попа",
-        "ягодицы",
-    }
-)
-_DEMOTE_PREFIXES: tuple[str, ...] = ("лайк", "жоп", "задниц")
 
 
 def load_pins() -> list[Pin]:
@@ -297,6 +284,30 @@ def load_gloss_overrides() -> dict[tuple[str, str], str]:
     return out
 
 
+def load_kaikki_gloss_index(path: Path) -> dict[tuple[str, str], str]:
+    with path.open(encoding="utf-8", newline="") as f:
+        reader = csv.DictReader(f)
+        fieldnames = reader.fieldnames or []
+        required = ("lemma", "pos", "gloss_ru")
+        missing = [c for c in required if c not in fieldnames]
+        if missing:
+            raise SchemaError(
+                f"kaikki gloss missing required column(s): {', '.join(missing)}"
+            )
+        out: dict[tuple[str, str], str] = {}
+        for row in reader:
+            lemma = (row.get("lemma") or "").strip()
+            pos = (row.get("pos") or "").strip()
+            gloss_ru = (row.get("gloss_ru") or "").strip()
+            if not lemma or not pos or not gloss_ru:
+                continue
+            key = (lemma.lower(), pos)
+            if key in out:
+                continue
+            out[key] = gloss_ru
+        return out
+
+
 def _open_tar_member_text(archive: Path, exact_member_name: str) -> io.TextIOWrapper:
     with tarfile.open(archive, mode="r:bz2") as tar:
         matches = [
@@ -400,49 +411,6 @@ def map_spine_pos(pos: str) -> str | None:
     return POS_ALIASES.get(pos.lower())
 
 
-def _strip_stress(text: str) -> str:
-    # FreeDict stress only (U+0301). Do not strip all Mn — that would turn й→и, ё→е.
-    return text.replace("\u0301", "")
-
-
-def _normalize_quote(text: str) -> str:
-    return _strip_stress(text).casefold()
-
-
-def _has_cyrillic(text: str) -> bool:
-    return any("\u0400" <= c <= "\u04ff" for c in text)
-
-
-def _looks_proper_name(text: str) -> bool:
-    s = _strip_stress(text)
-    return re.fullmatch(r"[А-ЯЁ][а-яё]+(?:-[А-ЯЁа-яё]+)*", s) is not None
-
-
-def rank_quotes(quotes: Sequence[str]) -> str:
-    if not quotes:
-        raise SchemaError("empty gloss quotes")
-    best_score = 0
-    best_index = 0
-    best_quote = quotes[0]
-    for i, quote in enumerate(quotes):
-        score = 0
-        if not _has_cyrillic(quote):
-            score += 1000
-        norm = _normalize_quote(quote)
-        if norm in _DEMOTE_EXACT:
-            score += 100
-        if any(norm.startswith(p) for p in _DEMOTE_PREFIXES):
-            score += 50
-        if _looks_proper_name(quote):
-            score += 20
-        score += len(quote) // 40
-        if i == 0 or (score, i) < (best_score, best_index):
-            best_score = score
-            best_index = i
-            best_quote = quote
-    return best_quote
-
-
 def _select_indexed(
     entries: list[tuple[str, list[str]]], spine_pos: str
 ) -> tuple[str, str]:
@@ -458,14 +426,18 @@ def select_gloss(
     index: dict[str, list[tuple[str, list[str]]]],
     lemma: str,
     spine_pos: str,
-    overrides: dict[tuple[str, str], str] | None = None,
+    overrides: dict[tuple[str, str], str],
+    kaikki_index: dict[tuple[str, str], str],
 ) -> tuple[str, str] | None:
-    overrides = overrides or {}
     key = (lemma.strip().lower(), spine_pos.strip())
     if key in overrides:
         gloss = overrides[key].strip()
         if gloss:
             return gloss, "override"
+    if key in kaikki_index:
+        gloss = kaikki_index[key].strip()
+        if gloss:
+            return gloss, "kaikki"
     entries = index.get(lemma, [])
     if entries:
         return _select_indexed(entries, spine_pos)
@@ -512,15 +484,17 @@ def join_enrichment(
     gloss_index: dict[str, list[tuple[str, list[str]]]],
     pairs: Sequence[dict[str, str]],
     overrides: dict[tuple[str, str], str],
-) -> tuple[list[GlossRow], list[ExampleRow], int, int, int, int]:
+    kaikki_index: dict[tuple[str, str], str],
+) -> tuple[list[GlossRow], list[ExampleRow], int, int, int, int, int]:
     gloss_rows: list[GlossRow] = []
     example_rows: list[ExampleRow] = []
     gloss_match_pos = 0
     gloss_match_lemma_fallback = 0
     gloss_match_slash_variant = 0
     gloss_match_override = 0
+    gloss_match_kaikki = 0
     for lemma, pos, _, _ in spine_rows:
-        hit = select_gloss(gloss_index, lemma, pos, overrides)
+        hit = select_gloss(gloss_index, lemma, pos, overrides, kaikki_index)
         if hit is None:
             continue
         gloss, kind = hit
@@ -535,6 +509,8 @@ def join_enrichment(
             gloss_match_slash_variant += 1
         elif kind == "override":
             gloss_match_override += 1
+        elif kind == "kaikki":
+            gloss_match_kaikki += 1
         else:
             raise SchemaError(f"invalid gloss match kind: {kind}")
         ex = select_example(pairs, lemma)
@@ -558,6 +534,7 @@ def join_enrichment(
         gloss_match_lemma_fallback,
         gloss_match_slash_variant,
         gloss_match_override,
+        gloss_match_kaikki,
     )
 
 
@@ -623,6 +600,7 @@ def write_artifacts(
     gloss_match_lemma_fallback: int,
     gloss_match_slash_variant: int,
     gloss_match_override: int,
+    gloss_match_kaikki: int,
 ) -> None:
     gloss_tmp = output_dir / "gloss.csv.tmp"
     examples_tmp = output_dir / "examples.csv.tmp"
@@ -687,6 +665,7 @@ def write_artifacts(
         "forms_match_lemma_fallback": forms_match_lemma_fallback,
         "forms_match_pos": forms_match_pos,
         "forms_row_count": len(form_rows),
+        "gloss_match_kaikki": gloss_match_kaikki,
         "gloss_match_lemma_fallback": gloss_match_lemma_fallback,
         "gloss_match_override": gloss_match_override,
         "gloss_match_pos": gloss_match_pos,
@@ -735,11 +714,12 @@ def build_enrichment(
         "tatoeba_sentences_detailed",
         "tatoeba_links",
         "morph_forms",
+        "kaikki_gloss",
     }
-    if len(pin_list) != 4 or {p.id for p in pin_list} != required:
+    if len(pin_list) != 5 or {p.id for p in pin_list} != required:
         raise SchemaError(
             "pins must include freedict, tatoeba_sentences_detailed, "
-            "tatoeba_links, and morph_forms"
+            "tatoeba_links, morph_forms, and kaikki_gloss"
         )
 
     by_id = {p.id: p for p in pin_list}
@@ -749,6 +729,7 @@ def build_enrichment(
     )
     links_path = ensure_cached(by_id["tatoeba_links"], cache_dir, offline=offline)
     morph_path = ensure_cached(by_id["morph_forms"], cache_dir, offline=offline)
+    kaikki_path = ensure_cached(by_id["kaikki_gloss"], cache_dir, offline=offline)
     spine_rows = load_spine(spine_path)
     gloss_index = load_freedict_gloss_index(freedict_path)
     pairs = derive_en_ru_pairs(
@@ -756,8 +737,9 @@ def build_enrichment(
         load_tatoeba_links(links_path),
     )
     overrides = load_gloss_overrides()
-    gloss_rows, example_rows, g_pos, g_fb, g_slash, g_override = join_enrichment(
-        spine_rows, gloss_index, pairs, overrides
+    kaikki_index = load_kaikki_gloss_index(kaikki_path)
+    gloss_rows, example_rows, g_pos, g_fb, g_slash, g_override, g_kaikki = (
+        join_enrichment(spine_rows, gloss_index, pairs, overrides, kaikki_index)
     )
     by_pos, by_lemma_rows = load_morph_index(morph_path)
     form_rows, f_pos, f_fb = attach_forms(gloss_rows, by_pos, by_lemma_rows)
@@ -776,6 +758,7 @@ def build_enrichment(
         gloss_match_lemma_fallback=g_fb,
         gloss_match_slash_variant=g_slash,
         gloss_match_override=g_override,
+        gloss_match_kaikki=g_kaikki,
     )
     return EnrichBuildResult(
         spine_row_count=len(spine_rows),
@@ -784,6 +767,7 @@ def build_enrichment(
         gloss_match_lemma_fallback=g_fb,
         gloss_match_slash_variant=g_slash,
         gloss_match_override=g_override,
+        gloss_match_kaikki=g_kaikki,
         example_row_count=len(example_rows),
         forms_row_count=len(form_rows),
         forms_match_pos=f_pos,

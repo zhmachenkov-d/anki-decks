@@ -31,6 +31,14 @@
       "sha256": "e50dffa50dd011f0f7b85f31a6841937cffd03660495eccad8033e1c43d9e523",
       "license": "CC BY-SA 4.0",
       "attribution": "Filtered EN morph extract from Wiktionary via kaikki.org / wiktextract; attribute Wiktionary/kaikki"
+    },
+    {
+      "id": "kaikki_gloss",
+      "filename": "kaikki-en-ru-gloss.csv",
+      "url": "",
+      "sha256": "18771eb73c0bef32537a663068e8deca57d510175283961065cdbf567f95cb31",
+      "license": "CC BY-SA 4.0",
+      "attribution": "Filtered EN→RU gloss extract from Wiktionary via kaikki.org / wiktextract; attribute Wiktionary/kaikki"
     }
   ]
 }
